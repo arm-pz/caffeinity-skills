@@ -51,12 +51,16 @@ Each agent runs one workflow and preloads the skills it needs. In Claude Code, a
 | `estate-lead` | Workflow 11 · audit-agent-skills: Stand up or audit a set of agent skills | skill-estate |
 | `harness-lead` | Workflow 12 · set-up-a-coding-agent: Set up a coding agent for a repo | portable-harness or harness-audit → setup-claude-advisor → diagnose-usage → choose-effort |
 
-Codex has no subagents, so there the `workflow-router` skill does this job: describe the outcome
-and it names the workflow and the next skill.
+These twelve are Claude Code subagent files. Current Codex releases also have subagents (on by
+default; see the [Codex subagent docs](https://learn.chatgpt.com/docs/agent-configuration/subagents.md)),
+but this plugin does not ship Codex agent definitions yet, so in Codex the `workflow-router` skill
+does this job: describe the outcome and it names the workflow and the next skill.
 
 The bundle is generated, not edited: `scripts/build_plugin.py` renders the agents from
 `plugins/caffeinity/agents.json` and workflow-router's `workflows.md`, and copies each skill
-from its own repo (`plugins/caffeinity/SOURCES.md` records the commits). The `build plugin`
+from its source repo (`plugins/caffeinity/SOURCES.md` records the commits). Most skills have their
+own repo; `course-builder`, `paper-trail`, `skill-estate`, `tune-and-ship` and `workflow-router`
+live here, under `plugins/`. The `build plugin`
 workflow reruns it hourly and bumps the version only when something changed.
 
 ## Trigger tests
@@ -81,6 +85,26 @@ Single runs vary, so treat a case as a real miss when it fails twice.
 /plugin install wordsmith@caffeinity-skills
 ```
 
-Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`.
+Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`.
 
-Each of those plugins lives in its own repository (see `.claude-plugin/marketplace.json` for sources).
+Most of those plugins live in their own repository; `workflow-router`, `paper-trail`, `course-builder`,
+`agent-audit`, `skill-estate`, `tune-and-ship` and `skills-to-dynamic-workflow` live in this one, under
+`plugins/`. `.claude-plugin/marketplace.json` lists every source. The `release-gate` plugin is built
+from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair).
+
+## Where each plugin works
+
+| Plugin | Claude Code | Codex |
+| --- | --- | --- |
+| `caffeinity` (the bundle) | yes, skills and twelve agents | yes, skills; agents not yet (see above) |
+| Single-skill plugins listed above | yes, one at a time | through the `caffeinity` bundle (`release-gate` ships there as `release-gate-chair`; `publish-release-gate` is not bundled) |
+| `agent-audit`, `skills-to-dynamic-workflow` | yes, standalone only | no: not in the bundle or the Codex marketplace |
+| Mods (`*-mod`) | yes | no |
+
+## About
+
+Skillsmith by Caffeinity ([skillsmith.tech](https://skillsmith.tech/)) is made by Abdul Rahman P Z
+at [Caffeinity](https://caffeinity.com/). Every skill, workflow and check here is free under MIT and
+nothing is for sale; for custom skills, write to hello@caffeinity.com. Not connected to
+skillsmith.app, skillsmith.com, skillsmith.dev, ChristopherKahler/skillsmith, Songmu/skillsmith or
+any other product named SkillSmith.
