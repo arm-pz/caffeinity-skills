@@ -136,9 +136,14 @@ class SkillsExtension(Extension):
 
     identifier = EXTENSION_ID
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, only: list[str] | None = None) -> None:
+        """Serve every skill under `root`, or only the top-level skills named in `only`, in that order."""
         self.root = root
-        self.skills = load_skills(root)
+        skills = load_skills(root)
+        if only is not None:
+            by_name = {s.skill_path: s for s in skills}
+            skills = [by_name[name] for name in only if name in by_name]
+        self.skills = skills
         self._by_uri = {s.uri: s for s in self.skills}
 
     def settings(self) -> dict[str, Any]:

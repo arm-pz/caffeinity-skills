@@ -199,3 +199,55 @@ async def test_stdio_wire_and_legacy_client(tmp_path: Path) -> None:
         assert (await raw(client, "skills/get", {"uri": "skill://harness-audit/SKILL.md"}))["skill"]
         result = await client.call_tool("harness_inventory", {"project_root": str(tmp_path), "mine_sessions": False})
         assert not result.is_error
+
+
+async def test_workflow_server_serves_only_its_skills() -> None:
+    from skillsmith_mcp.workflows import load_workflows
+
+    flow = load_workflows(REPO_SKILLS)["launch-safely"]
+    async with Client(build_server(REPO_SKILLS, "launch-safely")) as client:
+        assert client.server_info.name == "skillsmith-launch-safely"
+        listed = await raw(client, "skills/list")
+        names = [s["frontmatter"]["name"] for s in listed["skills"]]
+        assert "nextCursor" not in listed
+        assert names[: len(flow.step_skills())] == flow.step_skills()  # steps first, in order
+        assert "draft-skill" not in names
+        with pytest.raises(MCPError):
+            await raw(client, "skills/get", {"uri": "skill://draft-skill/SKILL.md"})
+        assert "1. skill://web-preflight/SKILL.md" in client.instructions
+        assert "io.modelcontextprotocol/tasks" not in (client.server_capabilities.extensions or {})
+        assert (await client.list_tools()).tools == []
+
+
+async def test_every_workflow_builds_and_is_smaller_than_the_catalog() -> None:
+    from skillsmith_mcp.server import listing_tokens
+    from skillsmith_mcp.skills import SkillsExtension
+    from skillsmith_mcp.workflows import load_workflows
+
+    flows = load_workflows(REPO_SKILLS)
+    assert len(flows) >= 12
+    full = listing_tokens(SkillsExtension(REPO_SKILLS).skills)
+    for flow in flows.values():
+        server = build_server(REPO_SKILLS, str(flow.number))
+        async with Client(server) as client:
+            served = (await raw(client, "skills/list"))["skills"]
+            assert served, flow.slug
+            # every step names at least one skill the server actually serves
+            names = {s["frontmatter"]["name"] for s in served}
+            for step, _ in flow.steps:
+                assert names & set(step), (flow.slug, step)
+        assert listing_tokens(SkillsExtension(REPO_SKILLS, only=sorted(names)).skills) < full / 4
+
+
+async def test_coding_agent_workflow_keeps_the_harness_task(tmp_path: Path) -> None:
+    async with Client(build_server(REPO_SKILLS, "set-up-a-coding-agent"), extensions=[advertise(TASKS)]) as client:
+        assert TASKS in (client.server_capabilities.extensions or {})
+        created = await raw(client, "tools/call", {"name": "harness_inventory",
+                                                   "arguments": {"project_root": str(tmp_path), "mine_sessions": False}})
+        assert created["resultType"] == "task"
+
+
+def test_unknown_workflow_names_the_known_ones() -> None:
+    with pytest.raises(SystemExit) as err:
+        build_server(REPO_SKILLS, "no-such-flow")
+    assert "launch-safely" in str(err.value)
