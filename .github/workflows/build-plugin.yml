@@ -44,6 +44,7 @@ jobs:
           python -I plugins/course-builder/tests/test_check_course.py
           python -I plugins/agent-audit/tests/test_check_agent.py
           python -I plugins/tune-and-ship/tests/test_queue.py
+          python -I -B plugins/x-client-calendar/skills/x-client-calendar/scripts/test_scripts.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

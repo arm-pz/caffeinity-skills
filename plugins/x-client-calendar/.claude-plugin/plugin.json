@@ -1,0 +1,17 @@
+{
+  "name": "x-client-calendar",
+  "version": "0.1.0",
+  "description": "Builds a dated, client-first X (Twitter) content calendar from a product, its proof points and a goal such as clients or followers. Drafts every post; never posts or schedules anything.",
+  "author": {
+    "name": "Abdul Rahman P Z"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/arm-pz/caffeinity-skills",
+  "keywords": [
+    "agent-skills",
+    "twitter",
+    "x",
+    "content-calendar",
+    "claude-code"
+  ]
+}
