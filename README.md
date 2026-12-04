@@ -31,6 +31,85 @@ npx skills add arm-pz/<skill>
 
 Install either the bundle or individual skill plugins, not both, or the same skill loads twice.
 
+## Install a single skill with `npx skills add`
+
+Every skill below installs on its own, for Claude Code, Codex, Cursor and any other agent the `skills` installer supports. Where a listing exists, the skill is also on [ClawHub](https://clawhub.ai/arm-pz).
+
+| Skill | Install | ClawHub |
+| --- | --- | --- |
+| [`harness-audit`](https://skillsmith.tech/harness-audit/) | `npx skills add arm-pz/harness-audit` | [listing](https://clawhub.ai/arm-pz/skills/harness-audit) |
+| [`seo-crawl`](https://skillsmith.tech/seo-crawl/) | `npx skills add arm-pz/seo-crawl` | [listing](https://clawhub.ai/arm-pz/skills/seo-crawl) |
+| [`tune-skill`](https://skillsmith.tech/tune-skill/) | `npx skills add arm-pz/tune-skill` |  |
+| [`web-preflight`](https://skillsmith.tech/web-preflight/) | `npx skills add arm-pz/web-preflight` | [listing](https://clawhub.ai/arm-pz/skills/web-preflight) |
+| [`wordsmith`](https://skillsmith.tech/wordsmith/) | `npx skills add arm-pz/wordsmith` | [listing](https://clawhub.ai/arm-pz/skills/wordsmith) |
+| [`crash-test`](https://skillsmith.tech/crash-test/) | `npx skills add arm-pz/crash-test` | [listing](https://clawhub.ai/arm-pz/skills/crash-test) |
+| [`do-better`](https://skillsmith.tech/do-better/) | `npx skills add arm-pz/do-better` |  |
+| [`draft-skill`](https://skillsmith.tech/draft-skill/) | `npx skills add arm-pz/draft-skill` | [listing](https://clawhub.ai/arm-pz/skills/draft-skill) |
+| [`pre-ship-security-red-team`](https://skillsmith.tech/pre-ship-security-red-team/) | `npx skills add arm-pz/pre-ship-security-red-team` |  |
+| [`research-brief`](https://skillsmith.tech/research-brief/) | `npx skills add arm-pz/research-brief` |  |
+| [`skill-eval-suite`](https://skillsmith.tech/skill-eval-suite/) | `npx skills add arm-pz/skill-eval-suite` |  |
+| [`straight-prose`](https://skillsmith.tech/straight-prose/) | `npx skills add arm-pz/straight-prose` |  |
+| [`strategy-memo`](https://skillsmith.tech/strategy-memo/) | `npx skills add arm-pz/strategy-memo` |  |
+| [`topic-primer`](https://skillsmith.tech/topic-primer/) | `npx skills add arm-pz/topic-primer` | [listing](https://clawhub.ai/arm-pz/skills/topic-primer) |
+| [`address-findings`](https://skillsmith.tech/address-findings/) | `npx skills add arm-pz/address-findings` |  |
+| [`ai-team-blueprint`](https://skillsmith.tech/ai-team-blueprint/) | `npx skills add arm-pz/ai-team-blueprint` | [listing](https://clawhub.ai/arm-pz/skills/ai-team-blueprint) |
+| [`applicant-kit`](https://skillsmith.tech/applicant-kit/) | `npx skills add arm-pz/applicant-kit` |  |
+| [`application-pilot`](https://skillsmith.tech/application-pilot/) | `npx skills add arm-pz/application-pilot` |  |
+| [`career-track`](https://skillsmith.tech/career-track/) | `npx skills add arm-pz/career-track` |  |
+| [`check-skill-visibility`](https://skillsmith.tech/check-skill-visibility/) | `npx skills add arm-pz/check-skill-visibility` |  |
+| [`choose-effort`](https://skillsmith.tech/choose-effort/) | `npx skills add arm-pz/choose-effort` |  |
+| [`cold-email-list-gate`](https://skillsmith.tech/cold-email-list-gate/) | `npx skills add arm-pz/cold-email-list-gate` |  |
+| [`cold-email-ops`](https://skillsmith.tech/cold-email-ops/) | `npx skills add arm-pz/cold-email-ops` |  |
+| [`consistent-code-review`](https://skillsmith.tech/consistent-code-review/) | `npx skills add arm-pz/consistent-code-review` | [listing](https://clawhub.ai/arm-pz/skills/consistent-code-review) |
+| [`course-builder`](https://skillsmith.tech/course-builder/) | `npx skills add arm-pz/caffeinity-skills --skill course-builder` |  |
+| [`data-readout`](https://skillsmith.tech/data-readout/) | `npx skills add arm-pz/data-readout` | [listing](https://clawhub.ai/arm-pz/skills/data-readout) |
+| [`diagnose-search-visibility`](https://skillsmith.tech/diagnose-search-visibility/) | `npx skills add arm-pz/diagnose-search-visibility` |  |
+| [`diagnose-usage`](https://skillsmith.tech/diagnose-usage/) | `npx skills add arm-pz/diagnose-usage` |  |
+| [`find-partners`](https://skillsmith.tech/find-partners/) | `npx skills add arm-pz/find-partners` |  |
+| [`findable`](https://skillsmith.tech/findable/) | `npx skills add arm-pz/findable` |  |
+| [`findable-polish`](https://skillsmith.tech/findable-polish/) | `npx skills add arm-pz/findable-polish` |  |
+| [`fix-skill-visibility`](https://skillsmith.tech/fix-skill-visibility/) | `npx skills add arm-pz/fix-skill-visibility` |  |
+| [`get-indexed`](https://skillsmith.tech/get-indexed/) | `npx skills add arm-pz/get-indexed` |  |
+| [`get-listed`](https://skillsmith.tech/get-listed/) | `npx skills add arm-pz/get-listed` |  |
+| [`insights-to-prompts`](https://skillsmith.tech/insights-to-prompts/) | `npx skills add arm-pz/insights-to-prompts` |  |
+| [`keyword-guard`](https://skillsmith.tech/keyword-guard/) | `npx skills add arm-pz/keyword-guard` |  |
+| [`keyword-resolver`](https://skillsmith.tech/keyword-resolver/) | `npx skills add arm-pz/keyword-resolver` |  |
+| [`opus-playbook`](https://skillsmith.tech/opus-playbook/) | `npx skills add arm-pz/opus-playbook` |  |
+| [`paper-trail`](https://skillsmith.tech/paper-trail/) | `npx skills add arm-pz/caffeinity-skills --skill paper-trail` |  |
+| [`platform-content`](https://skillsmith.tech/platform-content/) | `npx skills add arm-pz/platform-content` |  |
+| [`plugin-directory-gate`](https://skillsmith.tech/plugin-directory-gate/) | `npx skills add arm-pz/plugin-directory-gate` |  |
+| [`portable-harness`](https://skillsmith.tech/portable-harness/) | `npx skills add arm-pz/portable-harness` |  |
+| [`pre-ship-performance-audit`](https://skillsmith.tech/pre-ship-performance-audit/) | `npx skills add arm-pz/pre-ship-performance-audit` | [listing](https://clawhub.ai/arm-pz/skills/pre-ship-performance-audit) |
+| [`production-code`](https://skillsmith.tech/production-code/) | `npx skills add arm-pz/production-code` |  |
+| [`prompts-to-skill`](https://skillsmith.tech/prompts-to-skill/) | `npx skills add arm-pz/prompts-to-skill` |  |
+| [`prompts-to-skill-release`](https://skillsmith.tech/prompts-to-skill-release/) | `npx skills add arm-pz/prompts-to-skill-release` |  |
+| [`prompts-to-workflow`](https://skillsmith.tech/prompts-to-workflow/) | `npx skills add arm-pz/prompts-to-workflow` |  |
+| [`publish-pipeline`](https://skillsmith.tech/publish-pipeline/) | `npx skills add arm-pz/publish-pipeline` |  |
+| [`recruiter-lens`](https://skillsmith.tech/recruiter-lens/) | `npx skills add arm-pz/recruiter-lens` |  |
+| [`release-gate-chair`](https://skillsmith.tech/release-gate-chair/) | `npx skills add arm-pz/release-gate-chair` |  |
+| [`release-gate-ledger`](https://skillsmith.tech/release-gate-ledger/) | `npx skills add arm-pz/release-gate-ledger` |  |
+| [`release-gate-validator`](https://skillsmith.tech/release-gate-validator/) | `npx skills add arm-pz/release-gate-validator` |  |
+| [`replace-dead-tools`](https://skillsmith.tech/replace-dead-tools/) | `npx skills add arm-pz/replace-dead-tools` |  |
+| [`sales-copy`](https://skillsmith.tech/sales-copy/) | `npx skills add arm-pz/sales-copy` |  |
+| [`seo-polish`](https://skillsmith.tech/seo-polish/) | `npx skills add arm-pz/seo-polish` |  |
+| [`seo-sweep`](https://skillsmith.tech/seo-sweep/) | `npx skills add arm-pz/seo-sweep` |  |
+| [`session-retrace`](https://skillsmith.tech/session-retrace/) | `npx skills add arm-pz/session-retrace` |  |
+| [`setup-claude-advisor`](https://skillsmith.tech/setup-claude-advisor/) | `npx skills add arm-pz/setup-claude-advisor` |  |
+| [`ship-second-brain`](https://skillsmith.tech/ship-second-brain/) | `npx skills add arm-pz/ship-second-brain` |  |
+| [`site-prompt`](https://skillsmith.tech/site-prompt/) | `npx skills add arm-pz/site-prompt` |  |
+| [`skill-estate`](https://skillsmith.tech/skill-estate/) | `npx skills add arm-pz/caffeinity-skills --skill skill-estate` |  |
+| [`skill-launch`](https://skillsmith.tech/skill-launch/) | `npx skills add arm-pz/skill-launch` |  |
+| [`skill-to-mod`](https://skillsmith.tech/skill-to-mod/) | `npx skills add arm-pz/skill-to-mod` |  |
+| [`solo-income-blueprint`](https://skillsmith.tech/solo-income-blueprint/) | `npx skills add arm-pz/solo-income-blueprint` | [listing](https://clawhub.ai/arm-pz/skills/solo-income-blueprint) |
+| [`study-system`](https://skillsmith.tech/study-system/) | `npx skills add arm-pz/study-system` |  |
+| [`tune-and-polish`](https://skillsmith.tech/tune-and-polish/) | `npx skills add arm-pz/tune-and-polish` |  |
+| [`tune-and-ship`](https://skillsmith.tech/tune-and-ship/) | `npx skills add arm-pz/caffeinity-skills --skill tune-and-ship` |  |
+| [`upstream-check`](https://skillsmith.tech/upstream-check/) | `npx skills add arm-pz/upstream-check` |  |
+| [`upstream-polish`](https://skillsmith.tech/upstream-polish/) | `npx skills add arm-pz/upstream-polish` |  |
+| [`verify-search-visibility`](https://skillsmith.tech/verify-search-visibility/) | `npx skills add arm-pz/verify-search-visibility` |  |
+| [`workflow-router`](https://skillsmith.tech/workflow-router/) | `npx skills add arm-pz/caffeinity-skills --skill workflow-router` |  |
+| [`x-client-calendar`](https://skillsmith.tech/x-client-calendar/) | `npx skills add arm-pz/caffeinity-skills --skill x-client-calendar` | [listing](https://clawhub.ai/arm-pz/skills/x-client-calendar) |
+
 ## The agents
 
 Each agent runs one workflow and preloads the skills it needs. In Claude Code, ask for it by name
@@ -85,10 +164,10 @@ Single runs vary, so treat a case as a real miss when it fails twice.
 /plugin install wordsmith@caffeinity-skills
 ```
 
-Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`.
+Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`, `x-client-calendar`.
 
 Most of those plugins live in their own repository; `workflow-router`, `paper-trail`, `course-builder`,
-`agent-audit`, `skill-estate`, `tune-and-ship` and `skills-to-dynamic-workflow` live in this one, under
+`agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow` and `x-client-calendar` live in this one, under
 `plugins/`. `.claude-plugin/marketplace.json` lists every source. The `release-gate` plugin is built
 from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair).
 
