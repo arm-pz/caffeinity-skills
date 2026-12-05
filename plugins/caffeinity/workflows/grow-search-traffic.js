@@ -140,7 +140,14 @@ if (input.mode === 'verify') {
       `Baseline:\n${input.baseline || 'not given'}\nChanges that shipped: ${input.shipped || 'not given'}`,
       'the follow-up window or comparable evidence is unavailable; record what remains pending', { ...SONNET_HIGH, phase: 'Verify' }),
   ])
-  return { workflow: NAME, status: 'done', mode: 'verify', indexing: indexed, verification: verified }
+  // Either half not finishing means the measurement is incomplete, so the run says so.
+  const unfinished = [['get-indexed', indexed], ['verify-search-visibility', verified]]
+    .filter(([, r]) => !r || r.status !== 'done')
+    .map(([skill, r]) => `${skill}: ${r ? r.stopReason || r.status : 'did not finish'}`)
+  return { workflow: NAME, status: unfinished.length ? 'stopped_at_gate' : 'done', mode: 'verify',
+    reason: unfinished.length ? unfinished.join('; ') : null,
+    askUser: [indexed, verified].map(r => r && r.askUser).filter(Boolean).join(' ') || null,
+    indexing: indexed, verification: verified }
 }
 
 phase('Diagnose')
@@ -160,15 +167,23 @@ const [crawl, keywords] = await parallel([
   () => step(3, 'keyword-guard', 'the query baseline, titles, H1s, canonicals and sitemap inventory',
     `Site: ${input.site}\n\nDiagnosis:\n${diag.handsOn}`, 'the user has not approved a map needed for copy changes', { ...SONNET, phase: 'Crawl and keywords' }),
 ])
+// The copy step works from the crawl's technical findings as well as the map, so either one not
+// finishing stops the run here.
+if (!crawl || crawl.status !== 'done') {
+  return stoppedAt(NAME, 2, 'seo-crawl', crawl, { output: keywords ? keywords.handsOn : '', baseline: diag.handsOn })
+}
 const map = keywords || { status: 'stopped', handsOn: '', stopReason: 'keyword-guard did not finish' }
 if (map.status !== 'done') {
   return { workflow: NAME, status: 'stopped_at_gate', stoppedAt: 3, reason: map.stopReason, askUser: map.askUser,
-    output: `${crawl ? crawl.handsOn : ''}\n\n${map.handsOn}`, baseline: diag.handsOn }
+    output: `${crawl.handsOn}\n\n${map.handsOn}`, baseline: diag.handsOn }
 }
 
 phase('Copy')
-const copy = await step(4, 'wordsmith', 'confirmed copy findings and the ownership map',
-  `Diagnosis:\n${diag.handsOn}\n\nKeyword ownership map:\n${map.handsOn}`, null, SONNET)
+const copy = await step(4, 'wordsmith', 'confirmed copy findings, the crawl findings and the ownership map',
+  `Diagnosis:\n${diag.handsOn}\n\nCrawl findings:\n${crawl.handsOn}\n\nKeyword ownership map:\n${map.handsOn}`, null, SONNET)
+if (copy.status !== 'done') {
+  return stoppedAt(NAME, 4, 'wordsmith', copy, { baseline: diag.handsOn, crawl: crawl.handsOn, keywordMap: map.handsOn })
+}
 
 phase('Extras')
 const extras = await parallel([
@@ -182,7 +197,7 @@ return {
   workflow: NAME,
   status: 'done',
   baseline: diag.handsOn,
-  crawl: crawl ? crawl.handsOn : null,
+  crawl: crawl.handsOn,
   keywordMap: map.handsOn,
   copy: copy.handsOn,
   performance: extras[0] ? extras[0].handsOn : null,

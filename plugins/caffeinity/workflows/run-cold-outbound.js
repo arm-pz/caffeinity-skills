@@ -143,9 +143,15 @@ const [ops, copy] = await parallel([
   () => step(3, 'sales-copy', 'the offer and the audience',
     `Offer: ${input.offer || 'not given'}\nAudience: ${input.audience || input.icp}`, null, { ...SONNET, phase: 'Infrastructure and copy' }),
 ])
+// Both halves are needed to start sending, so either one not finishing stops the run and says which.
+const unfinished = [['cold-email-ops', ops], ['sales-copy', copy]]
+  .filter(([, r]) => !r || r.status !== 'done')
+  .map(([skill, r]) => `${skill}: ${r ? r.stopReason || r.status : 'did not finish'}`)
 return {
   workflow: NAME,
-  status: 'done',
+  status: unfinished.length ? 'stopped_at_gate' : 'done',
+  reason: unfinished.length ? unfinished.join('; ') : null,
+  askUser: [ops, copy].map(r => r && r.askUser).filter(Boolean).join(' ') || null,
   listVerdict: gate.verdict || null,
   infrastructure: ops ? ops.handsOn : null,
   sequence: copy ? copy.handsOn : null,

@@ -132,9 +132,10 @@ const [brief, readout] = await parallel([
   () => step(1, 'research-brief', 'the question', `Question: ${input.question}`, null, { ...SONNET_HIGH, phase: 'Evidence' }),
   async () => input.data ? step(2, 'data-readout', "the user's own dataset", `Dataset: ${input.data}\nQuestion: ${input.question}`, null, { ...SONNET, phase: 'Evidence' }) : null,
 ])
-if (!brief || brief.status !== 'done') {
-  return { workflow: NAME, status: 'stopped_at_gate', stoppedAt: 1, reason: brief ? brief.stopReason : 'research-brief did not finish' }
-}
+if (!brief || brief.status !== 'done') return stoppedAt(NAME, 1, 'research-brief', brief)
+// A dataset the user gave is part of the evidence, so a readout that did not finish stops the memo
+// rather than leaving it to be written without the data.
+if (input.data && (!readout || readout.status !== 'done')) return stoppedAt(NAME, 2, 'data-readout', readout)
 const evidence = `Brief:\n${brief.handsOn}${readout ? `\n\nData readout:\n${readout.handsOn}` : ''}`
 
 phase('Stress test')
@@ -143,9 +144,14 @@ const tested = input.artifact
   ? await step(3, 'do-better', 'one artifact to make as good as possible', `Artifact: ${input.artifact}\n\n${evidence}`, null, OPUS)
   : await step(3, 'crash-test', 'the brief and the decision to make', `Decision: ${input.question}\n\n${evidence}`, null, OPUS)
 
+const testSkill = input.artifact ? 'do-better' : 'crash-test'
+if (tested.status !== 'done') return stoppedAt(NAME, 3, testSkill, tested, { brief: brief.handsOn })
+
 phase('Memo')
 const memo = await step(4, 'strategy-memo', 'the brief and the crash-tested option',
   `${evidence}\n\nStress test:\n${tested.handsOn}`, null, OPUS)
 
-return { workflow: NAME, status: memo.status, memo: memo.handsOn, stressTest: tested.handsOn, brief: brief.handsOn,
+if (memo.status !== 'done') return stoppedAt(NAME, 4, 'strategy-memo', memo, { stressTest: tested.handsOn, brief: brief.handsOn })
+
+return { workflow: NAME, status: 'done', memo: memo.handsOn, proposedActions: memo.proposedActions || [], stressTest: tested.handsOn, brief: brief.handsOn,
   readout: readout ? readout.handsOn : null }
