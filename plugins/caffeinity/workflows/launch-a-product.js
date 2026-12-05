@@ -1,7 +1,7 @@
 export const meta = {
   name: 'launch-a-product',
   description: 'Workflow 9 · launch-a-product: take one person from an idea to a launched, gated, promoted product. Picks the offer, builds the site, writes the policy pages, runs launch-safely, then writes launch content.',
-  whenToUse: 'When you want to start a small online product alone. Pass {skills, time, budget}.',
+  whenToUse: 'When you want to start a small online product alone. Pass {skills, time, budget}, plus {url, source} for the release gate: url is the staging or live URL to test, source the app\'s folder.',
   phases: [
     { title: 'Offer', detail: 'solo-income-blueprint', model: 'opus' },
     { title: 'Build', detail: 'site-prompt then production-code in its own worktree', model: 'sonnet' },
@@ -136,14 +136,25 @@ const build = await chain(NAME, [
   { n: 2, skill: 'site-prompt', phase: 'Build', opts: SONNET,
     receives: 'the offer as a website topic' },
   { n: 3, skill: 'production-code', phase: 'Build', opts: { ...SONNET_HIGH, isolation: 'worktree' },
-    receives: 'the prompt or the code to finish' },
+    receives: 'the prompt or the code to finish',
+    // Commit to a branch and propose the merge, so the run pauses here and the policy pages and the
+    // release gate work from the code you approved, not from an unmerged worktree.
+    input: c => `${c}\n\nCommit the finished code to a new branch, never the default branch, and list merging that branch as a proposed action.` },
   { n: 4, skill: 'paper-trail', phase: 'Policies', opts: SONNET,
     receives: 'the offer, the built site and what it collects, stores, shares and charges',
+    input: (c, outs) => `Offer:\n${outs[1] || 'not recorded'}\n\nThe built site:\n${c}`,
     stopsWhen: 'a [NEEDS: ...] fact is unanswered, or a lawyer-review trigger applies' },
 ], '')
 if (build.status !== 'done') return build
 
-// Step 5 is Workflow 3 in full, so reuse it instead of copying it.
+const outs = build.outs || {}
+const offer = outs[1] || ''
+
+// Step 5 is Workflow 3 in full, so reuse it instead of copying it. It needs a URL to test.
+if (!input.url) {
+  return { ...needInput(NAME, ['url'], { url: 'https://staging.example.com', source: '.', isolatedEnv: 'http://localhost:3000' }),
+    stoppedAt: 5, skill: 'launch-safely', output: build.output, resume: { ...input, from: 5, carried: build.output, outs } }
+}
 phase('Release gate')
 let gate
 try {
@@ -153,11 +164,13 @@ try {
 }
 if (!gate || gate.posture !== 'ready') {
   return { workflow: NAME, status: 'stopped_at_gate', stoppedAt: 5, skill: 'launch-safely', gate,
-    output: build.output, resume: { ...input, from: 5, carried: build.output } }
+    output: build.output, resume: { ...input, from: 5, carried: build.output, outs } }
 }
 
 phase('Launch content')
 const content = await step(6, 'platform-content', 'the offer, the platform and the audience',
-  `${build.output}\n\nPlatforms: ${input.platforms || 'pick the two that fit the audience'}`, null, SONNET)
-return { workflow: NAME, status: 'done', product: build.output, gate, launchContent: content.handsOn,
+  `Offer:\n${offer}\n\nPlatforms: ${input.platforms || 'pick the two that fit the audience'}`, null, SONNET)
+const product = { offer, site: outs[3] || null, policies: outs[4] || build.output }
+if (content.status !== 'done') return stoppedAt(NAME, 6, 'platform-content', content, { product, gate })
+return { workflow: NAME, status: 'done', product, gate, launchContent: content.handsOn,
   proposedActions: content.proposedActions || [] }

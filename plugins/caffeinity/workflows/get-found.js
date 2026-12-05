@@ -146,5 +146,7 @@ return chain(NAME, [
     receives: 'the live site, when step 2 published new or changed pages',
     when: () => input.published !== false,
     whenNot: 'step 2 published nothing new',
+    // Step 3 reports on the clones, so take what step 2 actually published, not the step before.
+    input: (c, outs) => `Site: ${input.site || 'https://skillsmith.tech'}\n\nWhat step 2 published:\n${outs[2] || 'not recorded; read the live site'}`,
     stopsWhen: 'a page is not live or cannot be indexed; send it back to seo-crawl' },
 ], '')

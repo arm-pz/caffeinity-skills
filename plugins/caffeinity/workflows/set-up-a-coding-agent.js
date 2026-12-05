@@ -147,5 +147,6 @@ return chain(NAME, [
     receives: 'the next large, long or unattended task, with the tiers and culprits from the steps before',
     when: () => Boolean(input.nextTask),
     whenNot: 'optional: pass nextTask',
-    input: c => `${c}\n\nNext task: ${input.nextTask}` },
+    // Take the tiers and culprits from the steps that produced them, whichever of them ran.
+    input: (c, outs) => `Next task: ${input.nextTask}\n\nModel tiers (step 2):\n${outs[2] || 'step 2 did not run'}\n\nUsage culprits (step 3):\n${outs[3] || 'step 3 did not run'}` },
 ], '')
