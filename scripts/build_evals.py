@@ -57,7 +57,12 @@ def load():
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     skills = sorted(p.name for p in (PLUGIN / "skills").iterdir() if (p / "SKILL.md").is_file())
     # Skills that live in this repo count before the hourly rebuild has bundled them.
-    known = set(skills) | {p.parent.name for p in ROOT.glob("plugins/*/skills/*/SKILL.md")}
+    # A marketplace plugin fetched from another GitHub repo counts too, so a case can
+    # name it without this repo carrying a copy.
+    market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    registered = {p["name"] for p in market["plugins"]
+                  if isinstance(p.get("source"), dict) and p["source"].get("source") == "github"}
+    known = set(skills) | {p.parent.name for p in ROOT.glob("plugins/*/skills/*/SKILL.md")} | registered
     agents = {a["name"] for a in json.loads((PLUGIN / "agents.json").read_text(encoding="utf-8"))["agents"]}
     errors, seen, covered, delegated = [], set(), set(), set()
     for case in data["cases"]:
@@ -82,7 +87,7 @@ def load():
             delegated.add(agent)
         for name in ([expect] if expect else []) + nots:
             if name not in known:
-                errors.append(f"{cid}: {name} is neither bundled nor in this repo")
+                errors.append(f"{cid}: {name} is neither bundled, in this repo, nor a marketplace plugin from another repo")
         if expect in nots:
             errors.append(f"{cid}: {expect} is both expected and forbidden")
         if expect:

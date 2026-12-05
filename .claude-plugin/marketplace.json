@@ -47,7 +47,10 @@
     },
     {
       "name": "x-growth-post",
-      "source": "./plugins/x-growth-post",
+      "source": {
+        "source": "github",
+        "repo": "arm-pz/x-growth-post"
+      },
       "description": "Drafts an original X post for Abdul Rahman promoting Skillsmith: a link-free main post plus a first reply with the GitHub link. Only drafts; he presses Post."
     },
     {
