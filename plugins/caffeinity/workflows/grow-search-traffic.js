@@ -61,26 +61,44 @@ function needInput(name, missing, example) {
   return { workflow: name, status: 'needs_input', missing, example }
 }
 
-// Runs steps in order, starting at args.from (default 1). Each step receives the previous step's
-// output verbatim. The run ends at the first step that stops at its gate or prepares an outward
-// action, and the result says how to resume: pass `resume` back as args, with `decisions` added.
+// For a step called directly rather than through chain(): the result to return when it did not
+// finish, so a stopped, skipped or failed step never ends a run as `done`.
+function stoppedAt(name, n, skill, r, extra) {
+  return {
+    workflow: name,
+    status: 'stopped_at_gate',
+    stoppedAt: n,
+    skill,
+    reason: r ? r.stopReason || `${skill} returned ${r.status}` : `${skill} did not finish`,
+    askUser: (r && r.askUser) || null,
+    ...extra,
+  }
+}
+
+// Runs steps in order, starting at args.from (default 1). A step's `input(carried, outs)` gets the
+// previous step's output and every earlier output by step number (outs[1], outs[2]...); with no
+// `input` it gets the previous output verbatim. A required step (one with no `when`) that comes back
+// skipped, because its skill is missing, stops the run so later steps never work from stale input.
+// The run ends at the first step that stops at its gate or prepares an outward action, and the
+// result says how to resume: pass `resume` back as args, with `decisions` added.
 async function chain(name, steps, firstInput) {
   const from = Math.max(1, Number(input.from) || 1)
   let carried = input.carried || firstInput
+  const outs = { ...(input.outs || {}) }
   const ran = []
   for (const s of steps) {
     if (s.n < from) continue
-    if (s.when && !s.when(carried)) {
+    if (s.when && !s.when(carried, outs)) {
       ran.push({ step: s.n, skill: s.skill, status: 'skipped', why: s.whenNot || 'does not apply' })
       continue
     }
     phase(s.phase)
-    const body = s.input ? s.input(carried) : carried
+    const body = s.input ? s.input(carried, outs) : carried
     const r = await step(s.n, s.skill, s.receives, body, s.stopsWhen, s.opts)
     ran.push({ step: s.n, skill: s.skill, status: r.status, verdict: r.verdict || null, stopReason: r.stopReason || null })
     const actions = r.proposedActions || []
-    if (r.status === 'stopped' || actions.length) {
-      const stopped = r.status === 'stopped'
+    const stopped = r.status === 'stopped' || (r.status === 'skipped' && !s.when)
+    if (stopped || actions.length) {
       return {
         workflow: name,
         status: stopped ? 'stopped_at_gate' : 'needs_approval',
@@ -93,13 +111,16 @@ async function chain(name, steps, firstInput) {
         output: r.handsOn,
         // Stopped: rerun this step with the user's decision. Approved actions: carry on after it.
         resume: stopped
-          ? { ...input, from: s.n, carried }
-          : { ...input, from: s.n + 1, carried: r.handsOn },
+          ? { ...input, from: s.n, carried, outs }
+          : { ...input, from: s.n + 1, carried: r.handsOn, outs: { ...outs, [s.n]: r.handsOn } },
       }
     }
-    if (r.status === 'done') carried = r.handsOn
+    if (r.status === 'done') {
+      carried = r.handsOn
+      outs[s.n] = r.handsOn
+    }
   }
-  return { workflow: name, status: 'done', steps: ran, output: carried }
+  return { workflow: name, status: 'done', steps: ran, output: carried, outs }
 }
 // ---- end of shared preamble ----
 
