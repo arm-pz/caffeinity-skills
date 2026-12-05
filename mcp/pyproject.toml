@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillsmith-mcp"
+version = "0.1.0"
+description = "skillsmith.tech agent skills served over MCP (Skills extension), with a background harness inventory (Tasks extension)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Abdul Rahman P Z" }]
+dependencies = ["mcp>=2.3,<3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+skillsmith-mcp = "skillsmith_mcp.server:main"
+
+[project.urls]
+Homepage = "https://skillsmith.tech"
+Source = "https://github.com/arm-pz/caffeinity-skills/tree/main/mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
