@@ -1,0 +1,1 @@
+Agent skill that drafts X (Twitter) launch posts for open-source dev tools: a link-free hook post plus a first reply with the repo link, written to earn stars and forks. Plain technical voice, no hype. Drafts only, you press Post.

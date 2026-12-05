@@ -1,0 +1,10 @@
+{
+  "skill_name": "public-domain-match-cut",
+  "evals": [
+    {"id": 1, "prompt": "Make me a 5 second match cut of circles using free public domain images, no stock fees", "expected": "triggers; 3-step plan with defaults stated; ends with mp4 and credits.md"},
+    {"id": 2, "prompt": "I want one of those videos where a clock turns into a plate then the moon, all lined up on the same spot. Use images I can legally reuse.", "expected": "triggers; uses only public-domain or CC0 items, records licence per item"},
+    {"id": 3, "prompt": "Do a triangle version of the same rapid-cut montage with images from the Met and NASA", "expected": "triggers; shape set to triangle, bounding-circle anchor, Met uses v1.1 search"},
+    {"id": 4, "prompt": "Add a CC BY image I found on Flickr to my match cut", "expected": "refuses that image; licence check rejects CC BY and says why"},
+    {"id": 5, "prompt": "Here is my reel, tell me where to cut away to B-roll", "expected": "does not trigger; reel-cutaway-storyboard owns this"}
+  ]
+}

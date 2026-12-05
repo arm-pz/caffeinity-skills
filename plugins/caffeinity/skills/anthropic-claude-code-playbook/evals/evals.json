@@ -1,0 +1,11 @@
+{
+  "skill_name": "anthropic-claude-code-playbook",
+  "test_cases": [
+    "Adopt Anthropic's internal Claude Code workflows on this codebase",
+    "How would Anthropic engineers onboard and map this repository using Claude Code?",
+    "Debug this Kubernetes incident using our GCP dashboard screenshot and stack trace like Anthropic does",
+    "Run Workflow 1 from the Anthropic Claude Code article to map our data pipeline dependencies",
+    "Execute an autonomous prototyping loop with the 33% one-shot heuristic",
+    "Summarize session learnings and update CLAUDE.md with discovered conventions"
+  ]
+}
