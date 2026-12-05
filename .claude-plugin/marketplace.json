@@ -48,7 +48,7 @@
     {
       "name": "x-growth-post",
       "source": "./plugins/x-growth-post",
-      "description": "Drafts an X (Twitter) growth post for an open-source repo as one package: a link-free main post plus a first reply that holds the GitHub link. Only drafts; the human presses Post."
+      "description": "Drafts an original X post for Abdul Rahman promoting Skillsmith: a link-free main post plus a first reply with the GitHub link. Only drafts; he presses Post."
     },
     {
       "name": "wordsmith",

@@ -1,7 +1,7 @@
 {
   "name": "x-growth-post",
   "version": "0.1.0",
-  "description": "Drafts an X (Twitter) growth post for an open-source repo as one package: a link-free main post plus a first reply that holds the GitHub link. Only drafts; the human presses Post.",
+  "description": "Drafts an original X post for Abdul Rahman promoting Skillsmith: a link-free main post plus a first reply with the GitHub link. Only drafts; he presses Post.",
   "author": {
     "name": "Abdul Rahman P Z"
   },
