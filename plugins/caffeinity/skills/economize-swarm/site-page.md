@@ -1,24 +1,31 @@
 ---
-title: "economize-swarm: Cut Swarm & EGM Token Burn (Claude, Codex)"
-description: "Gate Swarm and EGM fan-out, pin lighter worker models, share one context packet, and stop Wave 2 on blockers across Claude Code, Codex, and Antigravity."
+title: "economize-swarm: Stop EGM Goldfish and Swarm Agents Running on Opus"
+description: "Stop EGM goldfish and Swarm workers inheriting Opus: pin haiku/flash on every spawn, share one context packet, report usage. Claude Code, Codex, Antigravity."
 slug: economize-swarm
 repo: https://github.com/arm-pz/economize-swarm
 install: "npx skills add arm-pz/economize-swarm --skill economize-swarm"
-tags: [agent-skills, claude-code, codex-cli, antigravity, multi-agent, subagents, token-optimization, quota-management]
+tags: [agent-skills, claude-code, codex-cli, antigravity, egm, multi-agent, subagents, token-optimization, quota-management]
 ---
 
-# economize-swarm: Cut Multi-Agent & EGM Token Burn
+# economize-swarm: Stop Your Goldfish Running on Opus
 
-An agent skill for Claude Code, Codex, and Antigravity that stops multi-agent swarms and multi-lens EGM (Goldfish) reviews from burning through your quota. Instead of letting spawned reviewers inherit frontier models and `xhigh` effort or re-read the entire repository independently, it enforces a four-step gate before and during every fan-out.
+When an EGM elephant runs on Opus, every goldfish it spawns runs on Opus too, unless the spawn
+says otherwise. Agent Swarms do the same. economize-swarm is a standalone agent skill that makes
+the lead conduct every spawn: a light model for each goldfish, a mid-tier one for workers, and
+the frontier model only for the elephant's final call.
 
-## What you can ask it
+## What it does
 
-| Step / Mode | What it does |
+| Step | What it does |
 | :--- | :--- |
-| **1. Fan-out gate** | Scores parallelism, blast radius, and check cost; keeps low-stakes or shared-file work on a single agent (`0` spawns) |
-| **2. Per-seat tiering** | Pins fast/light models and `low`/`medium` effort to scouts, workers, and Wave-1 lenses; reserves frontier models for synthesis (`references/model-tiers.md`) |
-| **3. Shared packet + brief** | Extracts `file:line` slices once into a static prefix packet and enforces a bullet-only return schema (`references/egm-lens-tiers.md`) |
-| **4. Wave-1 circuit breaker** | Runs 2–3 core lenses or pilot workers first, verifies served models and `/usage` delta, halts Wave 2 on blockers, and caps retries at 2 |
+| **0. Baseline** | Notes usage before the first spawn |
+| **1. Size the run** | Keeps a docs tweak or small diff on the elephant alone; slim EGM for medium risk; waves for high risk |
+| **2. Pin every spawn** | `haiku` / `flash` at `low` for goldfish, `sonnet` at `medium` for workers (`references/model-tiers.md`) |
+| **3. One packet** | Diff + `file:line` slices read once and shared; bullet-only returns capped at 150–250 tokens (`references/egm-lens-tiers.md`) |
+| **4. Waves + served-model check** | Wave 1 first; confirms children ran on the model they were given; stops on a blocker |
+| **5. Report** | Seats requested vs served, Wave-1 result, usage before and after |
+
+Your lenses, waves and workers keep their shape. Only the settings that waste money change.
 
 ## Install
 
@@ -27,31 +34,31 @@ npx skills add arm-pz/economize-swarm --skill economize-swarm
 ```
 
 Manual install options:
-- **Claude Code:** Copy `economize-swarm/` into `~/.claude/skills/` or `.claude/skills/`.
-- **Codex:** Copy `economize-swarm/` into `~/.codex/skills/`.
-- **Antigravity / Agents:** Copy `economize-swarm/` into `~/.gemini/config/skills/` or `~/.agents/skills/`.
-- **Claude app / web:** Upload `economize-swarm.zip` in Skills settings.
+- **Claude Code:** copy `economize-swarm/` into `~/.claude/skills/` or `.claude/skills/`.
+- **Codex:** copy `economize-swarm/` into `~/.codex/skills/`.
+- **Antigravity / Agents:** copy `economize-swarm/` into `~/.gemini/config/skills/` or `~/.agents/skills/`.
+- **Claude app / web:** upload `economize-swarm.zip` in Skills settings.
+
+It needs no other skill.
 
 ## Example
 
-*[Slot reserved for a real before-and-after `/usage` trace from a live Swarm or EGM run; wait for an executed run rather than inventing sample numbers.]*
+*[Slot reserved for a real before-and-after usage trace from a pinned EGM run. Fill it from an
+executed run, not sample numbers.]*
 
 ## Questions
 
-**Does this edit my `~/.claude` or `.codex` configuration files?**
-No. `economize-swarm` governs live Swarm and EGM runs. Persistent config file diffs belong to `setup-claude-advisor`.
+**Does it change my config files?**
+Not on its own. If the same goldfish keep running on the wrong model, it offers a `goldfish`
+subagent file that pins `haiku` permanently, shows it to you, and writes it only if you say yes.
 
-**How is this different from `economize-calls`?**
-`economize-calls` optimizes single-agent tool calls and prompt caching. `economize-swarm` governs multi-agent fan-out, worker model inheritance, shared context packets, and Wave-1 early stopping.
+**Does it change how my EGM works?**
+No. Same lenses and waves. It sets the model and effort on each spawn, shares one context packet,
+caps the returns, and stops early on a blocker.
 
-**Does it run a fixed 4-seat debate?**
-No. Fixed 4-seat architecture debates belong to `crash-test`.
+**What if I want the full run anyway?**
+It runs it, with every seat pinned, and reports what it cost.
 
 ## Related
 
-- `choose-effort` — recommends single-task effort levels and Codex Ultra mode
-- `setup-claude-advisor` — configures persistent subagent and advisor model tiers
-- `opus-playbook` — verifies 1-to-1 worker delegation diffs and calls Go/No-Go
-- `diagnose-usage` — audits past `/usage` drains
-- `economize-calls` — batches single-agent tool calls
 - [Source on GitHub](https://github.com/arm-pz/economize-swarm)

@@ -1,118 +1,115 @@
 ---
 name: economize-swarm
-version: 0.1.0
+version: 0.2.0
 description: >-
-  Cuts token and quota burn in EGM (multi-lens Goldfish) reviews and multi-agent Swarm runs
-  before and during execution. Gates whether to fan out at all, pins lighter models and effort
-  per worker or lens instead of inheriting the lead model, replaces repeated repo reads with one
-  shared context packet and capped bullet returns, and runs fail-fast Wave-1 checkpoints. Use
-  whenever the user asks to run EGM or a Swarm on a tight quota, stop subagents or Goldfish
-  reviewers from eating credits or inheriting xhigh effort, or optimize multi-agent token usage.
-  Not for single-agent tool batching (use economize-calls), 1-to-1 delegation and diff checks
-  (use opus-playbook), single-task effort levels (use choose-effort), persistent config file
-  edits (use setup-claude-advisor), post-run usage drain audits (use diagnose-usage), or running
-  a 4-seat debate (use crash-test).
+  Conductor for EGM (Elephant Goldfish Model) reviews and agent Swarms that stops every spawned
+  goldfish, reviewer or worker from inheriting the lead's frontier model and effort. Pins a
+  lighter model and effort on each spawn, checks which model actually served it, shares one
+  context packet instead of repeated repo reads, caps returns to short bullets, stops on the
+  first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM,
+  Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or
+  Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run
+  cheaper. Not for a single agent working alone with no subagents.
 ---
 
 # economize-swarm
 
-Keep multi-agent reviews and Swarms from burning quota on redundant reads, inherited `xhigh`
-effort, and unnecessary workers. Every run passes four sequential gates; stop at the first gate
-that says single-agent or halt.
+When the elephant (the lead session, often on a frontier model such as Opus) spawns goldfish
+(fresh-context reviewers) or Swarm workers, each child runs on the lead's model and effort
+unless the spawn says otherwise. That inheritance is most of the cost of an EGM or Swarm run.
+This skill makes the lead conduct every spawn: pick the seat, set its model and effort
+explicitly, and check what actually ran.
+
+The run keeps its shape. Lenses, waves and workers stay as the user planned them; only the
+settings that waste money change.
 
 ## Ground rules
 
-- **Break inheritance before spawning.** Never let mechanical workers or Wave-1 lenses inherit a
-  frontier lead model or `xhigh` effort. Pin explicit per-seat overrides, or drop the parent
-  session effort first if the runtime forces inheritance.
-- **Read once, slice for everyone.** The lead extracts exact `file:line` snippets or diffs once
-  into a static shared prefix. Workers do not explore outside assigned slices.
-- **Fail fast in waves.** Run Wave 1 with the minimum seats needed to catch blockers. Halt
-  remaining lenses or workers on the first blocking defect or unexpected quota spike.
-- **Cap return prose.** Require structured bullets only (`status | file:line | blocker? | fix`);
-  reject restatements of the prompt or unchanged code.
-- **Respect sibling owners.** Leave persistent config writes to `setup-claude-advisor`, 1-to-1 diff
-  verification to `opus-playbook`, and post-run `/usage` forensics to `diagnose-usage`.
+- **Set the model on every spawn.** A child with no model or effort set inherits the lead's.
+  This skill is the explicit instruction to set both, so do it on every spawn, not only the first.
+- **The elephant stays on the frontier model.** It builds the context packet, resolves
+  conflicts and makes the final call. Children do the narrow work.
+- **Read once.** The lead pulls the diff and the exact `file:line` slices once and gives every
+  child the same packet, so no child re-reads the repo.
+- **Stop early.** A confirmed blocker, or a child that ran on the wrong model, ends the wave.
+- **Say what was saved.** Every run ends with usage before and after.
 
 ## Workflow
 
-Run these four steps in order before scaling any EGM or Swarm job:
+### 0. Capture a usage baseline
 
-### 1. Gate fan-out before spawning
+Before the first spawn, note the current usage (`/usage` in Claude Code, `/status` in Codex, or
+the credit meter in Antigravity). Without it there is no way to show what the run cost.
 
-Score three conditions before creating any worker or review lens:
-- **Parallelism:** Tasks target disjoint files or genuinely independent questions.
-- **Blast radius:** Change is irreversible, security-sensitive, cross-module, or release-gating.
-- **Check cost:** Reviewing a worker's output is faster than doing the work once yourself.
+### 1. Size the run
 
-| Score | Execution tier | Fan-out cap |
+A small or low-risk job doesn't need goldfish at all: one agent reading a short diff is cheaper
+than briefing several. Size the run before spawning:
+
+| Job | Run | Children |
 | :--- | :--- | :--- |
-| Low blast radius OR shared files | Single agent (`low`/`medium`) | `0` Swarm workers, `0` EGM lenses |
-| Medium blast radius, independent | Slim EGM or Bounded Swarm | `2–3` Wave-1 lenses, or `<= 3` workers |
-| High blast radius, truly parallel | Progressive Full EGM / Swarm | Wave 1 (`2` lenses or pilot workers) before Wave 2 |
+| Docs, config or a small diff; or every task touches the same files | Elephant alone | `0` |
+| Medium risk, questions or files that don't overlap | Slim EGM or bounded Swarm | `2–3` goldfish, or `≤ 3` workers |
+| Security, data, release-gating or cross-module, truly parallel | Full EGM or Swarm, in waves | Wave 1 of `2–3`, then only the lenses the user planned |
 
-If the score lands on single agent, stop here and execute directly (applying `economize-calls` for
-batched reads).
+If the user explicitly wants the full run anyway, run it, with the seat pinning below.
 
-### 2. Pin models and effort per role
+### 2. Pin a model and effort on every spawn
 
-Assign explicit model and effort tiers by seat instead of inheriting defaults. Open
-`references/model-tiers.md` when mapping roles to Antigravity (`swarm` / `invoke_subagent`),
-Claude Code, or Codex controls.
+| Seat | Claude Code | Codex | Antigravity | Effort |
+| :--- | :--- | :--- | :--- | :--- |
+| **Goldfish reviewer, scout, reader** | `haiku` (`sonnet` for a hard lens) | lightest available model | `flash_lite` or `flash` | `low` |
+| **Swarm worker that edits files** | `sonnet` | mid-tier model | `flash` or mid-tier | `medium` |
+| **Elephant / final call** | stays on the session model | stays | stays | `high` |
 
-| Seat | Tier | Effort | Allowed work |
-| :--- | :--- | :--- | :--- |
-| **Scouts / Readers / Wave-1 EGM Lenses** | Fast / light (`flash`, `flash_lite`, `haiku`, `mini`) | `low` | Read shared packet, find defects, list `file:line` hits |
-| **Scoped Swarm Workers** | Mid-tier (`sonnet`, standard worker) | `medium` | Edit disjoint assigned files, run targeted tests |
-| **Lead Conductor / Final Arbiter** | Frontier (`pro`, `opus`) | `high` | Build shared packet, resolve conflicts, call Go/No-Go |
+Open `references/model-tiers.md` for the exact parameter on each runtime, the fallback when a
+runtime forces inheritance, and a subagent file that makes the pinning permanent.
 
-If the runtime forces subagents to inherit session effort (for example, default Claude Code
-subagent inheritance), drop the parent session to `medium` or `low` before spawning, and raise
-it back only for final synthesis if needed.
+Give goldfish the fewest tools they need (reading only, where the runtime allows it): a
+general-purpose subagent carries every tool's definition in its prompt, and that fixed overhead
+can cost more than the review. Name a model above the lead's only if the user asks for it.
 
-### 3. Send one shared packet and capped brief
+### 3. Send one packet and a capped brief
 
-Build one static **Context Packet** first (exact `file:line` slices, git diff, invariants, and test
-commands) and place it at the top of every worker/lens prompt so shared prefixes stay cacheable.
+Build the **Context Packet** once: the diff, the exact `file:line` slices, the invariants and
+the test commands. Put it first in every child's prompt, unchanged, so the shared prefix can be
+cached.
 
-Wrap each spawn in a bounded brief (`Goal`, `Context Packet`, `Done When`, `Disjoint Boundaries`,
-`Stop Rule`, `Return Schema`). Open `references/egm-lens-tiers.md` when setting up EGM/Goldfish
-waves, early-exit triggers, and the compact bullet-only return schema.
+Each brief then adds: `Goal`, `Done When`, `Boundaries` (the files or question this child owns),
+`Stop Rule` and the return schema in `references/egm-lens-tiers.md`. Cap each child at 150–250
+tokens of bullets. Give parallel editors disjoint files, or separate worktrees.
 
-- Require disjoint file ownership for any parallel editors (`workspace: "share"` or isolated
-  worktrees when editing concurrently).
-- Set a hard output cap per seat (150–250 tokens max, bullets only, zero prompt restatement).
+### 4. Run in waves, and check what served
 
-### 4. Execute in waves and checkpoint usage
+1. **Wave 1:** the two highest-signal goldfish (Correctness, and Security or Blast Radius; add
+   Tests as a third for high risk), or one or two pilot workers covering about 20% of the scope.
+2. **Check the served model.** When the first child returns, confirm it ran on the model it was
+   given, not a silent fallback to the lead's model. Use whatever the runtime shows: the per-model
+   breakdown in `/usage`, `/subagents` in Codex, or the child's run details. If it fell back,
+   stop and fix the spawn before paying for more.
+3. **Stop on a blocker.** If Wave 1 finds a confirmed blocker with a `file:line` or a failing
+   command, skip Wave 2 and fix it first.
+4. **Wave 2 only if it's earned.** Run it only when Wave 1 found `0` blockers and the job is
+   high-risk, and only with the lenses or workers the user planned. Never add seats on your own.
+5. **Two misses, then take over.** If a child misses `Done When` twice, the elephant does that
+   part itself or re-scopes it.
 
-1. **Run Wave 1 first:** Launch only the 2 highest-signal EGM lenses (Correctness/Tests and
-   Security/Blast-Radius) or 1–2 pilot Swarm workers (~20% scope).
-2. **Apply the circuit breaker:** If Wave 1 hits a `NO-GO` blocker, **halt Wave 2 immediately** and
-   fix the flaw before paying for additional lenses or workers.
-3. **Verify served models and burn:** Confirm each finished Wave-1 child actually ran on its
-   pinned light/mid model (not a silent frontier fallback) and check `/usage` or credit delta
-   before releasing Wave 2.
-4. **Enforce the 2-return cap:** If a worker misses `Done When` twice, stop retrying—have the lead
-   take over or re-scope.
+Don't add review steps between waves beyond these checks: a reviewer on every step costs more
+than it catches.
 
-## Record
+### 5. Report
 
-Include this 5-line audit summary whenever an EGM or Swarm run finishes or halts early:
+End every run, finished or stopped early, with:
 
 ```text
-Tier:        Single | Slim EGM | Bounded Swarm | Progressive Full
-Seats:       <role: requested_model (served_model) @ effort>
-Shared:      <packet source / disjoint scopes>
-Wave-1 gate: PASS | HALT (<blocker or quota spike>)
-Outcome:     GO | NO-GO | Escalated (<handoff>)
+Run:         Elephant alone | Slim EGM | Bounded Swarm | Full, in waves
+Seats:       <role: requested model (served model) @ effort>, or "elephant only"
+Packet:      <what was shared / who owned which files>
+Wave 1:      PASS | STOPPED (<blocker or wrong model>) | n/a (no children)
+Usage:       <before> -> <after> (<delta>)
+Outcome:     GO | NO-GO | <what is left>
 ```
 
-## Hand off
-
-Offer the matching sibling in one line with the exact artifact it needs; never run it uninvited:
-- **Single-task 1-to-1 delegation or diff verification** → `opus-playbook` (pass brief + base commit).
-- **Single-agent effort level or Ultra decision** → `choose-effort` (pass task scope + stakes).
-- **Persistent `~/.claude` or `.codex` model tiering** → `setup-claude-advisor` (pass served-vs-requested drift).
-- **Post-run quota forensics** → `diagnose-usage` (pass `/usage` paste + Wave-1 record).
-- **Single-agent tool batching & prefix caching** → `economize-calls` (pass single-agent task).
-- **Fixed 4-seat architecture debate** → `crash-test` (pass decision brief).
+If the same seats keep running on the wrong model across sessions, offer (don't apply) the
+permanent subagent file in `references/model-tiers.md`, and show it before writing anything to
+the user's config.
