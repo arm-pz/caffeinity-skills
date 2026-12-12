@@ -46,6 +46,14 @@
       "description": "Turns a workflow or an ordered set of skills into a Claude Code dynamic workflow script: maps each step, turns approvals and pushes into resume points, picks Sonnet or Opus per step, and checks the script with a dry run that spends no tokens."
     },
     {
+      "name": "x-growth-post",
+      "source": {
+        "source": "github",
+        "repo": "arm-pz/x-growth-post"
+      },
+      "description": "Drafts an original X post for Abdul Rahman promoting Skillsmith: a link-free main post plus a first reply with the GitHub link. Only drafts; he presses Post."
+    },
+    {
       "name": "wordsmith",
       "source": {
         "source": "github",
