@@ -60,26 +60,44 @@ function needInput(name, missing, example) {
   return { workflow: name, status: 'needs_input', missing, example }
 }
 
-// Runs steps in order, starting at args.from (default 1). Each step receives the previous step's
-// output verbatim. The run ends at the first step that stops at its gate or prepares an outward
-// action, and the result says how to resume: pass `resume` back as args, with `decisions` added.
+// For a step called directly rather than through chain(): the result to return when it did not
+// finish, so a stopped, skipped or failed step never ends a run as `done`.
+function stoppedAt(name, n, skill, r, extra) {
+  return {
+    workflow: name,
+    status: 'stopped_at_gate',
+    stoppedAt: n,
+    skill,
+    reason: r ? r.stopReason || `${skill} returned ${r.status}` : `${skill} did not finish`,
+    askUser: (r && r.askUser) || null,
+    ...extra,
+  }
+}
+
+// Runs steps in order, starting at args.from (default 1). A step's `input(carried, outs)` gets the
+// previous step's output and every earlier output by step number (outs[1], outs[2]...); with no
+// `input` it gets the previous output verbatim. A required step (one with no `when`) that comes back
+// skipped, because its skill is missing, stops the run so later steps never work from stale input.
+// The run ends at the first step that stops at its gate or prepares an outward action, and the
+// result says how to resume: pass `resume` back as args, with `decisions` added.
 async function chain(name, steps, firstInput) {
   const from = Math.max(1, Number(input.from) || 1)
   let carried = input.carried || firstInput
+  const outs = { ...(input.outs || {}) }
   const ran = []
   for (const s of steps) {
     if (s.n < from) continue
-    if (s.when && !s.when(carried)) {
+    if (s.when && !s.when(carried, outs)) {
       ran.push({ step: s.n, skill: s.skill, status: 'skipped', why: s.whenNot || 'does not apply' })
       continue
     }
     phase(s.phase)
-    const body = s.input ? s.input(carried) : carried
+    const body = s.input ? s.input(carried, outs) : carried
     const r = await step(s.n, s.skill, s.receives, body, s.stopsWhen, s.opts)
     ran.push({ step: s.n, skill: s.skill, status: r.status, verdict: r.verdict || null, stopReason: r.stopReason || null })
     const actions = r.proposedActions || []
-    if (r.status === 'stopped' || actions.length) {
-      const stopped = r.status === 'stopped'
+    const stopped = r.status === 'stopped' || (r.status === 'skipped' && !s.when)
+    if (stopped || actions.length) {
       return {
         workflow: name,
         status: stopped ? 'stopped_at_gate' : 'needs_approval',
@@ -92,13 +110,16 @@ async function chain(name, steps, firstInput) {
         output: r.handsOn,
         // Stopped: rerun this step with the user's decision. Approved actions: carry on after it.
         resume: stopped
-          ? { ...input, from: s.n, carried }
-          : { ...input, from: s.n + 1, carried: r.handsOn },
+          ? { ...input, from: s.n, carried, outs }
+          : { ...input, from: s.n + 1, carried: r.handsOn, outs: { ...outs, [s.n]: r.handsOn } },
       }
     }
-    if (r.status === 'done') carried = r.handsOn
+    if (r.status === 'done') {
+      carried = r.handsOn
+      outs[s.n] = r.handsOn
+    }
   }
-  return { workflow: name, status: 'done', steps: ran, output: carried }
+  return { workflow: name, status: 'done', steps: ran, output: carried, outs }
 }
 // ---- end of shared preamble ----
 
@@ -116,8 +137,11 @@ const found = await agent(stepPrompt(1, 'tune-skill',
   label: '1 · tune-skill regress', ...SONNET_HIGH,
   schema: {
     type: 'object',
-    required: ['regressions'],
+    required: ['status', 'regressions'],
     properties: {
+      status: { type: 'string', enum: ['done', 'stopped'] },
+      stopReason: { type: 'string' },
+      askUser: { type: 'string' },
       regressions: {
         type: 'array',
         items: {
@@ -130,7 +154,8 @@ const found = await agent(stepPrompt(1, 'tune-skill',
     },
   },
 })
-if (!found) return { workflow: NAME, status: 'stopped_at_gate', stoppedAt: 1, reason: 'the regression run did not finish' }
+// An empty list only means "no regressions" when the regression run itself finished.
+if (!found || found.status !== 'done') return stoppedAt(NAME, 1, 'tune-skill regress', found, { report: found ? found.report || null : null })
 if (!found.regressions.length) {
   return { workflow: NAME, status: 'done', regressions: 0, report: found.report || 'no regressions against the baseline' }
 }
@@ -139,33 +164,52 @@ const conflicts = found.regressions.filter(r => r.ownerConflict)
 const fixable = found.regressions.filter(r => !r.ownerConflict)
 
 phase('Fix')
-const fixes = await pipeline(fixable,
-  r => step(1, 'tune-skill', 'one regression in one skill',
-    `Skill: ${r.skill}\nRegression: ${r.finding}\nMake the one minimal, evidenced fix, re-check the skill, and set verdict to "behaviour changed" or "behaviour unchanged".`,
-    'a fix needs two skills to change which request they own', { ...SONNET, phase: 'Fix' }),
-  (fix, r) => ({ skill: r.skill, finding: r.finding, ...(fix || { status: 'stopped', handsOn: '' }) }),
-)
-const fixed = fixes.filter(Boolean)
+// One fix agent per skill, with every regression in that skill, so two agents never edit the same
+// SKILL.md at once. The verdict is a required boolean, so a missing or reworded verdict cannot pass.
+const FIX = {
+  ...STEP,
+  required: [...STEP.required, 'behaviourChanged'],
+  properties: { ...STEP.properties, behaviourChanged: { type: 'boolean', description: 'true if the fix changes how the skill behaves or triggers' } },
+}
+const bySkill = {}
+for (const r of fixable) (bySkill[r.skill] = bySkill[r.skill] || []).push(r.finding)
+const skills = Object.keys(bySkill)
+const fixes = await parallel(skills.map(skill => async () => {
+  const fix = await agent(stepPrompt(1, 'tune-skill', 'the regressions in one skill',
+    `Skill: ${skill}\nRegressions:\n${bySkill[skill].map(f => `- ${f}`).join('\n')}\nMake the minimal, evidenced fixes, re-check the skill, and set behaviourChanged.`,
+    'a fix needs two skills to change which request they own'), { label: `1 · tune-skill fix ${skill}`, phase: 'Fix', schema: FIX, ...SONNET })
+  return { skill, findings: bySkill[skill], ...(fix || { status: 'stopped', handsOn: '', stopReason: 'the fix did not finish' }) }
+}))
+const fixed = fixes.map((f, i) => f || { skill: skills[i], findings: bySkill[skills[i]], status: 'stopped', handsOn: '', stopReason: 'the fix did not finish' })
 
 phase('Re-release')
-const changed = fixed.filter(f => f.status === 'done' && f.verdict === 'behaviour changed')
-const releases = await pipeline(changed,
-  f => step(2, 'prompts-to-skill-release', 'a fixed skill whose behaviour changed, with its trigger cases',
-    `Skill: ${f.skill}\nFix:\n${f.handsOn}`, 'a trigger case fails and the user has not accepted it', { ...SONNET, phase: 'Re-release' }),
-)
+const changed = fixed.filter(f => f.status === 'done' && f.behaviourChanged === true)
+const releases = await parallel(changed.map(f => async () => ({ skill: f.skill,
+  ...(await step(2, 'prompts-to-skill-release', 'a fixed skill whose behaviour changed, with its trigger cases',
+    `Skill: ${f.skill}\nFix:\n${f.handsOn}`, 'a trigger case fails and the user has not accepted it', { ...SONNET, phase: 'Re-release' })) })))
+const released = releases.map((r, i) => r || { skill: changed[i].skill, status: 'stopped', stopReason: 'the release did not finish' })
 
 phase('Upstream')
 const upstream = await step(3, 'upstream-check', 'the local skill clones after the fixes',
   `Skill clones: ${input.clones}\nDo not push: list what is unpushed and the push you would make.`,
   'a clone has diverged from its remote', SONNET)
 
+// The run is only done when every fix, release and the upstream check finished; otherwise it says
+// what is left, so an unattended run never reports a stopped step as done.
+const unfinished = [
+  ...fixed.filter(f => f.status !== 'done').map(f => `fix ${f.skill}: ${f.stopReason || f.status}`),
+  ...released.filter(r => r.status !== 'done').map(r => `release ${r.skill}: ${r.stopReason || r.status}`),
+  ...(upstream.status !== 'done' ? [`upstream-check: ${upstream.stopReason || upstream.status}`] : []),
+]
 return {
   workflow: NAME,
-  status: conflicts.length ? 'needs_owner_pick' : 'done',
+  status: conflicts.length ? 'needs_owner_pick' : unfinished.length ? 'stopped_at_gate' : 'done',
+  unfinished,
+  askUser: [...fixed, ...released, upstream].map(r => r.askUser).filter(Boolean).join(' ') || null,
   regressions: found.regressions.length,
-  fixed: fixed.map(f => ({ skill: f.skill, status: f.status, stopReason: f.stopReason || null })),
+  fixed: fixed.map(f => ({ skill: f.skill, status: f.status, behaviourChanged: f.behaviourChanged === true, stopReason: f.stopReason || null })),
   needOwnerPick: conflicts,
-  releases: releases.filter(Boolean).map(r => ({ status: r.status, verdict: r.verdict || null })),
+  releases: released.map(r => ({ skill: r.skill, status: r.status, verdict: r.verdict || null })),
   upstream: upstream.handsOn,
-  proposedActions: [...fixed, ...releases.filter(Boolean), upstream].flatMap(r => r.proposedActions || []),
+  proposedActions: [...fixed, ...released, upstream].flatMap(r => r.proposedActions || []),
 }
