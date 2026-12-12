@@ -1,0 +1,1 @@
+Agent skill that tests whether one rule in your AGENTS.md or CLAUDE.md changes what your coding agent does. Builds an eval: a realistic task that never names the rule, a fresh repo per run, with-rule vs no-rule versions, scripted outcome and order graders, 5 runs each, pass rates and a regression baseline. From Daniel Moka's Eval Engineering 101.
