@@ -59,7 +59,33 @@ the children's tokens under `haiku` or `sonnet`, not under the lead's model.
 | **Worker that edits** | `flash` or mid-tier | mid-tier model, `workspace: "share"` | Disjoint file lists before adding parallel writers. |
 | **Elephant / coordinator** | parent session | coordinator | Writes the context packet once and makes the final call. |
 
-## 4. Across providers
+## 4. Kiro Crew (`spawn_run`)
+
+Set `harness: kiro` in the run flags (see `SKILL.md` step 0). Kiro Crew spawns children with the
+`spawn_run` tool. A child inherits the session's model unless `model` is set, so set it on every
+call. Model ids are listed by `kiro-cli chat --list-models --format json`.
+
+| Seat | `spawn_run` arguments |
+| :--- | :--- |
+| Goldfish reviewer, scout, reader | `model: claude-haiku-4.5` (Haiku takes no effort setting, so leave `reasoning_effort` out; the gateway drops it), `light: true`, `include_memory: false`, `include_lessons: false`, `include_project: false` |
+| Swarm worker that edits files | `model: claude-sonnet-4.5`, `reasoning_effort: medium`, `isolate: worktree` when workers share a repo |
+| Elephant / final call | not a spawn: stays on the session model |
+
+- Send all Wave-1 goldfish in one `spawn_run(tasks=[...])` call, then end the turn. Results arrive
+  as completion events; do not poll.
+- Withholding memory, lessons and project context (`include_*: false`) is the Kiro equivalent of
+  `tools: Read`: it removes the context a child would otherwise carry. The brief must then hold
+  everything the child needs, so put the context packet in the task text or a file under
+  `$KIROCREW_SCRATCH` that the child can read.
+- Setting `model` starts a separate process per child (about 0.55 GB each).
+  Check `resource_status` first and keep Wave 1 at 2 children when memory is `tight`.
+- Cap the return in the brief (verdict plus at most 5 bullets with `file:line`).
+
+**Check what served:** run `spawn_status` on each child after Wave 1 and read the model named in
+its transcript header. If it is not the model you set, stop. If the header names no model, record
+`served: not visible` in the report, the same as any harness that hides it.
+
+## 5. Across providers
 
 - Send bulk reading, searching and Wave-1 review to the cheapest fast tier in the active runtime.
 - Don't run the same wave on two providers for the same question. Escalate to another provider

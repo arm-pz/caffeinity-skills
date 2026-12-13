@@ -8,7 +8,7 @@ description: >-
   context packet instead of repeated repo reads, caps returns to short bullets, stops on the
   first blocker, and reports usage before and after. Use whenever the user runs or plans an EGM,
   Goldfish review, Swarm, multi-agent review or parallel subagents in Claude Code, Codex or
-  Antigravity, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run
+  Antigravity or Kiro Crew, says spawned agents run on Opus or burn quota, or asks to make a multi-agent run
   cheaper. Not for a single agent working alone with no subagents.
 ---
 
@@ -36,10 +36,13 @@ settings that waste money change.
 
 ## Workflow
 
-### 0. Capture a usage baseline
+### 0. Set the harness flag and capture a usage baseline
 
-Before the first spawn, note the current usage (`/usage` in Claude Code, `/status` in Codex, or
-the credit meter in Antigravity). Without it there is no way to show what the run cost.
+Name the runtime in a run flag so the right spawn parameters are used: `harness: claude-code`,
+`codex`, `antigravity` or `kiro`. If the user doesn't say, infer it from the tools you have
+(`spawn_run` means `kiro`). Then, before the first spawn, note the current usage (`/usage` in
+Claude Code, `/status` in Codex, the credit meter in Antigravity, `resource_status` and the
+dashboard usage view in Kiro Crew). Without it there is no way to show what the run cost.
 
 ### 1. Size the run
 
@@ -56,11 +59,11 @@ If the user explicitly wants the full run anyway, run it, with the seat pinning 
 
 ### 2. Pin a model and effort on every spawn
 
-| Seat | Claude Code | Codex | Antigravity | Effort |
-| :--- | :--- | :--- | :--- | :--- |
-| **Goldfish reviewer, scout, reader** | `haiku` (`sonnet` for a hard lens) | lightest available model | `flash_lite` or `flash` | `low` |
-| **Swarm worker that edits files** | `sonnet` | mid-tier model | `flash` or mid-tier | `medium` |
-| **Elephant / final call** | stays on the session model | stays | stays | `high` |
+| Seat | Claude Code | Codex | Antigravity | Kiro Crew | Effort |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Goldfish reviewer, scout, reader** | `haiku` (`sonnet` for a hard lens) | lightest available model | `flash_lite` or `flash` | `claude-haiku-4.5` | `low` |
+| **Swarm worker that edits files** | `sonnet` | mid-tier model | `flash` or mid-tier | `claude-sonnet-4.5` | `medium` |
+| **Elephant / final call** | stays on the session model | stays | stays | stays | `high` |
 
 Open `references/model-tiers.md` for the exact parameter on each runtime, the fallback when a
 runtime forces inheritance, and a subagent file that makes the pinning permanent.
@@ -85,7 +88,8 @@ tokens of bullets. Give parallel editors disjoint files, or separate worktrees.
    Tests as a third for high risk), or one or two pilot workers covering about 20% of the scope.
 2. **Check the served model.** When the first child returns, confirm it ran on the model it was
    given, not a silent fallback to the lead's model. Use whatever the runtime shows: the per-model
-   breakdown in `/usage`, `/subagents` in Codex, or the child's run details. If it fell back,
+   breakdown in `/usage`, `/subagents` in Codex, `spawn_status` in Kiro Crew, or the child's run
+   details. If it fell back,
    stop and fix the spawn before paying for more.
 3. **Stop on a blocker.** If Wave 1 finds a confirmed blocker with a `file:line` or a failing
    command, skip Wave 2 and fix it first.
@@ -102,6 +106,7 @@ than it catches.
 End every run, finished or stopped early, with:
 
 ```text
+Harness:     claude-code | codex | antigravity | kiro
 Run:         Elephant alone | Slim EGM | Bounded Swarm | Full, in waves
 Seats:       <role: requested model (served model) @ effort>, or "elephant only"
 Packet:      <what was shared / who owned which files>
