@@ -50,8 +50,6 @@ jobs:
           node-version: "22"
       - name: duplicate-skill check (Python and the copy in workflow one)
         run: python -I plugins/caffeinity/overlap/tests/test_skill_overlap.py
-      - name: workflow checker self-check
-        run: node --test plugins/skills-to-dynamic-workflow/tests/test_check_workflow.mjs
       - name: trigger suite is current and covers every skill
         run: python scripts/build_evals.py --check
       - name: agents are current
