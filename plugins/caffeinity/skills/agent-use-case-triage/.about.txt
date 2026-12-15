@@ -1,0 +1,1 @@
+Agent skill that decides whether a proposed AI agent use case should be built. Scores 15 technical, commercial and readiness questions with a script and returns Build, Delay, Redirect or Backlog, with next steps and a ranked backlog. Based on Anthropic's forward-deployed intake method. Judges only; never builds, deploys or sends.

@@ -1,0 +1,26 @@
+name: Make a skill from a post (pilot)
+description: Paste a post link or its text. Workflow 1 turns it into a skill zip and a test report. Invite-only for now.
+title: "Skill request"
+labels: ["skill-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Skillsmith's pilot runs Workflow 1 on its own and replies here with a skill you can download and inspect, plus a report of what was and wasn't tested. Nothing is published for you.
+
+        The pilot is invite-only while we measure what a run costs. Requests from people who aren't on the list are closed without a run.
+  - type: input
+    id: source_url
+    attributes:
+      label: Post link
+      description: An X post, article or blog post. X links often can't be read by a plain runner, so paste the text below too.
+      placeholder: https://x.com/someone/status/...
+    validations:
+      required: false
+  - type: textarea
+    id: source_text
+    attributes:
+      label: Or paste the post's text
+      description: The whole post, as text. This always works, even when the link can't be read.
+    validations:
+      required: false

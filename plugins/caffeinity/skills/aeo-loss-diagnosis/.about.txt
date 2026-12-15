@@ -1,0 +1,1 @@
+Agent skill that explains why ChatGPT, Claude and Gemini recommend your competitors instead of you. Opens every cited URL, classifies each lost buying question into one of six causes, and writes a ranked, evidence-backed AEO fix list. Works with Claude Code, Cursor and other agents.

@@ -228,7 +228,8 @@ def stamp_version():
     import datetime as dt
     import hashlib
     digest = hashlib.sha256()
-    for p in sorted(list((PLUGIN / "agents").rglob("*")) + list((PLUGIN / "skills").rglob("*"))):
+    parts = [PLUGIN / "agents", PLUGIN / "skills", PLUGIN / "overlap"]
+    for p in sorted(f for part in parts for f in part.rglob("*") if "__pycache__" not in f.parts):
         if p.is_file():
             digest.update(p.relative_to(PLUGIN).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
     digest = digest.hexdigest()[:16]
