@@ -1,0 +1,28 @@
+name: mcp server
+
+# Runs the skillsmith MCP server tests when the server or the skills it serves
+# change. The tests list every bundled skill over MCP, so a skill whose
+# frontmatter name does not match its folder fails here before it ships.
+
+on:
+  pull_request:
+    paths: ["mcp/**", "plugins/caffeinity/skills/**", ".github/workflows/mcp-server.yml"]
+  push:
+    branches: [main]
+    paths: ["mcp/**", "plugins/caffeinity/skills/**", ".github/workflows/mcp-server.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "./mcp[test]"
+      - run: pytest -q mcp/tests

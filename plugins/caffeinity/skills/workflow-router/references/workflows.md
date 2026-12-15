@@ -22,6 +22,8 @@ Install any of them with `npx skills add arm-pz/<skill>`, except the ones that l
 | 3 | `prompts-to-skill-release` | the tuned folder and its test cases | a zip, a version, a README, an install checklist, recorded test results | a test case fails and the user has not accepted it |
 | 4 | `skill-to-mod` (optional) | a skill that must run at a fixed moment, such as before git push | a mod plugin, or a decision that a description is enough | — |
 
+Before step 1, check whether the skill already exists: run `python3 overlap/skill_overlap.py check "<the idea>"` from the caffeinity plugin folder. It is a keyword match with no model, so it costs no tokens. It only warns: if it lists a close match, show it with the three choices (use it as is, fork it and tweak it where its license allows, or build anyway) and go on with step 1. Without the caffeinity plugin, skip the check.
+
 `skill-launch` packages steps 1 and 2 with a discovery pass. Offer it when the user wants one
 command; keep the steps visible when they want to stop between them. The `tune-skill-mod` and
 `skill-release-mod` plugins hold `git push` and releases until steps 2 and 3 have run.
