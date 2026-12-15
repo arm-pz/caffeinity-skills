@@ -1,12 +1,13 @@
 export const meta = {
   name: 'maintain-skills',
   description: 'Workflow 10 · maintain-skills: keep the skill family healthy. Runs the family regression, fixes each regression in its own agent, re-releases what changed, and checks every clone and listing. Pushes nothing.',
-  whenToUse: 'When a Skill health issue is open, after a batch of skill edits, or on the nightly schedule. Pass {clones}; all steps run on Sonnet.',
+  whenToUse: 'When a Skill health issue is open, after a batch of skill edits, or on the nightly schedule. Pass {clones, owner, site}; all steps run on Sonnet.',
   phases: [
     { title: 'Regress', detail: 'tune-skill family regression against the baseline', model: 'sonnet' },
     { title: 'Fix', detail: 'one tune-skill agent per regression', model: 'sonnet' },
     { title: 'Re-release', detail: 'prompts-to-skill-release for skills whose behaviour changed', model: 'sonnet' },
     { title: 'Upstream', detail: 'upstream-check', model: 'sonnet' },
+    { title: 'Listings', detail: 'listing-drift', model: 'sonnet' },
   ],
 }
 
@@ -194,22 +195,29 @@ const upstream = await step(3, 'upstream-check', 'the local skill clones after t
   `Skill clones: ${input.clones}\nDo not push: list what is unpushed and the push you would make.`,
   'a clone has diverged from its remote', SONNET)
 
-// The run is only done when every fix, release and the upstream check finished; otherwise it says
+phase('Listings')
+const listings = await step(4, 'listing-drift', 'the owner and the site URL, after the push',
+  `Owner: ${input.owner || 'ask: not given'}\nSite: ${input.site || 'https://skillsmith.tech'}`,
+  'a source is unreadable (reported, not counted as agreeing)', SONNET)
+
+// The run is only done when every fix, release, the upstream check and the listing check finished; otherwise it says
 // what is left, so an unattended run never reports a stopped step as done.
 const unfinished = [
   ...fixed.filter(f => f.status !== 'done').map(f => `fix ${f.skill}: ${f.stopReason || f.status}`),
   ...released.filter(r => r.status !== 'done').map(r => `release ${r.skill}: ${r.stopReason || r.status}`),
   ...(upstream.status !== 'done' ? [`upstream-check: ${upstream.stopReason || upstream.status}`] : []),
+  ...(listings.status !== 'done' ? [`listing-drift: ${listings.stopReason || listings.status}`] : []),
 ]
 return {
   workflow: NAME,
   status: conflicts.length ? 'needs_owner_pick' : unfinished.length ? 'stopped_at_gate' : 'done',
   unfinished,
-  askUser: [...fixed, ...released, upstream].map(r => r.askUser).filter(Boolean).join(' ') || null,
+  askUser: [...fixed, ...released, upstream, listings].map(r => r.askUser).filter(Boolean).join(' ') || null,
   regressions: found.regressions.length,
   fixed: fixed.map(f => ({ skill: f.skill, status: f.status, behaviourChanged: f.behaviourChanged === true, stopReason: f.stopReason || null })),
   needOwnerPick: conflicts,
   releases: released.map(r => ({ skill: r.skill, status: r.status, verdict: r.verdict || null })),
   upstream: upstream.handsOn,
-  proposedActions: [...fixed, ...released, upstream].flatMap(r => r.proposedActions || []),
+  listings: listings.handsOn,
+  proposedActions: [...fixed, ...released, upstream, listings].flatMap(r => r.proposedActions || []),
 }
