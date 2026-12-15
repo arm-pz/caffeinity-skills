@@ -1,0 +1,1 @@
+Agent skill that cuts model calls on a repeatable job: plan once, save the plan as a step graph of exact commands with checks (file exists, tests pass), and let a script run it, calling the model only when a check fails or a step needs a decision. Validator, runner and ledger included. Based on HarnessMM (Microsoft Research Asia).

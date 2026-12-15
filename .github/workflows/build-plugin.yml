@@ -17,6 +17,7 @@ on:
       - "plugins/caffeinity/agents.json"
       - "plugins/workflow-router/**"
       - "scripts/build_plugin.py"
+      - "plugins/caffeinity/overlap/skill_overlap.py"
   pull_request:
 
 permissions:
@@ -48,8 +49,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: workflow checker self-check
-        run: node --test plugins/skills-to-dynamic-workflow/tests/test_check_workflow.mjs
+      - name: duplicate-skill check (Python and the copy in workflow one)
+        run: python -I plugins/caffeinity/overlap/tests/test_skill_overlap.py
       - name: trigger suite is current and covers every skill
         run: python scripts/build_evals.py --check
       - name: agents are current
@@ -77,6 +78,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/build_plugin.py
+      - name: refresh the duplicate-skill index (own skills plus Anthropic's and Google's)
+        continue-on-error: true   # a GitHub hiccup keeps last hour's index; it never blocks the rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python plugins/caffeinity/overlap/skill_overlap.py build
       - name: commit if it changed
         run: |
           set -euo pipefail
