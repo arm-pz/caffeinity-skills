@@ -1598,6 +1598,16 @@
    "text": "Acts as a Data Boundary Compliance Analyst that maps user compliance queries against Data Boundary Frameworks and cloud controls, validates matched resources, and recommends appropriate Frameworks or cloud controls. Use when mapping direct natural language workload requirements to Assured Workloads"
   },
   {
+   "name": "assuredworkloads-violation-remediation",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/assuredworkloads-violation-remediation",
+   "install": "npx skills add google/skills --skill assuredworkloads-violation-remediation",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Diagnoses and remediates a single Assured Workloads compliance violation, including organization policy violations and resource violations raised by Assured Workloads monitoring or Data Boundary monitoring. Use when a user has a violation ID (such as v-123), a Compliance monitoring link from the"
+  },
+  {
    "name": "bigquery-ai-ml",
    "source": "google",
    "publisher": "Google",
@@ -1836,6 +1846,16 @@
    "license": "Apache-2.0",
    "fork": "ok",
    "text": "Generates valid Cloud Monitoring ListTimeSeries requests and aggregation specifications from metric descriptors and resource parameters. Use when asked to create, generate, format, or build ListTimeSeries requests, JSON payloads, filter expressions, or aligner/reducer aggregations for Cloud"
+  },
+  {
+   "name": "cloud-monitoring-metric-anomaly",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/cloud-monitoring-metric-anomaly",
+   "install": "npx skills add google/skills --skill cloud-monitoring-metric-anomaly",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Detects anomalies such as spikes, dips, level shifts, and drifts in a metric time series, fetched from Cloud Monitoring or provided by the user as a file, with the TimesFM forecasting model, and reports each anomaly's start time, end time, and deviation from the expected range. Use when asked to"
   },
   {
    "name": "cloud-monitoring-metric-selection",
@@ -3096,6 +3116,16 @@
    "license": "Apache-2.0",
    "fork": "ok",
    "text": "Provides recommendations for environmental sustainability, carbon footprint reduction, and energy efficiency based on the Sustainability pillar of the Google Cloud Well-Architected Framework (WAF). Use when the user asks to assess, design, or optimize Google Cloud workloads for"
+  },
+  {
+   "name": "graph-flow-gnn",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/graph-flow-gnn",
+   "install": "npx skills add google/skills --skill graph-flow-gnn",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Builds, trains, evaluates, and saves Graph Neural Networks (GNNs) with Graph Flow (Distributed Graph Flow, the open-source dgf Python library), the JAX successor of TensorFlow GNN. Use when writing dgf code for node prediction (node classification or regression) or link prediction (recommendation,"
   },
   {
    "name": "iam-helper-for-policy-management",
