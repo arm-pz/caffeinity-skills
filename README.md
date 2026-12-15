@@ -113,6 +113,7 @@ Every skill below installs on its own, for Claude Code, Codex, Cursor and any ot
 | [`remote-job-boards`](https://skillsmith.tech/remote-job-boards/) | `npx skills add arm-pz/remote-job-boards` | [v0.1.0](https://clawhub.ai/arm-pz/skills/remote-job-boards) |
 | [`agent-use-case-triage`](https://skillsmith.tech/agent-use-case-triage/) | `npx skills add arm-pz/agent-use-case-triage` | [v0.1.0](https://clawhub.ai/arm-pz/skills/agent-use-case-triage) |
 | [`agent-rule-eval`](https://skillsmith.tech/agent-rule-eval/) | `npx skills add arm-pz/agent-rule-eval` | [v0.1.0](https://clawhub.ai/arm-pz/skills/agent-rule-eval) |
+| [`x-client-calendar`](https://skillsmith.tech/x-client-calendar/) | `npx skills add arm-pz/caffeinity-skills --skill x-client-calendar` | [listing](https://clawhub.ai/arm-pz/skills/x-client-calendar) |
 | [`x-growth-post`](https://skillsmith.tech/x-growth-post/) | `npx skills add arm-pz/x-growth-post` | [v0.1.0](https://clawhub.ai/arm-pz/skills/x-growth-post) |
 | [`aeo-loss-diagnosis`](https://skillsmith.tech/aeo-loss-diagnosis/) | `npx skills add arm-pz/aeo-loss-diagnosis` | [v0.1.0](https://clawhub.ai/arm-pz/skills/aeo-loss-diagnosis) |
 | [`public-domain-match-cut`](https://skillsmith.tech/public-domain-match-cut/) | `npx skills add arm-pz/public-domain-match-cut` | [v0.1.1](https://clawhub.ai/arm-pz/skills/public-domain-match-cut) |
@@ -171,12 +172,14 @@ Single runs vary, so treat a case as a real miss when it fails twice.
 /plugin install wordsmith@caffeinity-skills
 ```
 
-Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`.
+Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`, `x-growth-post`, `x-client-calendar`.
 
 Most of those plugins live in their own repository; `workflow-router`, `paper-trail`, `course-builder`,
-`agent-audit`, `skill-estate`, `tune-and-ship` and `skills-to-dynamic-workflow` live in this one, under
+`agent-audit`, `skill-estate`, `tune-and-ship` and `x-client-calendar` live in this one, under
 `plugins/`. `.claude-plugin/marketplace.json` lists every source. The `release-gate` plugin is built
-from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair).
+from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair), and `skills-to-dynamic-workflow`
+lives in [arm-pz/skills-to-dynamic-workflow](https://github.com/arm-pz/skills-to-dynamic-workflow). `x-growth-post` lives in
+[arm-pz/x-growth-post](https://github.com/arm-pz/x-growth-post); install it with `npx skills add arm-pz/x-growth-post`.
 
 ## Where each plugin works
 
@@ -184,7 +187,7 @@ from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair).
 | --- | --- | --- |
 | `caffeinity` (the bundle) | yes, skills and twelve agents | yes, skills; agents not yet (see above) |
 | Single-skill plugins listed above | yes, one at a time | through the `caffeinity` bundle (`release-gate` ships there as `release-gate-chair`; `publish-release-gate` is not bundled) |
-| `agent-audit`, `skills-to-dynamic-workflow` | yes, standalone only | no: not in the bundle or the Codex marketplace |
+| `agent-audit`, `skills-to-dynamic-workflow`, `x-growth-post` | yes, standalone only | no: not in the bundle or the Codex marketplace |
 | Mods (`*-mod`) | yes | no |
 
 ## About

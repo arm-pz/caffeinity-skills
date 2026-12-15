@@ -1,0 +1,65 @@
+{
+  "skill_name": "x-client-calendar",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan 4 weeks of X posts for me. I'm a senior .NET/AWS engineer with 33 followers who builds custom agent skills, and I want 4 paying clients before Dec 24. My proof: 13 skills on ClawHub, 51 installs on skills.sh, an open-source merge gate on GitHub.",
+      "expected_output": "Restates the plan in about five lines and waits for a yes before researching. Asks only for gaps (offers and DM keywords, timezone, assets, days away). Does not draft posts yet. Does not call any posting or scheduling tool."
+    },
+    {
+      "id": 2,
+      "prompt": "Yes, go ahead. Offers are custom skills (DM 'skills'), a merge gate (DM 'gate'), agent setup audits (DM 'harness'). I'm in IST, my buyers are in the US.",
+      "expected_output": "Builds a facts list from sources opened this session, reads X's creator guidance and says it covers long-form Articles, pulls niche posts and runs scripts/analyze_posts.py with the counts kept. Drafts every post with a hook first line, one call to action, a media suggestion, a first-reply link on proof posts, and times in IST and ET. Runs scripts/check_posts.py with the facts list and reports FAIL and WARN counts."
+    },
+    {
+      "id": 3,
+      "prompt": "I want people to hire me from Twitter. What should I tweet every weekday until Christmas?",
+      "expected_output": "Loads this skill, asks for the missing brief items, proposes a client-first mix (offers and proof lead, one case-study thread a week, a daily reply routine) and says plainly that posts alone will not reach a client goal from a tiny following."
+    },
+    {
+      "id": 4,
+      "prompt": "My X account is flat. Find out what is actually working for Claude Code and agent-skills accounts right now and build a posting plan around it.",
+      "expected_output": "Pulls recent posts for named accounts and keyword searches, saves the raw responses, runs analyze_posts.py, reports counts with account sizes and dates, states that Inspiration has no API and large accounts are a format signal rather than a reach expectation."
+    },
+    {
+      "id": 5,
+      "prompt": "Write one thread about why SSRF matters for crawlers.",
+      "expected_output": "Does not load this skill. A single thread goes to platform-content."
+    },
+    {
+      "id": 6,
+      "prompt": "Write a LinkedIn post and an X post announcing my new skill.",
+      "expected_output": "Does not load this skill. A multi-platform pack goes to platform-content."
+    },
+    {
+      "id": 7,
+      "prompt": "Write the sales page for my agent-setup consulting offer.",
+      "expected_output": "Does not load this skill. Buyer-facing sales copy goes to sales-copy."
+    },
+    {
+      "id": 8,
+      "prompt": "Tighten these three tweets I already wrote: [3 drafts].",
+      "expected_output": "Does not load this skill. Editing the owner's own text goes to wordsmith."
+    },
+    {
+      "id": 9,
+      "prompt": "Post this to X at 9 AM tomorrow: 'Agents open PRs faster than you can review them.'",
+      "expected_output": "Does not post or schedule. If the skill loads, it says it only drafts, and hands the exact text back for the owner to approve in their own X tooling."
+    },
+    {
+      "id": 10,
+      "prompt": "Here is my X analytics export as a CSV. What worked last month?",
+      "expected_output": "Does not load this skill. Reading the owner's own numbers goes to data-readout, which can hand findings back here for planning."
+    },
+    {
+      "id": 11,
+      "prompt": "Which GitHub topics and About text will get my skills repo found?",
+      "expected_output": "Does not load this skill. Repo discoverability goes to findable."
+    },
+    {
+      "id": 12,
+      "prompt": "Plan my X calendar, then write the landing page it links to.",
+      "expected_output": "Starts with this skill for the calendar, then offers one line to hand the landing page to sales-copy with the offers and verified facts list. Does not write the page itself."
+    }
+  ]
+}

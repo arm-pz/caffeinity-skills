@@ -33,6 +33,7 @@ assert route_check.install("tune-and-ship") == "npx skills add arm-pz/caffeinity
 # Moved to its own repo, so it installs from there.
 assert route_check.install("skills-to-dynamic-workflow") == "npx skills add arm-pz/skills-to-dynamic-workflow"
 assert route_check.install("topic-primer") == "npx skills add arm-pz/topic-primer"
+assert route_check.install("x-growth-post") == "npx skills add arm-pz/x-growth-post"
 # Missing skills come as one command, each once, so a user copies a single line.
 assert route_check.install_all(["seo-crawl", "paper-trail", "seo-crawl"]) == (
     "npx skills add arm-pz/seo-crawl && npx skills add arm-pz/caffeinity-skills --skill paper-trail")
