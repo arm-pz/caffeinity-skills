@@ -1,7 +1,7 @@
 export const meta = {
   name: 'launch-a-product',
   description: 'Workflow 9 · launch-a-product: take one person from an idea to a launched, gated, promoted product. Picks the offer, builds the site, writes the policy pages, runs launch-safely, then writes launch content.',
-  whenToUse: 'When you want to start a small online product alone. Pass {skills, time, budget}.',
+  whenToUse: 'When you want to start a small online product alone. Pass {skills, time, budget}, plus {url, source} for the release gate: url is the staging or live URL to test, source the app\'s folder.',
   phases: [
     { title: 'Offer', detail: 'solo-income-blueprint', model: 'opus' },
     { title: 'Build', detail: 'site-prompt then production-code in its own worktree', model: 'sonnet' },
@@ -61,26 +61,44 @@ function needInput(name, missing, example) {
   return { workflow: name, status: 'needs_input', missing, example }
 }
 
-// Runs steps in order, starting at args.from (default 1). Each step receives the previous step's
-// output verbatim. The run ends at the first step that stops at its gate or prepares an outward
-// action, and the result says how to resume: pass `resume` back as args, with `decisions` added.
+// For a step called directly rather than through chain(): the result to return when it did not
+// finish, so a stopped, skipped or failed step never ends a run as `done`.
+function stoppedAt(name, n, skill, r, extra) {
+  return {
+    workflow: name,
+    status: 'stopped_at_gate',
+    stoppedAt: n,
+    skill,
+    reason: r ? r.stopReason || `${skill} returned ${r.status}` : `${skill} did not finish`,
+    askUser: (r && r.askUser) || null,
+    ...extra,
+  }
+}
+
+// Runs steps in order, starting at args.from (default 1). A step's `input(carried, outs)` gets the
+// previous step's output and every earlier output by step number (outs[1], outs[2]...); with no
+// `input` it gets the previous output verbatim. A required step (one with no `when`) that comes back
+// skipped, because its skill is missing, stops the run so later steps never work from stale input.
+// The run ends at the first step that stops at its gate or prepares an outward action, and the
+// result says how to resume: pass `resume` back as args, with `decisions` added.
 async function chain(name, steps, firstInput) {
   const from = Math.max(1, Number(input.from) || 1)
   let carried = input.carried || firstInput
+  const outs = { ...(input.outs || {}) }
   const ran = []
   for (const s of steps) {
     if (s.n < from) continue
-    if (s.when && !s.when(carried)) {
+    if (s.when && !s.when(carried, outs)) {
       ran.push({ step: s.n, skill: s.skill, status: 'skipped', why: s.whenNot || 'does not apply' })
       continue
     }
     phase(s.phase)
-    const body = s.input ? s.input(carried) : carried
+    const body = s.input ? s.input(carried, outs) : carried
     const r = await step(s.n, s.skill, s.receives, body, s.stopsWhen, s.opts)
     ran.push({ step: s.n, skill: s.skill, status: r.status, verdict: r.verdict || null, stopReason: r.stopReason || null })
     const actions = r.proposedActions || []
-    if (r.status === 'stopped' || actions.length) {
-      const stopped = r.status === 'stopped'
+    const stopped = r.status === 'stopped' || (r.status === 'skipped' && !s.when)
+    if (stopped || actions.length) {
       return {
         workflow: name,
         status: stopped ? 'stopped_at_gate' : 'needs_approval',
@@ -93,13 +111,16 @@ async function chain(name, steps, firstInput) {
         output: r.handsOn,
         // Stopped: rerun this step with the user's decision. Approved actions: carry on after it.
         resume: stopped
-          ? { ...input, from: s.n, carried }
-          : { ...input, from: s.n + 1, carried: r.handsOn },
+          ? { ...input, from: s.n, carried, outs }
+          : { ...input, from: s.n + 1, carried: r.handsOn, outs: { ...outs, [s.n]: r.handsOn } },
       }
     }
-    if (r.status === 'done') carried = r.handsOn
+    if (r.status === 'done') {
+      carried = r.handsOn
+      outs[s.n] = r.handsOn
+    }
   }
-  return { workflow: name, status: 'done', steps: ran, output: carried }
+  return { workflow: name, status: 'done', steps: ran, output: carried, outs }
 }
 // ---- end of shared preamble ----
 
@@ -115,14 +136,25 @@ const build = await chain(NAME, [
   { n: 2, skill: 'site-prompt', phase: 'Build', opts: SONNET,
     receives: 'the offer as a website topic' },
   { n: 3, skill: 'production-code', phase: 'Build', opts: { ...SONNET_HIGH, isolation: 'worktree' },
-    receives: 'the prompt or the code to finish' },
+    receives: 'the prompt or the code to finish',
+    // Commit to a branch and propose the merge, so the run pauses here and the policy pages and the
+    // release gate work from the code you approved, not from an unmerged worktree.
+    input: c => `${c}\n\nCommit the finished code to a new branch, never the default branch, and list merging that branch as a proposed action.` },
   { n: 4, skill: 'paper-trail', phase: 'Policies', opts: SONNET,
     receives: 'the offer, the built site and what it collects, stores, shares and charges',
+    input: (c, outs) => `Offer:\n${outs[1] || 'not recorded'}\n\nThe built site:\n${c}`,
     stopsWhen: 'a [NEEDS: ...] fact is unanswered, or a lawyer-review trigger applies' },
 ], '')
 if (build.status !== 'done') return build
 
-// Step 5 is Workflow 3 in full, so reuse it instead of copying it.
+const outs = build.outs || {}
+const offer = outs[1] || ''
+
+// Step 5 is Workflow 3 in full, so reuse it instead of copying it. It needs a URL to test.
+if (!input.url) {
+  return { ...needInput(NAME, ['url'], { url: 'https://staging.example.com', source: '.', isolatedEnv: 'http://localhost:3000' }),
+    stoppedAt: 5, skill: 'launch-safely', output: build.output, resume: { ...input, from: 5, carried: build.output, outs } }
+}
 phase('Release gate')
 let gate
 try {
@@ -132,11 +164,13 @@ try {
 }
 if (!gate || gate.posture !== 'ready') {
   return { workflow: NAME, status: 'stopped_at_gate', stoppedAt: 5, skill: 'launch-safely', gate,
-    output: build.output, resume: { ...input, from: 5, carried: build.output } }
+    output: build.output, resume: { ...input, from: 5, carried: build.output, outs } }
 }
 
 phase('Launch content')
 const content = await step(6, 'platform-content', 'the offer, the platform and the audience',
-  `${build.output}\n\nPlatforms: ${input.platforms || 'pick the two that fit the audience'}`, null, SONNET)
-return { workflow: NAME, status: 'done', product: build.output, gate, launchContent: content.handsOn,
+  `Offer:\n${offer}\n\nPlatforms: ${input.platforms || 'pick the two that fit the audience'}`, null, SONNET)
+const product = { offer, site: outs[3] || null, policies: outs[4] || build.output }
+if (content.status !== 'done') return stoppedAt(NAME, 6, 'platform-content', content, { product, gate })
+return { workflow: NAME, status: 'done', product, gate, launchContent: content.handsOn,
   proposedActions: content.proposedActions || [] }

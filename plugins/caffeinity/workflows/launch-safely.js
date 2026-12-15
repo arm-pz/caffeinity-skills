@@ -70,18 +70,25 @@ const env = input.isolatedEnv
   : 'No isolated environment was given. Run no live attacks; report every live check as untested.'
 
 const LANES = ['web-preflight', 'pre-ship-security-red-team', 'pre-ship-performance-audit']
-const lanes = await parallel([
+// Security and performance both work on the same source tree, so they run one after the other in a
+// single lane; preflight only reads the URL, so it runs beside them.
+const security = () => step(2, LANES[1], "the app's source and an isolated environment, never production",
+  `Source: ${input.source}\n${env}\nNever send attack traffic to ${input.url} unless it is that isolated environment.`,
+  'never; the gate records it', { ...OPUS, phase: 'Lanes' }) // the adversarial lane is where a stronger model pays
+const performance = () => step(3, LANES[2], "the app's source and a build",
+  `Source: ${input.source}\nBuild: ${input.build || "the project's own build script"}`,
+  'never; the gate records it', { ...SONNET, phase: 'Lanes' })
+const [pre, sourceLanes] = await parallel([
   () => step(1, LANES[0], 'the live or staging URL of a site the user owns',
     `URL: ${input.url}`,
     'never; every lane runs and keeps its own verdict', { ...SONNET, phase: 'Lanes' }),
-  // The adversarial lane is the one place a stronger model pays for itself.
-  () => step(2, LANES[1], "the app's source and an isolated environment, never production",
-    `Source: ${input.source}\n${env}\nNever send attack traffic to ${input.url} unless it is that isolated environment.`,
-    'never; the gate records it', { ...OPUS, phase: 'Lanes' }),
-  () => step(3, LANES[2], "the app's source and a build",
-    `Source: ${input.source}\nBuild: ${input.build || "the project's own build script"}`,
-    'never; the gate records it', { ...SONNET, phase: 'Lanes' }),
+  async () => {
+    const sec = await security().catch(() => null)
+    const perf = await performance().catch(() => null)
+    return [sec, perf]
+  },
 ])
+const lanes = [pre, ...(sourceLanes || [null, null])]
 
 const results = LANES.map((skill, i) => ({
   skill,
@@ -97,6 +104,8 @@ const gate = await agent(
 
 ${reports}
 
+This step has no stop condition of its own: a HOLD is a result, so report it with status "done". Use "stopped" only if you could not run the validator at all.
+
 ${RULES}`,
   {
     label: '4 · release-gate-validator',
@@ -104,8 +113,12 @@ ${RULES}`,
     ...SONNET_HIGH,
     schema: {
       type: 'object',
-      required: ['posture', 'report'],
+      required: ['status', 'posture', 'report'],
       properties: {
+        status: { type: 'string', enum: ['done', 'stopped'] },
+        stopReason: { type: 'string' },
+        askUser: { type: 'string' },
+        proposedActions: { type: 'array', items: { type: 'string' } },
         posture: { type: 'string', enum: ['HOLD', 'ready'] },
         blockers: { type: 'array', items: { type: 'string' } },
         untested: { type: 'array', items: { type: 'string' } },
@@ -115,12 +128,22 @@ ${RULES}`,
   },
 )
 
+// The release is only ready when the posture step and every lane finished. Anything else holds, and
+// says which part did not finish, whatever the posture step reported.
+const unfinished = results.filter(r => r.status !== 'done').map(r => `${r.skill} did not finish (${r.status}${r.stopReason ? `: ${r.stopReason}` : ''}), so it counts as untested`)
+if (!gate || gate.status !== 'done') {
+  unfinished.unshift(`the posture step did not finish${gate && gate.stopReason ? `: ${gate.stopReason}` : ''}, so the release holds`)
+}
+const ready = unfinished.length === 0 && gate.posture === 'ready'
+
 return {
   workflow: 'launch-safely',
-  posture: gate ? gate.posture : 'HOLD',
-  blockers: gate ? gate.blockers || [] : ['the posture step did not finish, so the release holds'],
-  untested: gate ? gate.untested || [] : [],
+  status: gate && gate.status === 'done' ? 'done' : 'stopped_at_gate',
+  posture: ready ? 'ready' : 'HOLD',
+  blockers: [...unfinished, ...((gate && gate.blockers) || [])],
+  untested: (gate && gate.untested) || [],
+  askUser: (gate && gate.askUser) || null,
   lanes: results.map(r => ({ skill: r.skill, status: r.status, verdict: r.verdict || null, stopReason: r.stopReason || null })),
-  proposedActions: results.flatMap(r => r.proposedActions || []),
+  proposedActions: [...results.flatMap(r => r.proposedActions || []), ...((gate && gate.proposedActions) || [])],
   report: gate ? gate.report : reports,
 }
