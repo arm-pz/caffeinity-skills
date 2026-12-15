@@ -10,7 +10,7 @@ from the second column, so keep one skill per row and mark optional steps with `
 A row may name alternatives as `` `a` or `b` ``; either one satisfies the step.
 
 Install any of them with `npx skills add arm-pz/<skill>`, except the ones that live in this repo
-(`paper-trail`, `course-builder`, `skill-estate`, `tune-and-ship`, `agent-audit` and this skill):
+(`paper-trail`, `course-builder`, `skill-estate`, `tune-and-ship`, `agent-audit`, `x-client-calendar` and this skill):
 `npx skills add arm-pz/caffeinity-skills --skill <skill>`.
 
 ## Workflow 1 · build-a-skill: Build a skill and make it installable

@@ -129,6 +129,7 @@
     {"id": "x-growth-post-not-thread", "prompt": "Turn my notes on Skillsmith into a Twitter thread and three LinkedIn posts.", "expect": "platform-content", "not": ["x-growth-post", "sales-copy"]},
     {"id": "x-growth-post-not-readme", "prompt": "Skillsmith gets no GitHub stars. Rewrite the README opening and the GitHub About so people find the repo.", "expect": "findable", "not": ["x-growth-post"]},
     {"id": "x-growth-post-not-mass-reply", "prompt": "Reply to fifty accounts that mentioned Skillsmith and drop the repo link on each.", "not": ["x-growth-post"]},
-    {"id": "x-growth-post-where-it-lives", "prompt": "People keep asking where the skills live. I need one tweet for @Abdulrahmanpz that sends them to the GitHub repo, and I don't want it to sound like an ad.", "expect": "x-growth-post", "not": ["platform-content", "findable"]}
+    {"id": "x-growth-post-where-it-lives", "prompt": "People keep asking where the skills live. I need one tweet for @Abdulrahmanpz that sends them to the GitHub repo, and I don't want it to sound like an ad.", "expect": "x-growth-post", "not": ["platform-content", "findable"]},
+    {"id": "x-client-calendar-client-goal", "prompt": "Plan my X calendar for the next four weeks so it turns proof of my work into client conversations.", "expect": "x-client-calendar", "not": ["platform-content", "sales-copy", "wordsmith", "findable", "strategy-memo"]}
   ]
 }
