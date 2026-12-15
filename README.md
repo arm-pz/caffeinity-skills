@@ -174,9 +174,10 @@ Single runs vary, so treat a case as a real miss when it fails twice.
 Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`.
 
 Most of those plugins live in their own repository; `workflow-router`, `paper-trail`, `course-builder`,
-`agent-audit`, `skill-estate`, `tune-and-ship` and `skills-to-dynamic-workflow` live in this one, under
+`agent-audit`, `skill-estate` and `tune-and-ship` live in this one, under
 `plugins/`. `.claude-plugin/marketplace.json` lists every source. The `release-gate` plugin is built
-from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair).
+from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair), and `skills-to-dynamic-workflow`
+lives in [arm-pz/skills-to-dynamic-workflow](https://github.com/arm-pz/skills-to-dynamic-workflow).
 
 ## Where each plugin works
 
