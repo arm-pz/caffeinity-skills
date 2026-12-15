@@ -171,13 +171,14 @@ Single runs vary, so treat a case as a real miss when it fails twice.
 /plugin install wordsmith@caffeinity-skills
 ```
 
-Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`.
+Replace `wordsmith` with any of: `workflow-router`, `recruiter-lens`, `applicant-kit`, `topic-primer`, `application-pilot`, `do-better`, `keyword-guard`, `seo-crawl`, `web-preflight`, `findable`, `crash-test`, `pre-ship-performance-audit`, `pre-ship-security-red-team`, `release-gate`, `publish-release-gate`, `upstream-check`, `tune-skill`, `draft-skill`, `prompts-to-skill`, `prompts-to-skill-release`, `publish-pipeline`, `cold-email-ops`, `cold-email-list-gate`, `paper-trail`, `course-builder`, `agent-audit`, `skill-estate`, `tune-and-ship`, `skills-to-dynamic-workflow`, `x-growth-post`.
 
 Most of those plugins live in their own repository; `workflow-router`, `paper-trail`, `course-builder`,
 `agent-audit`, `skill-estate` and `tune-and-ship` live in this one, under
 `plugins/`. `.claude-plugin/marketplace.json` lists every source. The `release-gate` plugin is built
 from [arm-pz/release-gate-chair](https://github.com/arm-pz/release-gate-chair), and `skills-to-dynamic-workflow`
-lives in [arm-pz/skills-to-dynamic-workflow](https://github.com/arm-pz/skills-to-dynamic-workflow).
+lives in [arm-pz/skills-to-dynamic-workflow](https://github.com/arm-pz/skills-to-dynamic-workflow). `x-growth-post` lives in
+[arm-pz/x-growth-post](https://github.com/arm-pz/x-growth-post); install it with `npx skills add arm-pz/x-growth-post`.
 
 ## Where each plugin works
 
@@ -185,7 +186,7 @@ lives in [arm-pz/skills-to-dynamic-workflow](https://github.com/arm-pz/skills-to
 | --- | --- | --- |
 | `caffeinity` (the bundle) | yes, skills and twelve agents | yes, skills; agents not yet (see above) |
 | Single-skill plugins listed above | yes, one at a time | through the `caffeinity` bundle (`release-gate` ships there as `release-gate-chair`; `publish-release-gate` is not bundled) |
-| `agent-audit`, `skills-to-dynamic-workflow` | yes, standalone only | no: not in the bundle or the Codex marketplace |
+| `agent-audit`, `skills-to-dynamic-workflow`, `x-growth-post` | yes, standalone only | no: not in the bundle or the Codex marketplace |
 | Mods (`*-mod`) | yes | no |
 
 ## About
