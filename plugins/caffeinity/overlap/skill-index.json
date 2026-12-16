@@ -3505,7 +3505,7 @@
    "install": "npx skills add google-gemini/gemini-skills --skill gemini-api-dev",
    "license": "Apache-2.0",
    "fork": "ok",
-   "text": "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, streaming responses, background research"
+   "text": "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, music generation and editing, audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, streaming"
   },
   {
    "name": "gemini-live-api-dev",
