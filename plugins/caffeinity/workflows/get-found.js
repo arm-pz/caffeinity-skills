@@ -1,11 +1,12 @@
 export const meta = {
   name: 'get-found',
-  description: 'Workflow 2 · get-found: get a repo, skill or plugin found. Drafts the discovery kit, prepares the site page, checks every listing agrees, then queues new pages for indexing.',
+  description: 'Workflow 2 · get-found: get a repo, skill or plugin found. Drafts the discovery kit, prepares the site page, checks the clones are pushed and every listing agrees, then queues new pages for indexing.',
   whenToUse: 'When you want more stars, installs or traffic for a project, or are about to publish one. Pass {repo, what, site, clones}.',
   phases: [
     { title: 'Discovery kit', detail: 'findable', model: 'sonnet' },
     { title: 'Publish', detail: 'publish-pipeline prepares the page; you approve the deploy', model: 'sonnet' },
-    { title: 'Listings', detail: 'upstream-check', model: 'sonnet' },
+    { title: 'Push', detail: 'upstream-check', model: 'sonnet' },
+    { title: 'Listings', detail: 'listing-drift', model: 'sonnet' },
     { title: 'Indexing', detail: 'get-indexed, when new pages went live', model: 'sonnet' },
   ],
 }
@@ -138,15 +139,19 @@ return chain(NAME, [
     receives: 'the approved site page and the skill repo',
     input: c => `${c}\n\nSkill repo: ${input.repo}\nSite: ${input.site || 'https://skillsmith.tech'}`,
     stopsWhen: 'the build or the post-deploy proof fails' },
-  { n: 3, skill: 'upstream-check', phase: 'Listings', opts: SONNET,
-    receives: 'the folder of clones and the site URL',
-    input: () => `Clones: ${input.clones || 'ask: not given'}\nSite: ${input.site || 'https://skillsmith.tech'}`,
+  { n: 3, skill: 'upstream-check', phase: 'Push', opts: SONNET,
+    receives: 'the folder of clones',
+    input: () => `Clones: ${input.clones || 'ask: not given'}`,
     stopsWhen: 'a repo is behind or diverged' },
-  { n: 4, skill: 'get-indexed', phase: 'Indexing', opts: SONNET,
+  { n: 4, skill: 'listing-drift', phase: 'Listings', opts: SONNET,
+    receives: 'the owner and the site URL, after the push',
+    input: () => `Owner: ${(input.repo || '').split('/')[0] || 'ask: not given'}\nSite: ${input.site || 'https://skillsmith.tech'}`,
+    stopsWhen: 'a source is unreadable (reported, not counted as agreeing)' },
+  { n: 5, skill: 'get-indexed', phase: 'Indexing', opts: SONNET,
     receives: 'the live site, when step 2 published new or changed pages',
     when: () => input.published !== false,
     whenNot: 'step 2 published nothing new',
-    // Step 3 reports on the clones, so take what step 2 actually published, not the step before.
+    // Steps 3 and 4 report on the clones and listings, so take what step 2 actually published, not the step before.
     input: (c, outs) => `Site: ${input.site || 'https://skillsmith.tech'}\n\nWhat step 2 published:\n${outs[2] || 'not recorded; read the live site'}`,
     stopsWhen: 'a page is not live or cannot be indexed; send it back to seo-crawl' },
 ], '')

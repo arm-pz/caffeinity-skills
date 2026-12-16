@@ -7,7 +7,7 @@ skills in order with what each one hands the next, and names the ones you have n
 | # | Goal | Steps |
 | --- | --- | --- |
 | Workflow 1 · build-a-skill | Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → prompts-to-skill-release → skill-to-mod |
-| Workflow 2 · get-found | Get a repo, skill or plugin found | findable → publish-pipeline → upstream-check → get-indexed (optional) |
+| Workflow 2 · get-found | Get a repo, skill or plugin found | findable → publish-pipeline → upstream-check → listing-drift → get-indexed (optional) |
 | Workflow 3 · launch-safely | Decide whether a site is safe to launch | web-preflight → pre-ship-security-red-team → pre-ship-performance-audit → release-gate-chair |
 | Workflow 4 · grow-search-traffic | Grow organic search traffic | seo-crawl → keyword-guard → wordsmith → pre-ship-performance-audit / platform-content / get-indexed (optional) |
 | Workflow 5 · land-a-job | Land a job | recruiter-lens → applicant-kit → application-pilot → career-track (optional) |
@@ -15,7 +15,7 @@ skills in order with what each one hands the next, and names the ones you have n
 | Workflow 7 · learn-any-topic | Learn any topic | topic-primer → study-system → course-builder (for a class) |
 | Workflow 8 · run-cold-outbound | Run cold outbound | cold-email-list-gate → cold-email-ops → sales-copy |
 | Workflow 9 · launch-a-product | Launch a one-person product | solo-income-blueprint → site-prompt → production-code → paper-trail → Workflow 3 · launch-safely → platform-content |
-| Workflow 10 · maintain-skills | Maintain the skill family | tune-skill → prompts-to-skill-release (optional) → upstream-check |
+| Workflow 10 · maintain-skills | Maintain the skill family | tune-skill → prompts-to-skill-release (optional) → upstream-check → listing-drift |
 | Workflow 11 · audit-agent-skills | Stand up or audit a set of agent skills | skill-estate |
 | Workflow 12 · set-up-a-coding-agent | Set up a coding agent for a repo | portable-harness or harness-audit → setup-claude-advisor → diagnose-usage → choose-effort (last three optional) |
 
