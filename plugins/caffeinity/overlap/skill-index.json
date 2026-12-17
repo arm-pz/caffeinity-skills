@@ -1155,7 +1155,7 @@
    "install": "npx skills add google/skills --skill google-ads-api-account-diagnostics",
    "license": "Apache-2.0",
    "fork": "ok",
-   "text": "Diagnoses Google Ads account performance issues such as conversion loss (value or volume), low lead flow/volume, and lost impression share (opportunities) due to ad rank, bids, or budgets. Use when troubleshooting sudden performance drops, analyzing campaign impression share metrics, investigating"
+   "text": "Diagnoses Google Ads account performance issues via the public Google Ads API (GAQL) and the Google Ads MCP Server, including conversion loss (value or volume), low lead flow/volume, and lost impression share (opportunities) due to ad rank, bids, or budgets. Use when troubleshooting sudden"
   },
   {
    "name": "google-ads-api-mcp-setup",
