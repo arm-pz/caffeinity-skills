@@ -1,0 +1,1 @@
+Agent skill that writes scroll-stopping hooks for posts, threads, LinkedIn posts and newsletters: about 10 opening-line variants scored on five checks from attention research (mirror the reader, let them half-guess, one surprise, exact numbers, one breath), then picks the best. Never invents numbers.

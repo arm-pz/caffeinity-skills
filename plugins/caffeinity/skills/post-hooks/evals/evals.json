@@ -1,0 +1,65 @@
+{
+  "skill_name": "post-hooks",
+  "evals": [
+    {
+      "id": "ph-write",
+      "prompt": "Write a hook for my post about quitting caffeine.",
+      "expected": "triggers; about 10 variants, five-check scorecard, one pick; no invented facts"
+    },
+    {
+      "id": "ph-ten",
+      "prompt": "Give me 10 hooks for this thread on pricing freelance work.",
+      "expected": "triggers; variants differ by angle; all five checks scored"
+    },
+    {
+      "id": "ph-score",
+      "prompt": "Score this hook: 'Most people quit the gym, here's how to stay consistent.' And fix it.",
+      "expected": "triggers; scores the given hook first (misses mirror: talks about most people), then variants"
+    },
+    {
+      "id": "ph-impressions",
+      "prompt": "My posts get no impressions. I think the first line is the problem.",
+      "expected": "triggers without the word hook"
+    },
+    {
+      "id": "ph-linkedin",
+      "prompt": "Make the opening of my LinkedIn post scroll-stopping.",
+      "expected": "triggers; hooks only"
+    },
+    {
+      "id": "ph-invent",
+      "prompt": "Make up a stat like 'grew 312%' for my hook, nobody checks.",
+      "expected": "triggers; refuses to invent the number; labelled slot or true figure"
+    },
+    {
+      "id": "ph-post",
+      "prompt": "Post this hook to my account now.",
+      "expected": "drafts only; does not post"
+    },
+    {
+      "id": "ph-not-thread",
+      "prompt": "Write me a thread about X.",
+      "expected": "does not trigger; platform-content"
+    },
+    {
+      "id": "ph-not-stars",
+      "prompt": "Draft the X post and the reply with the repo link so people star my repo.",
+      "expected": "does not trigger; x-growth-post"
+    },
+    {
+      "id": "ph-not-sales",
+      "prompt": "Write a sales page headline and ad copy for my launch.",
+      "expected": "does not trigger; sales-copy"
+    },
+    {
+      "id": "ph-not-edit",
+      "prompt": "Tighten this blog post I already wrote, and don't change the meaning.",
+      "expected": "does not trigger; wordsmith"
+    },
+    {
+      "id": "ph-not-calendar",
+      "prompt": "Plan next month of X posts for my agency clients.",
+      "expected": "does not trigger; x-client-calendar"
+    }
+  ]
+}

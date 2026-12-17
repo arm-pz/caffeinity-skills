@@ -438,6 +438,16 @@
    "text": "Set up a repo so any coding agent (Claude Code, Codex, Cursor) behaves the same wherever it runs - writes 12 working rules at the top of CLAUDE.md or AGENTS.md, adds map sections only where the agent keeps getting things wrong, and installs guardrails it cannot talk past - a type check that fails"
   },
   {
+   "name": "post-hooks",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/post-hooks/",
+   "install": "npx skills add arm-pz/post-hooks",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants the opening line of a post, thread, LinkedIn post or newsletter intro written or improved: \"write a hook for my post\", \"give me 10 hooks for this thread\", \"my posts get no impressions, fix the first line\", \"make this opening scroll-stopping\", \"score this hook\", even if they"
+  },
+  {
    "name": "pre-ship-performance-audit",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -3526,6 +3536,16 @@
    "license": "Apache-2.0",
    "fork": "ok",
    "text": "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, music generation and editing, audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, streaming"
+  },
+  {
+   "name": "gemini-embeddings-rag",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-embeddings-rag",
+   "install": "npx skills add google-gemini/gemini-skills --skill gemini-embeddings-rag",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Use this skill when building retrieval-augmented generation (RAG) with the Gemini API: generating and searching embeddings, choosing a vector database, or using the managed File Search tool. Covers gemini-embedding-2, gemini-embedding-001, chunking, similarity search, File Search stores, metadata"
   },
   {
    "name": "gemini-live-api-dev",
