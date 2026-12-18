@@ -1568,6 +1568,16 @@
    "text": "Diagnoses failed, stuck, or silent Google Cloud Application Integration runs and Integration Connectors tasks using the REST API, Cloud Logging, and Cloud Monitoring. Use when an integration fails, returns HTTP 200 without doing the expected work, hangs in a suspended or retry state, or hits IAM,"
   },
   {
+   "name": "artifact-registry-troubleshooting",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/artifact-registry-troubleshooting",
+   "install": "npx skills add google/skills --skill artifact-registry-troubleshooting",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Diagnoses push, pull, authentication, permission, remote/virtual repository, and cleanup policy failures on Google Cloud Artifact Registry. Use when Docker or package manager calls (`docker`, `helm`, `pip`, `npm`, `mvn`, `apt`, `yum`) return 401, 403 (`Unauthenticated request` or `Permission"
+  },
+  {
    "name": "assured-workloads-basics",
    "source": "google",
    "publisher": "Google",
