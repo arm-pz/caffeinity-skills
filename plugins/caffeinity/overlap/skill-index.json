@@ -1178,6 +1178,16 @@
    "text": "Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a \"retrieve campaigns\" script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and"
   },
   {
+   "name": "google-ads-ios-app-promotion-developer",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/ads/google-ads-ios-app-promotion-developer",
+   "install": "npx skills add google/skills --skill google-ads-ios-app-promotion-developer",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Routes and executes native iOS deep linking, URL routing, and Google Analytics for Firebase (GA4F) conversion tracking tasks in Swift and Objective-C. Use when implementing iOS Universal Links or custom URL schemes, validating or generating Apple App Site Association (AASA) files, configuring"
+  },
+  {
    "name": "google-mobile-ads-android-migrate-to-next-gen",
    "source": "google",
    "publisher": "Google",
@@ -1266,16 +1276,6 @@
    "license": "Apache-2.0",
    "fork": "ok",
    "text": "Supports Interactive Media Ads (IMA) SDK. Use this skill for client-side ad insertion when you are requesting video ads for websites, apps, TVs or other platforms using VAST or VMAP."
-  },
-  {
-   "name": "ios-app-growth-developer",
-   "source": "google",
-   "publisher": "Google",
-   "url": "https://github.com/google/skills/tree/main/skills/ads/ios-app-growth-developer",
-   "install": "npx skills add google/skills --skill ios-app-growth-developer",
-   "license": "Apache-2.0",
-   "fork": "ok",
-   "text": "Routes and executes native iOS deep linking, URL routing, and Google Analytics for Firebase (GA4F) conversion tracking tasks in Swift and Objective-C. Use when implementing iOS Universal Links or custom URL schemes, validating or generating Apple App Site Association (AASA) files, configuring"
   },
   {
    "name": "google-analytics-admin-api-basics",
