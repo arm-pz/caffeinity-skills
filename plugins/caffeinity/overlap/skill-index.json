@@ -1618,6 +1618,16 @@
    "text": "Acts as a Data Boundary Compliance Analyst that maps user compliance queries against Data Boundary Frameworks and cloud controls, validates matched resources, and recommends appropriate Frameworks or cloud controls. Use when mapping direct natural language workload requirements to Assured Workloads"
   },
   {
+   "name": "assuredworkloads-violation-assessor",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/assuredworkloads-violation-assessor",
+   "install": "npx skills add google/skills --skill assuredworkloads-violation-assessor",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Read-only triage of Google Cloud Assured Workloads and Data Boundary compliance violations. Summarizes organization or workload violations across both monitoring views, narrows results with structured filters, and explains individual violations with their related findings. Use when asked to list,"
+  },
+  {
    "name": "assuredworkloads-violation-remediation",
    "source": "google",
    "publisher": "Google",
