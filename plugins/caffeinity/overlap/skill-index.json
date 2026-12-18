@@ -345,7 +345,7 @@
    "install": "npx skills add arm-pz/harness-audit",
    "license": "MIT",
    "fork": "ok",
-   "text": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, rules with no"
+   "text": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded"
   },
   {
    "name": "inbox-sweep",
