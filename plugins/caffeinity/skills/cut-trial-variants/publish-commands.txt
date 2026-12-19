@@ -1,0 +1,40 @@
+cut-trial-variants: publish commands
+Drafted by findable + tune-skill pass, 2026-12-19. Nothing runs until you paste it.
+Prereqs: gh auth login done once. Zip file cut-trial-variants.zip in your current folder.
+
+============================================================
+OPTION A: PowerShell (Windows)
+============================================================
+Expand-Archive -Path .\cut-trial-variants.zip -DestinationPath . -Force
+cd cut-trial-variants
+git init
+git add .
+git commit -m "cut-trial-variants v1.0.0"
+git branch -M main
+gh repo create arm-pz/cut-trial-variants --public --source . --remote origin --push --description "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor." --homepage "https://skillsmith.tech/"
+gh repo edit arm-pz/cut-trial-variants --description "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor." --homepage "https://skillsmith.tech/" --add-topic claude-code --add-topic codex --add-topic cursor --add-topic agent-skills --add-topic skill-md --add-topic instagram --add-topic trial-reels --add-topic reels --add-topic video-editing --add-topic content-creation --add-topic ffmpeg --add-topic ai-agents
+gh release create v1.0.0 --repo arm-pz/cut-trial-variants --title "cut-trial-variants v1.0.0" --notes "First release. Variant planner, overlap checker script, evidence-labelled rules reference, trigger test cases (written, not run)."
+gh repo view arm-pz/cut-trial-variants --web
+
+============================================================
+OPTION B: bash / zsh (Mac, Linux, Git Bash, WSL)
+============================================================
+unzip -o cut-trial-variants.zip
+cd cut-trial-variants
+git init
+git add .
+git commit -m "cut-trial-variants v1.0.0"
+git branch -M main
+gh repo create arm-pz/cut-trial-variants --public --source . --remote origin --push --description "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor." --homepage "https://skillsmith.tech/"
+gh repo edit arm-pz/cut-trial-variants --description "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor." --homepage "https://skillsmith.tech/" --add-topic claude-code --add-topic codex --add-topic cursor --add-topic agent-skills --add-topic skill-md --add-topic instagram --add-topic trial-reels --add-topic reels --add-topic video-editing --add-topic content-creation --add-topic ffmpeg --add-topic ai-agents
+gh release create v1.0.0 --repo arm-pz/cut-trial-variants --title "cut-trial-variants v1.0.0" --notes "First release. Variant planner, overlap checker script, evidence-labelled rules reference, trigger test cases (written, not run)."
+gh repo view arm-pz/cut-trial-variants --web
+
+============================================================
+NOTES
+============================================================
+- About is 190/350 chars. Topics: 12/20.
+- If gh repo create says the name exists, stop and rename; do not force push.
+- Add a LICENSE file before publishing if you want it open source (MIT is the usual choice for your other skills).
+- Install line after publishing: npx skills add arm-pz/cut-trial-variants --skill cut-trial-variants
+- Re-check target queries on 2027-01-09 (see discovery-kit.md).

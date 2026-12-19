@@ -1,0 +1,30 @@
+{
+  "name": "cut-trial-variants",
+  "version": "1.0.0",
+  "about": "AI agent skill: turn one video into 3-5 distinct Instagram trial reel variants with an overlap checker, unique captions, spaced schedule and 48h scorecard. For Claude Code, Codex and Cursor.",
+  "homepage": "https://skillsmith.tech/",
+  "topics": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "agent-skills",
+    "skill-md",
+    "instagram",
+    "trial-reels",
+    "reels",
+    "video-editing",
+    "content-creation",
+    "ffmpeg",
+    "ai-agents"
+  ],
+  "target_queries": [
+    "instagram trial reels duplicate flagged",
+    "turn one video into trial reels",
+    "trial reel variants skill claude code",
+    "how many trial reels per day",
+    "make reel versions not duplicates",
+    "trial reels posting schedule spacing",
+    "SKILL.md instagram reels",
+    "a/b test reels non followers"
+  ]
+}

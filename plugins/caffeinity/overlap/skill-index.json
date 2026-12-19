@@ -128,6 +128,16 @@
    "text": "Runs the job search around the applications: turns role criteria into a live shortlist, scores each role for fit with evidence, keeps a reviewable tracker (status, submission and follow-up dates, dedupe), flags roles gone quiet past an aging threshold, drafts follow-ups and interview briefings, and"
   },
   {
+   "name": "blog-to-pdf-guide",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/blog-to-pdf-guide/",
+   "install": "npx skills add arm-pz/blog-to-pdf-guide",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the author''s voice. Asks clarifying questions before building. Use"
+  },
+  {
    "name": "career-track",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -208,6 +218,16 @@
    "text": "Crash-tests a decision before you build it. Four sub-agents (Pragmatist, Skeptic, Specialist, Contrarian) draft the same task in separate contexts, attack each other's drafts anonymously, and a chair merges what survived, logs unresolved dissent, and checks the winner's claims about existing files"
   },
   {
+   "name": "cut-trial-variants",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/cut-trial-variants/",
+   "install": "npx skills add arm-pz/cut-trial-variants",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turn one source video or list video into 3-5 genuinely distinct Instagram trial reel variants with an overlap budget, unique captions, a spaced posting schedule, and a 48-hour scorecard. Use whenever the user says turn this into trial reels, make versions that will not get flagged as duplicates,"
+  },
+  {
    "name": "data-readout",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -276,6 +296,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text"
+  },
+  {
+   "name": "explainer-video-script",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/explainer-video-script/",
+   "install": "npx skills add arm-pz/explainer-video-script",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Writes a 60-second explainer video script (about 150 spoken words) and a shot list table in one Word file, so a video editor can start without a call: problem in the first 5 seconds, the product''s fix in 3 steps, one call to action, timings that add up to 60 seconds. Asks clarifying questions"
   },
   {
    "name": "find-partners",
@@ -388,6 +418,26 @@
    "text": "Resolve keyword cannibalization with Keyword-Guard, then generate alternative titles/H1/meta descriptions with Wordsmith. Use when the user wants to eliminate internal competition between pages, assign query ownership from Search Console or sitemap, de-conflict mixed-language pages with hreflang,"
   },
   {
+   "name": "local-business-site",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/local-business-site/",
+   "install": "npx skills add arm-pz/local-business-site",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Builds a finished one-page website for a small local business (shop, salon, trade, clinic, cafe) from the owner''s own details: services, prices, hours and contact info, as one HTML file that works on phones. Asks clarifying questions before building. Use whenever someone wants a simple site or"
+  },
+  {
+   "name": "localize-document",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/localize-document/",
+   "install": "npx skills add arm-pz/localize-document",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and brand names untouched, plus a list of every adapted phrase."
+  },
+  {
    "name": "opus-playbook",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -406,6 +456,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Drafts the policy pages a small product needs before it takes money or data (privacy policy, terms of service, refund policy, cookie notice) from a fact sheet about what the product actually collects, stores, shares and charges, then checks the drafts for placeholders, missing sections and facts"
+  },
+  {
+   "name": "pitch-deck-from-notes",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/pitch-deck-from-notes/",
+   "install": "npx skills add arm-pz/pitch-deck-from-notes",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns a founder''s scattered notes into a 10-slide PowerPoint pitch deck (problem, solution, product, market, model, traction, competition, team, ask, contact) with one full-sentence headline per slide and only the numbers in the notes. Asks clarifying questions before building. Use whenever"
   },
   {
    "name": "platform-content",
@@ -786,6 +846,26 @@
    "license": "MIT",
    "fork": "ok",
    "text": "A personal system for acquiring a skill: decomposition into the minimum viable components, a beginner-to-practitioner roadmap, the mental models that unlock a subject, Feynman-level explanations, deliberate-practice routines, knowledge-gap audits that surface wrong assumptions, spaced-repetition"
+  },
+  {
+   "name": "survey-findings-report",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/survey-findings-report/",
+   "install": "npx skills add arm-pz/survey-findings-report",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number rechecked against the file. Asks clarifying questions before"
+  },
+  {
+   "name": "three-year-financial-model",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/three-year-financial-model/",
+   "install": "npx skills add arm-pz/three-year-financial-model",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Builds a 3-year monthly revenue and cost model in Excel from the user''s assumptions, with every assumption on one Inputs sheet, every other cell a live formula, and a Summary with yearly profit, the break-even month and a chart. Asks clarifying questions before building. Use whenever someone wants"
   },
   {
    "name": "topic-primer",
