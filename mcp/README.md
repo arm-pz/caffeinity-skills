@@ -87,4 +87,4 @@ The tests run both the in-process client and the real stdio server. They cover e
 
 - `resources/directory/read` (the `directoryRead` setting). Hosts can list a skill's files from its manifest without it.
 - Elicitation. The release-gate and spec-first sign-off steps are the obvious next uses.
-- A hosted endpoint, so the server can be added as a connector in Claude on the web and mobile.
+- A hosted endpoint for this Python server. The stateless remote connector lives in [`../mcp-remote`](../mcp-remote) and is meant for `https://mcp.skillsmith.tech/mcp`.
