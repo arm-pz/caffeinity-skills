@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
+.pilot-budget/
+pilot-compare.json
+pilot-run/
 plugins/caffeinity/evals/results/
 # local skill installs (npx skills add); the repo ships these under plugins/
 .agents/skills/

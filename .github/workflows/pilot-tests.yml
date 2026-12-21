@@ -1,0 +1,46 @@
+name: pilot tests
+
+# Deterministic checks for the paste-a-link pilot: request parsing, the $0
+# classify/draft/validate pipeline (mocked providers), and the report/ZIP contract.
+
+on:
+  pull_request:
+    paths:
+      - "pilot/**"
+      - ".github/workflows/skill-pilot.yml"
+      - ".github/workflows/pilot-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pilot/**"
+      - ".github/workflows/skill-pilot.yml"
+      - ".github/workflows/pilot-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: pilot unit tests
+        run: python3 -I -m unittest discover -s pilot/tests -v
+      - name: offline comparison harness
+        run: python3 -I pilot/compare.py
+      - name: workflow YAML parses
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 -c "import pathlib, yaml
+          for p in pathlib.Path('.github/workflows').glob('*.yml'):
+              yaml.safe_load(p.read_text())
+              print('ok', p)
+          "
