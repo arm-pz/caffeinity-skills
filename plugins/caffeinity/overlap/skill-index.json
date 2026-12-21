@@ -298,6 +298,16 @@
    "text": "Checks one email before an agent sends it under the user's name and returns a send-ready payload (HTML body with a plain alternative, subject, attachments, confirmed sending account) plus a short preflight report, then holds the send until the user approves that exact message. Catches bare text"
   },
   {
+   "name": "exercise-to-animation",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/exercise-to-animation/",
+   "install": "npx skills add arm-pz/exercise-to-animation",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Create or reuse a 12-pose exercise sheet and export a looping GIF and a nine-second vertical MP4. Use when someone asks for an animated gym exercise, a white-background Ironsmith demonstration, a catalogue exercise reel, or says “animate this exercise sheet” or “do Arnold press on white” in a"
+  },
+  {
    "name": "explainer-video-script",
    "source": "skillsmith",
    "publisher": "skillsmith",
