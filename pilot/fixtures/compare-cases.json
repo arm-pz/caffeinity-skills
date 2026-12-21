@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "skill_name": "wordsmith",
+      "source_url": "https://example.com/posts/wordsmith",
+      "summary": "Edit and rewrite text while keeping the author's meaning.",
+      "source_text": "A method for editing a draft: keep the author's meaning and voice, fix grammar and flow, and return the revised text before any commentary. Use when someone asks to rewrite, proofread, tighten or polish writing.",
+      "files": {
+        "SKILL.md": "---\nname: wordsmith\ndescription: Write, draft, rewrite, edit, proofread and polish text while preserving the author's meaning, facts and voice. Use when the user wants clearer, shorter or better-toned writing, grammar or flow fixes, or publication-ready copy. Not for resumes or CVs (use recruiter-lens) and not for code comments.\n---\n\n# Wordsmith\n\n1. Read the draft and the request.\n2. Edit only what the request asks for.\n3. Return the revised text first, then a short note of what changed.\n",
+        "README.md": "# wordsmith\n\nEdit text without changing what the author meant.\n\n## Source\n\nhttps://example.com/posts/wordsmith\n\nLicence: not chosen yet; pick one before you publish.\n",
+        "CHANGELOG.md": "# Changelog\n\n## 0.1.0\n\n- First draft from a public post.\n",
+        "evals/evals.json": "{\n  \"cases\": [\n    {\"prompt\": \"please rewrite this email so it is clearer\", \"should_trigger\": true, \"why\": \"core edit\"},\n    {\"prompt\": \"proofread this paragraph\", \"should_trigger\": true, \"why\": \"core edit\"},\n    {\"prompt\": \"tighten this blog intro\", \"should_trigger\": true, \"why\": \"core edit\"},\n    {\"prompt\": \"review my resume\", \"should_trigger\": false, \"why\": \"recruiter-lens\"},\n    {\"prompt\": \"refactor this Python function\", \"should_trigger\": false, \"why\": \"code, not prose\"}\n  ]\n}\n"
+      }
+    },
+    {
+      "skill_name": "straight-prose",
+      "source_url": "https://example.com/posts/straight-prose",
+      "summary": "Remove stock AI writing patterns from a draft.",
+      "source_text": "A method for de-slopping a draft: find inflated significance, promotional wording, forced threes and chatbot pleasantries, then rewrite those sentences so they say the actual point. Keep the author's voice.",
+      "files": {
+        "SKILL.md": "---\nname: straight-prose\ndescription: Writes and edits prose so it reads like a specific person wrote it and carries no stock AI patterns such as inflated significance, promotional wording and chatbot pleasantries. Use when the user asks to remove AI slop, asks whether a draft sounds like ChatGPT, or wants writing in their own voice. Not for general tone edits (use wordsmith) or for resumes.\n---\n\n# Straight prose\n\n1. Scan the draft for stock AI patterns.\n2. Rewrite each hit so the sentence states the real point.\n3. Keep the author's voice and dialect.\n",
+        "README.md": "# straight-prose\n\nStrip stock AI patterns from a draft.\n\n## Source\n\nhttps://example.com/posts/straight-prose\n\nLicence: not chosen yet; pick one before you publish.\n",
+        "CHANGELOG.md": "# Changelog\n\n## 0.1.0\n\n- First draft from a public post.\n",
+        "evals/evals.json": "{\n  \"cases\": [\n    {\"prompt\": \"does this sound like AI\", \"should_trigger\": true, \"why\": \"audit\"},\n    {\"prompt\": \"de-slop this draft\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"make this less like a chatbot\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"shorten this email\", \"should_trigger\": false, \"why\": \"wordsmith\"},\n    {\"prompt\": \"write my CV\", \"should_trigger\": false, \"why\": \"resume\"}\n  ]\n}\n"
+      }
+    },
+    {
+      "skill_name": "tune-skill",
+      "source_url": "https://example.com/posts/tune-skill",
+      "summary": "Audit and fine-tune an existing agent skill.",
+      "source_text": "A method for tuning a skill that already exists: read the real SKILL.md, check the description and sibling overlaps, make minimal evidenced edits, validate with a script, and write near-miss test cases.",
+      "files": {
+        "SKILL.md": "---\nname: tune-skill\ndescription: Audit and fine-tune an existing agent skill so it triggers when it should and hands off cleanly to its siblings. Use when the user wants to improve, tighten, debug or review a skill, or says a skill is not triggering. Not for creating a skill from scratch (use draft-skill) or from a list of prompts (use prompts-to-skill).\n---\n\n# Tune skill\n\n1. Read the real SKILL.md.\n2. Check description, overlaps and stale names.\n3. Make minimal edits and validate.\n",
+        "README.md": "# tune-skill\n\nFine-tune a skill that already exists.\n\n## Source\n\nhttps://example.com/posts/tune-skill\n\nLicence: not chosen yet; pick one before you publish.\n",
+        "CHANGELOG.md": "# Changelog\n\n## 0.1.0\n\n- First draft from a public post.\n",
+        "evals/evals.json": "{\n  \"cases\": [\n    {\"prompt\": \"this skill is not triggering\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"audit this SKILL.md\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"tighten the description of my skill\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"make me a new skill for invoices\", \"should_trigger\": false, \"why\": \"draft-skill\"},\n    {\"prompt\": \"turn these prompts into a skill\", \"should_trigger\": false, \"why\": \"prompts-to-skill\"}\n  ]\n}\n"
+      }
+    },
+    {
+      "skill_name": "draft-skill",
+      "source_url": "https://example.com/posts/draft-skill",
+      "summary": "Create a new agent skill from a plain idea.",
+      "source_text": "A method for drafting a new skill: confirm the purpose, check sibling skills, decide scripts versus references, write a triggering description, validate, and write test cases. Use when someone says make me a skill for X.",
+      "files": {
+        "SKILL.md": "---\nname: draft-skill\ndescription: Create a new agent skill from a plain idea, with no prompt list to work from. Use when the user wants to build, scaffold or design a new skill, or says make me a skill for X. Not for turning a batch of existing prompts into a skill (use prompts-to-skill) or tightening a skill that already exists (use tune-skill).\n---\n\n# Draft skill\n\n1. Restate the purpose and expected output.\n2. Check sibling skills for overlap.\n3. Write SKILL.md and validate it.\n",
+        "README.md": "# draft-skill\n\nDraft a new skill from an idea.\n\n## Source\n\nhttps://example.com/posts/draft-skill\n\nLicence: not chosen yet; pick one before you publish.\n",
+        "CHANGELOG.md": "# Changelog\n\n## 0.1.0\n\n- First draft from a public post.\n",
+        "evals/evals.json": "{\n  \"cases\": [\n    {\"prompt\": \"make me a skill for weekly planning\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"help me design a new skill\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"scaffold a skill from this idea\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"tune my existing skill\", \"should_trigger\": false, \"why\": \"tune-skill\"},\n    {\"prompt\": \"turn these 20 prompts into a skill\", \"should_trigger\": false, \"why\": \"prompts-to-skill\"}\n  ]\n}\n"
+      }
+    },
+    {
+      "skill_name": "web-preflight",
+      "source_url": "https://example.com/posts/web-preflight",
+      "summary": "Run a bounded pre-flight check on a site the user owns.",
+      "source_text": "A method for a lightweight release check: given a URL the user owns, send bounded GET and HEAD requests to a fixed path set, look for exposed secrets or admin surfaces, and report evidence. Not a penetration test.",
+      "files": {
+        "SKILL.md": "---\nname: web-preflight\ndescription: Run a lightweight check for accidental exposure of secrets, source files, admin surfaces and missing security controls on a site the user owns. Use when shipping, deploying or pre-flighting a website, including phrases like before we ship or is my .env exposed. Not for penetration testing, exploitation or broad port scanning.\n---\n\n# Web Preflight\n\n1. Accept a canonical URL the user owns.\n2. Request only the fixed path set with GET and HEAD.\n3. Report evidence and a verdict.\n",
+        "README.md": "# web-preflight\n\nBounded pre-flight check for a site you own.\n\n## Source\n\nhttps://example.com/posts/web-preflight\n\nLicence: not chosen yet; pick one before you publish.\n",
+        "CHANGELOG.md": "# Changelog\n\n## 0.1.0\n\n- First draft from a public post.\n",
+        "evals/evals.json": "{\n  \"cases\": [\n    {\"prompt\": \"preflight https://example.com before we ship\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"is my .env exposed on production\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"security check this site I own\", \"should_trigger\": true, \"why\": \"core job\"},\n    {\"prompt\": \"exploit this login form\", \"should_trigger\": false, \"why\": \"not a pentest\"},\n    {\"prompt\": \"scan every port on this host\", \"should_trigger\": false, \"why\": \"out of scope\"}\n  ]\n}\n"
+      }
+    }
+  ]
+}

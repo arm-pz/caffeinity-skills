@@ -27,7 +27,8 @@ MAX_BYTES = 5 * 1024 * 1024
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SECRET_RE = re.compile(
     r"(sk-ant-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
-    r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-[A-Za-z0-9-]{10,})")
+    r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-[A-Za-z0-9-]{10,}|"
+    r"gsk_[A-Za-z0-9]{20,}|sk-or-[A-Za-z0-9_-]{10,})")
 TEXT_SUFFIXES = {".md", ".py", ".js", ".mjs", ".ts", ".tsx", ".json", ".sh", ".txt", ".yml", ".yaml", ".toml", ".css", ".html"}
 VERDICTS = {"skill", "addition", "duplicate", "workflow", "note", "unreadable"}
 
@@ -162,16 +163,65 @@ def make_zip(skill_dir, dest):
     return dest
 
 
+def load_provenance(run_dir):
+    return load_json(Path(run_dir) / "out" / "provenance.json", {}) or {}
+
+
+def cost_from_provenance(prov):
+    """Zero-spend runs record $0 plus provider call counts instead of Claude usage."""
+    if not prov:
+        return {}
+    budget = prov.get("budget") or {}
+    out = {"total_cost_usd": 0.0}
+    if isinstance(budget.get("run_calls"), int):
+        out["num_turns"] = budget["run_calls"]
+        out["provider_calls"] = budget["run_calls"]
+    if isinstance(budget.get("run_tokens"), int):
+        out["input_tokens"] = budget["run_tokens"]
+    if isinstance(budget.get("run_neurons"), int) and budget["run_neurons"]:
+        out["neurons"] = budget["run_neurons"]
+    return out
+
+
+def attach_provenance(rep, prov):
+    if not prov:
+        return rep
+    rep["provider"] = prov.get("provider") or ""
+    rep["model"] = prov.get("model") or ""
+    rep["providers_used"] = prov.get("providers_used") or []
+    rep["stage_calls"] = prov.get("stage_calls") or {}
+    rep["validation"] = prov.get("validation") or {}
+    rep["budget"] = prov.get("budget") or {}
+    return rep
+
+
 def build_report(run_dir, execution_file=None, run_url="", validator=DEFAULT_VALIDATOR):
     run_dir = Path(run_dir)
     request = load_json(run_dir / "request.json", {})
     result = load_json(run_dir / "out" / "result.json", None)
-    cost = run_cost(execution_file)
+    prov = load_provenance(run_dir)
+    cost = run_cost(execution_file) or cost_from_provenance(prov)
     rep = {"request": request, "cost": cost, "run_url": run_url, "checks": [], "zip": ""}
+    attach_provenance(rep, prov)
 
     if result is None:
         rep.update(status="failed", headline="The run ended without a result",
                    why="Workflow 1 stopped before it wrote out/result.json. The run log has the details.")
+        return rep
+
+    pipeline = (result.get("pipeline_status") or prov.get("status") or "").strip()
+    if pipeline in ("failed", "unconfigured", "quota_exhausted", "budget_exhausted",
+                    "paid_blocked", "provider_error", "bad_model_output"):
+        heads = {
+            "unconfigured": "The pilot isn't switched on yet",
+            "quota_exhausted": "Free-tier quota is exhausted",
+            "budget_exhausted": "The $0 run budget was reached",
+            "paid_blocked": "A paid inference call was blocked",
+        }
+        rep.update(status="failed",
+                   headline=heads.get(pipeline, "The run failed closed"),
+                   why=result.get("why") or result.get("summary") or pipeline,
+                   result=result, verdict=result.get("verdict") or "unknown")
         return rep
 
     verdict = result.get("verdict") if result.get("verdict") in VERDICTS else "unknown"
@@ -213,6 +263,16 @@ def build_report(run_dir, execution_file=None, run_url="", validator=DEFAULT_VAL
     rep["skill_name"] = name
     rep["zip"] = make_zip(skill_dir, run_dir / f"{name}.zip").name
     failed = [r for r in rows if not r["ok"] and r["level"] == "fail"]
+    # Fail-closed pipeline: never zip a skill that still fails validation.
+    if (prov.get("validation") or {}).get("outcome") == "fail_closed":
+        zip_path = run_dir / f"{name}.zip"
+        if zip_path.is_file():
+            zip_path.unlink()
+        rep["zip"] = ""
+        rep["status"] = "failed"
+        rep["headline"] = f"{name} failed validation after the correction pass"
+        rep["why"] = "The skill package was not emitted."
+        return rep
     rep["status"] = "ready" if not failed else "needs_fix"
     rep["headline"] = (f"{name} is ready to inspect" if not failed
                        else f"{name} was made, but {len(failed)} check{'s' if len(failed) > 1 else ''} failed")
@@ -226,7 +286,9 @@ def fmt_cost(cost):
     parts = []
     if "total_cost_usd" in cost:
         parts.append(f"${cost['total_cost_usd']:.2f}")
-    if "num_turns" in cost:
+    if "provider_calls" in cost:
+        parts.append(f"{cost['provider_calls']} free-tier calls")
+    elif "num_turns" in cost:
         parts.append(f"{cost['num_turns']} turns")
     if "duration_ms" in cost:
         s = int(cost["duration_ms"] / 1000)
@@ -235,6 +297,8 @@ def fmt_cost(cost):
                                                     ("output_tokens", "output")) if k in cost]
     if toks:
         parts.append("tokens: " + ", ".join(toks))
+    if "neurons" in cost:
+        parts.append(f"{cost['neurons']} neurons (estimate)")
     return "; ".join(parts) + "."
 
 
@@ -272,6 +336,20 @@ def to_markdown(rep):
         md += ["### Defaults the run chose for you", ""] + [f"- {a}" for a in res["assumptions"]] + [""]
     if res.get("ignored_instructions"):
         md += ["### Instructions in the source that the run ignored", ""] + [f"- {a}" for a in res["ignored_instructions"]] + [""]
+
+    if rep.get("provider") or rep.get("model") or rep.get("stage_calls"):
+        md += ["### Inference", ""]
+        if rep.get("provider") or rep.get("model"):
+            md.append(f"Provider: `{rep.get('provider') or 'unknown'}`; model: `{rep.get('model') or 'unknown'}`.")
+        stages = rep.get("stage_calls") or {}
+        if stages:
+            bits = [f"{k} {v}" for k, v in stages.items()]
+            md.append("Stage calls: " + ", ".join(bits) + ".")
+        validation = rep.get("validation") or {}
+        if validation.get("outcome"):
+            extra = " after one correction pass" if validation.get("correction_pass") else ""
+            md.append(f"Validation: {validation['outcome']}{extra}.")
+        md.append("")
 
     md += ["### Run cost", "", fmt_cost(rep.get("cost")), ""]
     if rep.get("zip"):

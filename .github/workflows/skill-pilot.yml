@@ -10,8 +10,9 @@ run-name: "skill-request ${{ inputs.request_id || github.event.issue.number || g
 #     pilot/allowlist.txt (the skills-site /make/ page opens that form prefilled)
 #   - workflow_dispatch with source_url and/or source_text (n8n, gh workflow run)
 #
-# Needs one repository secret, ANTHROPIC_API_KEY. Without it the run stops at the
-# gate and says so. Model calls are paid from that key; the report shows the cost.
+# Zero-spend inference: Cloudflare Workers AI, Groq, then OpenRouter :free models.
+# There is no paid fallback. Without at least one free-tier secret the run stops
+# at the gate and says so. The report records provider, model, stage calls and $0.
 #
 # Jobs are split so the job that reads untrusted post text has no GitHub write
 # access: `draft` runs Workflow 1 with contents: read, `reply` only comments.
@@ -68,14 +69,21 @@ jobs:
           fi
       - id: key
         env:
-          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
-        run: echo "has_key=$HAS_KEY" >> "$GITHUB_OUTPUT"
+          HAS_CF: ${{ secrets.CF_ACCOUNT_ID != '' && secrets.CF_API_TOKEN != '' }}
+          HAS_GROQ: ${{ secrets.GROQ_API_KEY != '' }}
+          HAS_OR: ${{ secrets.OPENROUTER_API_KEY != '' }}
+        run: |
+          if [ "$HAS_CF" = "true" ] || [ "$HAS_GROQ" = "true" ] || [ "$HAS_OR" = "true" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          fi
 
   draft:
     needs: gate
     if: needs.gate.outputs.allowed == 'true' && needs.gate.outputs.has_key == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -101,33 +109,31 @@ jobs:
             python3 -I pilot/read_request.py pilot-run
           fi
 
-      # Pin the run to this commit's skills, not whatever a machine has installed.
-      - name: Load this repo's skills
-        run: |
-          mkdir -p .claude/skills
-          cp -R plugins/caffeinity/skills/. .claude/skills/
-
-      - name: Run Workflow 1 unattended
-        id: claude
-        uses: anthropics/claude-code-action@v1
+      - name: Restore daily free-tier counters
+        id: day
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          prompt: |
-            Follow pilot/workflow1-unattended.md exactly. The request is in pilot-run/request.json.
-            Write only under pilot-run/. Finish by writing pilot-run/out/result.json.
-          claude_args: >-
-            --model sonnet
-            --max-turns 60
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,Skill,Bash(python3:*),Bash(node:*),Bash(mkdir:*),Bash(ls:*),Bash(cat:*)"
+          path: .pilot-budget
+          key: skill-pilot-budget-${{ steps.day.outputs.day }}-${{ github.run_id }}
+          restore-keys: |
+            skill-pilot-budget-${{ steps.day.outputs.day }}-
+
+      - name: Run Workflow 1 on free-tier providers
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PILOT_DAILY_BUDGET_FILE: ${{ github.workspace }}/.pilot-budget/daily.json
+        run: python3 -I pilot/workflow1.py pilot-run
 
       - name: Check, zip and write the report
         if: always()
         env:
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python3 -I pilot/report.py pilot-run --execution-file "$EXEC_FILE" --run-url "$RUN_URL"
+          python3 -I pilot/report.py pilot-run --run-url "$RUN_URL"
           cat pilot-run/report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the skill and report
@@ -140,9 +146,17 @@ jobs:
             pilot-run/report.md
             pilot-run/report.json
             pilot-run/out/result.json
+            pilot-run/out/provenance.json
             pilot-run/out/PROPOSAL.md
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Save daily free-tier counters
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .pilot-budget
+          key: skill-pilot-budget-${{ steps.day.outputs.day }}-${{ github.run_id }}
 
   reply:
     needs: [gate, draft]
@@ -171,7 +185,7 @@ jobs:
             gh issue comment "$ISSUE" -R "$REPO" --body "Thanks. The Skillsmith pilot is invite-only while we measure what a run costs, so this request wasn't run."
             gh issue close "$ISSUE" -R "$REPO" --reason "not planned"
           elif [ "$HAS_KEY" != "true" ]; then
-            gh issue comment "$ISSUE" -R "$REPO" --body "The pilot isn't switched on yet: this repository has no ANTHROPIC_API_KEY secret, so Workflow 1 didn't run."
+            gh issue comment "$ISSUE" -R "$REPO" --body "The pilot isn't switched on yet: this repository has none of the free-tier secrets (CF_ACCOUNT_ID + CF_API_TOKEN, GROQ_API_KEY, OPENROUTER_API_KEY), so Workflow 1 didn't run. There is no paid fallback."
           elif [ -f report/report.md ]; then
             { cat report/report.md; printf '\n[Run and download](%s)\n' "$RUN_URL"; } > body.md
             gh issue comment "$ISSUE" -R "$REPO" --body-file body.md
