@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skillsmith",
+  "version": "1.0.0",
+  "description": "Read-only Skillsmith by Caffeinity connector for agent skills and 12 workflows.",
+  "extensions": {
+    "com.openai": {
+      "displayName": "Skillsmith by Caffeinity",
+      "developerName": "Caffeinity",
+      "websiteURL": "https://skillsmith.tech/",
+      "supportURL": "https://skillsmith.tech/support/",
+      "privacyPolicyURL": "https://skillsmith.tech/privacy/",
+      "termsOfServiceURL": "https://skillsmith.tech/terms/"
+    }
+  }
+}

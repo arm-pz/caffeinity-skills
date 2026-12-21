@@ -7,3 +7,6 @@ plugins/caffeinity/evals/results/
 !.claude/skills/trigger-coverage/
 !.claude/skills/nightly-pipeline/
 skills-lock.json
+mcp-remote/node_modules/
+mcp-remote/.wrangler/
+mcp-remote/.dev.vars

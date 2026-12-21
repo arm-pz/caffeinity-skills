@@ -1,0 +1,2 @@
+# Optional. When unset, GET /.well-known/openai-apps-challenge returns 404.
+# OPENAI_APPS_CHALLENGE=replace-with-the-token-from-the-openai-dashboard
