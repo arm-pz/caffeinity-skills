@@ -45,7 +45,7 @@ describe("workflow parsing", () => {
     expect(resolveWorkflow(catalog.workflows, "3")?.slug).toBe("launch-safely");
     expect(resolveWorkflow(catalog.workflows, "workflow-3")?.slug).toBe("launch-safely");
     expect(resolveWorkflow(catalog.workflows, "w3")?.slug).toBe("launch-safely");
-    expect(catalog.workflows[1]?.steps.map((step) => step.skills[0])).toContain("listing-drift");
+    expect(catalog.workflows[1]?.steps[3]?.skills).toEqual(["upstream-check"]);
   });
 
   it("parses workflow headings and step tables", () => {

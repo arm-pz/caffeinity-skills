@@ -83,6 +83,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python plugins/caffeinity/overlap/skill_overlap.py build
+      # Pushes made with GITHUB_TOKEN start no other workflow, so mcp-server.yml never sees a
+      # rebuild. Test it here: a bundle that breaks the server fails this run and is not committed.
+      - name: MCP server tests against the rebuilt bundle
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp-venv"
+          "$RUNNER_TEMP/mcp-venv/bin/pip" install --quiet -e "./mcp[test]"
+          "$RUNNER_TEMP/mcp-venv/bin/pytest" -q mcp/tests
       - name: commit if it changed
         run: |
           set -euo pipefail

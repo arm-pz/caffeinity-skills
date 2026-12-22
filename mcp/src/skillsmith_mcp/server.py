@@ -30,8 +30,10 @@ the client supports tasks."""
 
 
 async def _run_script(script: Path, args: list[str]) -> Any:
+    # -E -s, not -I: -I also drops the script's own folder from sys.path, and the
+    # harness-audit scripts import a sibling common.py. The cwd stays off the path either way.
     proc = await asyncio.create_subprocess_exec(
-        sys.executable, "-I", str(script), *args,
+        sys.executable, "-E", "-s", str(script), *args,
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
     )
     try:
