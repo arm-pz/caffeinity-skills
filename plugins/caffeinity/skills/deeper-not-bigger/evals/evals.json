@@ -1,0 +1,16 @@
+{
+  "skill_name": "deeper-not-bigger",
+  "evals": [
+    {"id": 1, "prompt": "I want a deeper version of this task, not a bigger one: summarise our Q3 churn from billing.csv.", "should_trigger": true},
+    {"id": 2, "prompt": "Before you start, rewrite my request at three levels: altitude, depth, range. Then execute the most ambitious version that is still verifiable.", "should_trigger": true},
+    {"id": 3, "prompt": "What would a top expert do with this pricing page audit that I'm not asking for? Do it.", "should_trigger": true},
+    {"id": 4, "prompt": "Do this properly, like someone who does it for a living, and show me how we'd know it's right.", "should_trigger": true},
+    {"id": 5, "prompt": "Be more ambitious with this prompt but don't run it, just give me the rewrite.", "should_trigger": true},
+    {"id": 6, "prompt": "That answer was bad. Do better, make them fight it out.", "should_trigger": false, "expected": "do-better"},
+    {"id": 7, "prompt": "Poke holes in my plan to move everything to Kubernetes.", "should_trigger": false, "expected": "crash-test"},
+    {"id": 8, "prompt": "Use my insights report to improve my prompts.", "should_trigger": false, "expected": "insights-to-prompts"},
+    {"id": 9, "prompt": "Turn these five prompts into a skill.", "should_trigger": false, "expected": "prompts-to-skill"},
+    {"id": 10, "prompt": "Add three more sections and a dashboard to this report.", "should_trigger": false, "expected": "none"},
+    {"id": 11, "prompt": "What's the altitude of Ooty?", "should_trigger": false, "expected": "none"}
+  ]
+}

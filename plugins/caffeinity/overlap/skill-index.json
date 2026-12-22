@@ -238,6 +238,16 @@
    "text": "Raw numbers turned into a decision: dataset interpretation, statistics with the business implication of each finding, chart specifications, pattern and anomaly detection, forecasts built on stated assumptions, segmentation, A/B test significance, dashboard metric selection and report templates,"
   },
   {
+   "name": "deeper-not-bigger",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/deeper-not-bigger/",
+   "install": "npx skills add arm-pz/deeper-not-bigger",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Take a task the user is about to hand over, rewrite it at three levels (altitude, depth, range), then do the deeper version and test it against an outside check that was fixed before the work started. Keeps the deliverable the same size, starts from raw material, borrows working methods from other"
+  },
+  {
    "name": "diagnose-search-visibility",
    "source": "skillsmith",
    "publisher": "skillsmith",
