@@ -7,7 +7,7 @@ export const meta = {
     { title: 'Fix', detail: 'one tune-skill agent per regression', model: 'sonnet' },
     { title: 'Re-release', detail: 'prompts-to-skill-release for skills whose behaviour changed', model: 'sonnet' },
     { title: 'Upstream', detail: 'upstream-check', model: 'sonnet' },
-    { title: 'Listings', detail: 'listing-drift', model: 'sonnet' },
+    { title: 'Listings', detail: 'upstream-check, listing drift only', model: 'sonnet' },
   ],
 }
 
@@ -196,8 +196,8 @@ const upstream = await step(3, 'upstream-check', 'the local skill clones after t
   'a clone has diverged from its remote', SONNET)
 
 phase('Listings')
-const listings = await step(4, 'listing-drift', 'the owner and the site URL, after the push',
-  `Owner: ${input.owner || 'ask: not given'}\nSite: ${input.site || 'https://skillsmith.tech'}`,
+const listings = await step(4, 'upstream-check', 'the owner and the site URL, after the push',
+  `Run only the listing drift check; step 3 already did the push state.\nOwner: ${input.owner || 'ask: not given'}\nSite: ${input.site || 'https://skillsmith.tech'}`,
   'a source is unreadable (reported, not counted as agreeing)', SONNET)
 
 // The run is only done when every fix, release, the upstream check and the listing check finished; otherwise it says
@@ -206,7 +206,7 @@ const unfinished = [
   ...fixed.filter(f => f.status !== 'done').map(f => `fix ${f.skill}: ${f.stopReason || f.status}`),
   ...released.filter(r => r.status !== 'done').map(r => `release ${r.skill}: ${r.stopReason || r.status}`),
   ...(upstream.status !== 'done' ? [`upstream-check: ${upstream.stopReason || upstream.status}`] : []),
-  ...(listings.status !== 'done' ? [`listing-drift: ${listings.stopReason || listings.status}`] : []),
+  ...(listings.status !== 'done' ? [`listing drift: ${listings.stopReason || listings.status}`] : []),
 ]
 return {
   workflow: NAME,

@@ -3077,10 +3077,10 @@
         {
           "step": 4,
           "skills": [
-            "listing-drift"
+            "upstream-check"
           ],
           "optional": false,
-          "receives": "the owner and the site URL, after the push",
+          "receives": "the owner and the site URL, after the push (its listing drift check only)",
           "handsOn": "a drift table: names, stated counts, retired-host links",
           "stopsWhen": "a source is unreadable (reported, not counted as agreeing)"
         },
@@ -3531,10 +3531,10 @@
         {
           "step": 4,
           "skills": [
-            "listing-drift"
+            "upstream-check"
           ],
           "optional": false,
-          "receives": "the owner and the site URL, after the push",
+          "receives": "the owner and the site URL, after the push (its listing drift check only)",
           "handsOn": "whether the site, marketplaces and READMEs name and count the same skills",
           "stopsWhen": "a source is unreadable (reported, not counted as agreeing)"
         }
