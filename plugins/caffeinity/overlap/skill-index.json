@@ -138,6 +138,16 @@
    "text": "Turns blog posts the user already wrote into a give-away PDF guide for growing an email list: 5 to 7 chapters in a logical order, repeats cut, a checklist after each chapter, title and contents pages and a final call to action, in the author''s voice. Asks clarifying questions before building. Use"
   },
   {
+   "name": "build-scroll-page",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/build-scroll-page/",
+   "install": "npx skills add arm-pz/build-scroll-page",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and checking screenshots at 0, 25, 50, 75 and 100 percent on desktop"
+  },
+  {
    "name": "career-track",
    "source": "skillsmith",
    "publisher": "skillsmith",

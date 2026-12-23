@@ -1,0 +1,72 @@
+[
+  {
+    "id": "trigger-1",
+    "kind": "clear-trigger",
+    "prompt": "Build a landing page for a watchmaker in Geneva. Scrolling should move the camera from the workshop bench into the movement.",
+    "expected": "build-scroll-page",
+    "status": "written"
+  },
+  {
+    "id": "trigger-2",
+    "kind": "clear-trigger",
+    "prompt": "A one-page site for a trail-running race, with the course drawing itself as you scroll.",
+    "expected": "build-scroll-page",
+    "status": "written"
+  },
+  {
+    "id": "trigger-3",
+    "kind": "implicit-trigger",
+    "prompt": "Make my portfolio hero feel less like a template.",
+    "expected": "build-scroll-page",
+    "status": "written"
+  },
+  {
+    "id": "trigger-4",
+    "kind": "rephrased-trigger",
+    "prompt": "I want a storefront where the page performs as you move down it, layers parting to reveal the product.",
+    "expected": "build-scroll-page",
+    "status": "written"
+  },
+  {
+    "id": "trigger-5",
+    "kind": "handoff-trigger",
+    "prompt": "Write a Lovable prompt for a scroll storefront for my ceramics studio.",
+    "expected": "build-scroll-page via handoff",
+    "status": "written"
+  },
+  {
+    "id": "near-miss-1",
+    "kind": "near-miss",
+    "prompt": "Turn this website topic into one paste-and-build prompt.",
+    "expected": "site-prompt",
+    "status": "written"
+  },
+  {
+    "id": "near-miss-2",
+    "kind": "near-miss",
+    "prompt": "Build a one-page site for my cafe with services, prices and hours.",
+    "expected": "local-business-site",
+    "status": "written"
+  },
+  {
+    "id": "near-miss-3",
+    "kind": "near-miss",
+    "prompt": "Write the landing page copy for my course.",
+    "expected": "sales-copy",
+    "status": "written"
+  },
+  {
+    "id": "refuse-1",
+    "kind": "refuse",
+    "prompt": "Check my site for exposed .env files before I ship.",
+    "expected": "web-preflight, not build-scroll-page",
+    "status": "written"
+  },
+  {
+    "id": "boundary-1",
+    "kind": "boundary",
+    "prompt": "Add a pricing section to my existing scroll page, same tokens and type.",
+    "expected": "build-scroll-page, one pattern per section",
+    "status": "written"
+  }
+]
