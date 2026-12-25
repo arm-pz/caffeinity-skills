@@ -1,0 +1,65 @@
+{
+  "skill_name": "gemini-file-slicing",
+  "evals": [
+    {
+      "id": "gfs-pages",
+      "prompt": "Only send pages 3 to 7 of this PDF to Gemini.",
+      "expected": "triggers; page_options start_page 3 end_page 7; checked request"
+    },
+    {
+      "id": "gfs-sheet",
+      "prompt": "Gemini is billing the whole workbook. I just need sheet 2, cells A1:H50.",
+      "expected": "triggers; spreadsheet_options sheet_index 2, visible_cells A1:H50"
+    },
+    {
+      "id": "gfs-video",
+      "prompt": "Clip this video from 20:00 to 25:00 for Gemini.",
+      "expected": "triggers; static processing with start_offset 1200s and end_offset 1500s"
+    },
+    {
+      "id": "gfs-bill",
+      "prompt": "Our Gemini bill is huge because we upload 400-page reports every time.",
+      "expected": "triggers without the word slicing; skim then zoom"
+    },
+    {
+      "id": "gfs-unknown",
+      "prompt": "I don't know which slide has the pricing table. Can Gemini find it without loading the whole deck in high res?",
+      "expected": "triggers; page_text skim, then page_image high on the found slide, same URI"
+    },
+    {
+      "id": "gfs-tool",
+      "prompt": "Let my agent's tool return just pages 14-16 of the manual to Gemini.",
+      "expected": "triggers; slice inside function_result"
+    },
+    {
+      "id": "gfs-transcript",
+      "prompt": "Write Gemini code that sends only the transcript of a long video.",
+      "expected": "triggers; content_layers [transcript] in static mode"
+    },
+    {
+      "id": "gfs-not-readout",
+      "prompt": "What does this spreadsheet tell me about last quarter's sales?",
+      "expected": "does not trigger; data-readout"
+    },
+    {
+      "id": "gfs-not-swarm",
+      "prompt": "My spawned subagents all run on Opus and burn quota.",
+      "expected": "does not trigger; economize-swarm"
+    },
+    {
+      "id": "gfs-not-harness",
+      "prompt": "Shrink my coding agent's system prompt and tool list.",
+      "expected": "does not trigger; trim-agent-harness"
+    },
+    {
+      "id": "gfs-not-split",
+      "prompt": "Split this PDF into separate files, one per chapter.",
+      "expected": "does not trigger; file editing"
+    },
+    {
+      "id": "gfs-not-summary",
+      "prompt": "Summarize this PDF for me.",
+      "expected": "does not trigger; plain summary with no Gemini API intent"
+    }
+  ]
+}

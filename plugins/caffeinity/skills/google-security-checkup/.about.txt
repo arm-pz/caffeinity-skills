@@ -1,0 +1,1 @@
+Agent skill that audits a Google Account: Security Checkup, signed-in devices, third-party and linked app access, passkeys, 2-Step Verification, recovery info and recovery contacts, then a checklist report. Unchecked items stay not checked. Never asks for passwords or codes.

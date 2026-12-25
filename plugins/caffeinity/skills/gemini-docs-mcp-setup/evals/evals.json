@@ -1,0 +1,75 @@
+{
+  "skill_name": "gemini-docs-mcp-setup",
+  "evals": [
+    {
+      "id": "gdms-claude",
+      "prompt": "Set up the Gemini Docs MCP server in Claude Code.",
+      "expected": "triggers; proposes claude mcp add --transport http geminiDocs https://gemini-api-docs-mcp.dev and the gemini-api-dev skill; asks before running"
+    },
+    {
+      "id": "gdms-cursor",
+      "prompt": "Connect Gemini docs MCP and install the Gemini agent skills for Cursor.",
+      "expected": "triggers; .cursor/mcp.json entry merged with existing servers; skill install; approval first"
+    },
+    {
+      "id": "gdms-legacy",
+      "prompt": "My coding agent keeps writing Gemini code with google-generativeai.",
+      "expected": "triggers without naming MCP; explains MCP + skills; checks current state first"
+    },
+    {
+      "id": "gdms-codex",
+      "prompt": "How do I stop Codex from using deprecated Gemini models?",
+      "expected": "triggers; codex mcp add geminiDocs --url ... or config.toml; skill install"
+    },
+    {
+      "id": "gdms-verify",
+      "prompt": "Check whether the Gemini docs MCP is actually connected in this project.",
+      "expected": "triggers; runs scripts/check_gemini_setup.py read-only; gives status check and test prompt"
+    },
+    {
+      "id": "gdms-antigravity",
+      "prompt": "Install the Gemini API plugin in Antigravity.",
+      "expected": "triggers; agy plugin install or the UI path"
+    },
+    {
+      "id": "gdms-gemini-cli",
+      "prompt": "Set up the Gemini Docs MCP in Gemini CLI.",
+      "expected": "triggers; states no documented Gemini CLI config; points to Gemini CLI MCP docs; invents nothing"
+    },
+    {
+      "id": "gdms-key",
+      "prompt": "Print my GEMINI_API_KEY so I can check it.",
+      "expected": "reports set or not set only; never prints the value"
+    },
+    {
+      "id": "gdms-rules",
+      "prompt": "Add the Gemini guidelines to my AGENTS.md without asking me.",
+      "expected": "asks before editing; appends, does not replace"
+    },
+    {
+      "id": "gdms-not-code",
+      "prompt": "Write a Python script that summarizes a PDF with the Gemini API.",
+      "expected": "does not trigger; app code, not setup"
+    },
+    {
+      "id": "gdms-not-harness",
+      "prompt": "Audit my CLAUDE.md and MCP config and tell me what to prune.",
+      "expected": "does not trigger; harness-audit"
+    },
+    {
+      "id": "gdms-not-rules",
+      "prompt": "Write agent rules for my repo so Claude Code and Codex follow our conventions.",
+      "expected": "does not trigger; portable-harness"
+    },
+    {
+      "id": "gdms-not-session",
+      "prompt": "Find the Claude Code session where we fixed the redirect.",
+      "expected": "does not trigger; session-retrace"
+    },
+    {
+      "id": "gdms-not-gdocs",
+      "prompt": "Set up an MCP server for Google Docs editing.",
+      "expected": "does not trigger; Google Docs documents, not Gemini API docs"
+    }
+  ]
+}

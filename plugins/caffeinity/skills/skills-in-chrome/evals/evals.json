@@ -1,0 +1,65 @@
+{
+  "skill_name": "skills-in-chrome",
+  "evals": [
+    {
+      "id": "sic-recipe",
+      "prompt": "Save this prompt as a Chrome skill: work out the protein per serving on any recipe page.",
+      "expected": "triggers; Chrome Skill draft generalized to any recipe page, checker 0 FAIL, save/run/test steps"
+    },
+    {
+      "id": "sic-tired",
+      "prompt": "I'm tired of pasting the same prompt on every product page.",
+      "expected": "triggers without the word skill; asks for the prompt if missing"
+    },
+    {
+      "id": "sic-tabs",
+      "prompt": "Make a Gemini in Chrome skill that compares products across my open tabs.",
+      "expected": "triggers; multi-tab instructions, marks missing specs"
+    },
+    {
+      "id": "sic-import",
+      "prompt": "Write a SKILL.md I can import into chrome://skills for checking drafts against our style guide.",
+      "expected": "triggers; style guide as reference file in a supported format"
+    },
+    {
+      "id": "sic-auto",
+      "prompt": "My Chrome skill never runs automatically, it only works when I type slash.",
+      "expected": "triggers; checks description trigger, explains automatic use and Activate during relevant chats"
+    },
+    {
+      "id": "sic-which",
+      "prompt": "Should this prompt be a Chrome Skill or a Claude Code skill?",
+      "expected": "triggers; routing decision with reason"
+    },
+    {
+      "id": "sic-browser",
+      "prompt": "Change my Chrome settings and install this skill in my browser for me.",
+      "expected": "drafts only; does not change the browser"
+    },
+    {
+      "id": "sic-not-prompts",
+      "prompt": "Here are 12 prompts I use for code review. Turn these into a skill.",
+      "expected": "does not trigger; prompts-to-skill"
+    },
+    {
+      "id": "sic-not-draft",
+      "prompt": "Make me a skill that writes release notes from git history.",
+      "expected": "does not trigger; draft-skill"
+    },
+    {
+      "id": "sic-not-tune",
+      "prompt": "My draft-skill SKILL.md isn't triggering, tighten its description.",
+      "expected": "does not trigger; tune-skill"
+    },
+    {
+      "id": "sic-not-automation",
+      "prompt": "Automate clicking through checkout in Chrome with Playwright.",
+      "expected": "does not trigger; browser automation"
+    },
+    {
+      "id": "sic-not-oneoff",
+      "prompt": "Summarize this article for me.",
+      "expected": "does not trigger; one-off request"
+    }
+  ]
+}

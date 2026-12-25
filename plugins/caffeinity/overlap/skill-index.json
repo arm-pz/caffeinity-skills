@@ -378,6 +378,26 @@
    "text": "Apply and verify evidence-backed fixes for individual agent skill pages missing from Google, using a check-skill-visibility report or equivalent URL-level findings. Use when asked to fix a completed skill visibility diagnosis, repair identified canonical or discovery gaps, improve mismatched task"
   },
   {
+   "name": "gemini-docs-mcp-setup",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/gemini-docs-mcp-setup/",
+   "install": "npx skills add arm-pz/gemini-docs-mcp-setup",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants a coding agent to stop writing outdated Gemini API code, or asks to set up, connect, install, verify or fix the Gemini Docs MCP server (geminiDocs, gemini-api-docs-mcp.dev) or the official Gemini Agent Skills (gemini-api-dev, gemini-live-api-dev, gemini-omni-flash-api,"
+  },
+  {
+   "name": "gemini-file-slicing",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/gemini-file-slicing/",
+   "install": "npx skills add arm-pz/gemini-file-slicing",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone sends large PDFs, Word, PowerPoint or OpenDocument files, spreadsheets, audio or video to the Gemini API and wants only part read, or wants lower Gemini file token costs: \"only send pages 3 to 7 of this PDF to Gemini\", \"Gemini bills the whole workbook, read just one sheet\", \"clip"
+  },
+  {
    "name": "get-indexed",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -396,6 +416,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Finds the best-of, top-X and alternatives articles, and the GitHub awesome-lists, that name your competitors but leave you out, finds each one's author or submission rules, and drafts a pitch, pull request or issue-form answer per list with a ready-to-paste entry, written to a targets CSV and one"
+  },
+  {
+   "name": "google-security-checkup",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/google-security-checkup/",
+   "install": "npx skills add arm-pz/google-security-checkup",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants to audit their own Google Account: run a Google Security Checkup, see which devices are signed in, review or remove unused third-party and linked app access, set up or switch to passkeys, confirm recovery email, phone or recovery contacts, check 2-Step Verification, or get a"
   },
   {
    "name": "harness-audit",
@@ -826,6 +856,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Decide whether an existing agent skill should become a Claude Code mod (code that runs inside Claude Code on events like tool calls, prompts, turns and compaction), and if it should, convert it into a validated mod plugin that keeps the original skill bundled. Use whenever the user wants to turn a"
+  },
+  {
+   "name": "skills-in-chrome",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/skills-in-chrome/",
+   "install": "npx skills add arm-pz/skills-in-chrome",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants to turn an AI prompt they keep retyping on web pages into a reusable Skill in Chrome (Gemini in Chrome): \"save this prompt as a Chrome skill\", \"I keep pasting the same prompt on every page\", \"make a Gemini in Chrome skill that compares products across my tabs\", \"write a"
   },
   {
    "name": "skills-to-dynamic-workflow",
