@@ -68,6 +68,16 @@
    "text": "Use when someone has a proposed or backlogged AI agent use case (or a list of them) and needs to decide whether it should be an agent at all and whether it is ready to build: \"should this be an agent?\", \"which of these agent ideas do we build first?\", triage or rank an agent backlog, is this"
   },
   {
+   "name": "ai-board-of-directors",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/ai-board-of-directors/",
+   "install": "npx skills add arm-pz/ai-board-of-directors",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants an AI Board of Directors, a group chat of experts, or named mental-model advisors (Munger, Hormozi, MrBeast, Musk, Jobs) to tear apart a product, content, growth, offer, pricing, positioning or business decision instead of acting as a yes-man: \"convene my board on this"
+  },
+  {
    "name": "ai-consulting-proposal",
    "source": "skillsmith",
    "publisher": "skillsmith",

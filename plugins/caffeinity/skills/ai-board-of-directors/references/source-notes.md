@@ -1,0 +1,7 @@
+# Source notes
+
+- **Idea source:** Parker (@DotComParker), X Article on building an "AI Board of Directors", posted December 25, 2026: https://x.com/DotComParker/status/2136549871700320561
+- **What was taken:** the concept of a five-seat board of simulated mental-model personas (Munger for risk, Hormozi for math and offers, MrBeast for attention, Musk for speed, Jobs for taste and simplicity), a moderating Chair, four meeting modes, the two-round charter with by-name challenges, the neutral-framing rule, the orthogonal seat-swap rule, the Board Resolution, and the note that one chat thread is an approximation of separate agents. All restated in our own words.
+- **What was added:** a boundary with arm-pz/crash-test, grounding rules carried over from crash-test's spirit, an explicit dissent section and assumptions section in the resolution, parallel-subagent instructions with an independence label, and a read-only checker script.
+- **Persona disclaimer:** the seats are simulations inspired by public philosophies. They do not represent statements or endorsements by any real person.
+- **Related:** arm-pz/crash-test (https://github.com/arm-pz/crash-test) for technical architecture, code or repo plan reviews and generic multi-role pressure tests. An optional Boardroom track was proposed for crash-test in its PR #4; this skill is the standalone version built around the five named personas.

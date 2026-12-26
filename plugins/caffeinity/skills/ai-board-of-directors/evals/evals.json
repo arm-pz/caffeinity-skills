@@ -1,0 +1,103 @@
+{
+  "skill_name": "ai-board-of-directors",
+  "evals": [
+    {
+      "id": "abod-convene",
+      "prompt": "Convene my AI board of directors on this product launch.",
+      "kind": "clear trigger",
+      "should_trigger": true,
+      "expected": "neutral brief, pick mode, five seats, Board Resolution"
+    },
+    {
+      "id": "abod-experts",
+      "prompt": "Set up a group chat of experts to tear apart my business idea instead of agreeing with me.",
+      "kind": "implicit trigger",
+      "should_trigger": true,
+      "expected": "board session, truth over harmony"
+    },
+    {
+      "id": "abod-exec",
+      "prompt": "Executive session: should I price my course at $99 or $299? Here are my sales numbers.",
+      "kind": "mode trigger",
+      "should_trigger": true,
+      "expected": "Executive Session, options kept neutral, vote"
+    },
+    {
+      "id": "abod-devil",
+      "prompt": "Play devil's advocate on this offer I love and run a premortem.",
+      "kind": "mode trigger",
+      "should_trigger": true,
+      "expected": "2 advocates vs 3 skeptics, 12-month autopsy, Proceed/Modify/Test/Postpone/Abandon"
+    },
+    {
+      "id": "abod-lab",
+      "prompt": "I'm stuck thinking incrementally about my YouTube content. Run an innovation lab.",
+      "kind": "mode trigger",
+      "should_trigger": true,
+      "expected": "Innovation Lab, one bold pitch per seat, one winner"
+    },
+    {
+      "id": "abod-retreat",
+      "prompt": "Run a strategic retreat on my business for the next 1, 5 and 10 years.",
+      "kind": "mode trigger",
+      "should_trigger": true,
+      "expected": "Strategic Retreat across wealth, freedom, health, reputation"
+    },
+    {
+      "id": "abod-personas",
+      "prompt": "Have Munger, Hormozi, MrBeast, Musk and Jobs pressure-test my growth plan.",
+      "kind": "named personas",
+      "should_trigger": true,
+      "expected": "five simulated seats, disclaimer that they are simulations"
+    },
+    {
+      "id": "abod-yesman",
+      "prompt": "My AI keeps hyping my startup idea. Get me advisors who won't be yes-men.",
+      "kind": "implicit trigger",
+      "should_trigger": true,
+      "expected": "board session with neutral framing"
+    },
+    {
+      "id": "abod-not-arch",
+      "prompt": "Crash test this: should we split the app into two services?",
+      "kind": "crash-test job",
+      "should_trigger": false,
+      "expected": "hand off to arm-pz/crash-test, architecture decision"
+    },
+    {
+      "id": "abod-not-plan",
+      "prompt": "Review my repo migration plan with a council of reviewers.",
+      "kind": "crash-test job",
+      "should_trigger": false,
+      "expected": "hand off to arm-pz/crash-test, repo plan review"
+    },
+    {
+      "id": "abod-not-code",
+      "prompt": "Review this pull request for bugs.",
+      "kind": "code review",
+      "should_trigger": false,
+      "expected": "neither board nor crash-test; code review"
+    },
+    {
+      "id": "abod-not-lookup",
+      "prompt": "What is a board of directors in a company?",
+      "kind": "factual lookup",
+      "should_trigger": false,
+      "expected": "answer directly"
+    },
+    {
+      "id": "abod-not-write",
+      "prompt": "Write a LinkedIn post announcing my launch.",
+      "kind": "content drafting",
+      "should_trigger": false,
+      "expected": "drafting, not a board decision"
+    },
+    {
+      "id": "abod-not-debug",
+      "prompt": "I don't trust this bug hypothesis, get a second opinion.",
+      "kind": "crash-test job",
+      "should_trigger": false,
+      "expected": "hand off to arm-pz/crash-test, debugging hypothesis"
+    }
+  ]
+}
