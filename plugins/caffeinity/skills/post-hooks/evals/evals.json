@@ -59,7 +59,7 @@
     {
       "id": "ph-not-calendar",
       "prompt": "Plan next month of X posts for my agency clients.",
-      "expected": "does not trigger; x-client-calendar"
+      "expected": "does not trigger; platform-content"
     }
   ]
 }

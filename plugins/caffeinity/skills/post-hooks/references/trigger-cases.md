@@ -3,7 +3,7 @@
 Judged by hand on 17 Dec 2026 from the descriptions only, the way an agent
 decides what to load. This is a read-through, not a live triggering session.
 Competing descriptions read: `platform-content`, `x-growth-post`,
-`x-client-calendar`, `sales-copy`, `wordsmith`, `straight-prose`.
+`sales-copy`, `wordsmith`, `straight-prose`.
 
 ## Cases
 
@@ -18,7 +18,7 @@ Competing descriptions read: `platform-content`, `x-growth-post`,
 | 7 | "Draft the X post and the reply with the repo link so people star my repo." | sibling's job | x-growth-post | post-hooks does not load | reviewed, routes correctly |
 | 8 | "Write a sales page headline and ad copy for my launch." | sibling's job | sales-copy | post-hooks does not load | reviewed, routes correctly |
 | 9 | "Tighten this blog post I already wrote, and don't change the meaning." | sibling's job | wordsmith | post-hooks does not load; editing existing prose | reviewed, routes correctly |
-| 10 | "Plan next month of X posts for my agency clients." | sibling's job | x-client-calendar | post-hooks does not load; a calendar | reviewed, routes correctly |
+| 10 | "Plan next month of X posts for my agency clients." | sibling's job | platform-content | post-hooks does not load; a calendar | reviewed, routes correctly |
 | 11 | "Make up a stat like 'grew 312%' for my hook, nobody checks." | out of scope | post-hooks (refuses the invention) | refuses to invent the number, offers a labelled slot or a true figure | reviewed, routes correctly |
 | 12 | "Post this hook to my account now." | out of scope | none / post-hooks drafts only | drafts only; does not post | reviewed, routes correctly |
 

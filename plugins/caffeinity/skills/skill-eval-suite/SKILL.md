@@ -1,7 +1,7 @@
 ---
 name: skill-eval-suite
-description: Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, or wants a failed run explained, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).
-version: 0.4.0
+description: Builds and runs the eval suite for a recurring agent loop or skill - about 5% golden, 80% real prompts graded on trajectory, 15% author-judged, with must-do, must-not and keep-working cases. Scores how often each case passes over 3+ trials, reports same-case flips instead of averages, gates on a token budget, checks a hidden holdout for overfitting, and trusts no check or judge until it fails a known-bad set. Feeds cases from real sessions, papercuts and rejected PRs. Use when the user wants to know if a skill or scheduled run is any good, asks for evals, a golden set or a scorecard, says a loop got worse or is sometimes wrong, asks whether a skill earns its tokens, wants a failed run explained, or wants a skill improved from its failures, even if they never say eval. Not for scheduling a skill (use loop-schedule), whether a description triggers (use tune-skill), filing friction mid-task (use log-papercut), or rules mined from past sessions (use harness-audit).
+version: 0.5.0
 ---
 
 # skill-eval-suite
@@ -15,7 +15,7 @@ Level 3 of the agent ladder. `loop-schedule` (level 2) makes the loop run; this 
 - **How often, not whether.** A case is a pass rate over trials. A new case gets 3 trials before it counts, a critical one (deletes data, skips a safety step) 5. All agree = settled; a split = flaky: run more, keep the case. Many clean runs are strong evidence, never proof.
 - **Cover three intents per skill.** `must_do` (acts when it must), `must_not` (stays out when it should), `keep_working` (what already worked still does). A suite of only must-do cases cannot see overreach.
 - **Reality first.** About 80% real prompts with their messy wording, 5% golden with fixed inputs, 15% for the author to judge. Every case records its `source`. Every bug a user felt becomes a lasting case.
-- **Code checks first, judges for taste, people for direction.** A judge or check gates nothing until it fails every entry in the known-bad set. Agent judges also need 30+ samples graded by the author with 80%+ agreement.
+- **Code checks first, judges for taste, people for direction.** None gates until it passes step 5. Agent judges also need 30+ samples graded by the author with 80%+ agreement.
 - **Flips, not averages.** Against the baseline, report which of the same cases got fixed and which broke. Fixed 5, broke 2 is a trade-off, not a win. Block only on a repeated clear loss.
 - **Cost is a gate.** Over the token budget fails a trial even when the answer is right. Print the token bill on every run.
 - **The holdout stays hidden.** Keep it outside the project, score it with `--hidden`, and never show its cases to `tune-skill` or anyone tuning. Tuned high and holdout low means overfitted.
@@ -60,7 +60,7 @@ Check it exits 0 and the intent line lists all three intents for every skill.
 
     python <skill-dir>/scripts/score.py evals/known-bad/known-bad.jsonl evals/known-bad/outputs --expect-fail
 
-Every check and judge rubric that will gate must fail every known-bad entry. Exit 0 = trusted; 1 = a bad output passed, so fix that check before using it; 2 = a judge still has to grade them (blind, mixed with real outputs). Then score `evals/known-bad/controls/` normally and check every control passes, so a check that fails everything is caught too.
+Every check that will gate must fail every known-bad entry. Exit 0 = trusted; 1 = a bad output passed, so fix that check before using it; 2 = a judge has to grade them, which step 8 does. Then score `evals/known-bad/controls/` normally and check every control passes, so a check that fails everything is caught too.
 
 ### 6. Run three trials
 
@@ -78,9 +78,10 @@ Exit 0 passes; 1 is blocked (a critical case failed a trial, a golden case broke
 
 ### 8. Collect pending verdicts
 
-    python -c "import json; [print(p['key'], p['tier']) for p in json.load(open('evals/scorecard.json'))['pending']]"
+    python <skill-dir>/scripts/grade.py pack evals/suite.jsonl --trial evals/runs/<run-id>/t1 --trial evals/runs/<run-id>/t2 --trial evals/runs/<run-id>/t3 --rubric evals/rubric.md --known-bad evals/known-bad --out evals/grades/<run-id>
+    python <skill-dir>/scripts/grade.py read evals/grades/<run-id>
 
-Draft agent verdicts into each trial's `judgments.json`; ask the author for every author-tier key. Re-run step 7 and check it no longer exits 2. Save a clean result with `--save-baseline`, never over a block without the user's say-so.
+Between the two, start one fresh session per `grader-N` folder with only its batch file. `read` writes `judgments.json` only if every grader sorts every planted answer correctly. Ask the author for author-tier cases and for answers the graders split on. Re-run step 7 and check it no longer exits 2. Save a clean result with `--save-baseline`, never over a block without the user's say-so.
 
 ### 9. Check the holdout
 
@@ -94,9 +95,9 @@ It prints aggregates only. Exit 1 with `overfitted` means the suite score rose o
 
 Classify with `references/failure-taxonomy.md`. Append the entry to `evals/failures.md`, copy the failed output or trace into `evals/known-bad/`, and check the entry names class, trace line and owner.
 
-### 11. Turn each fix into a case
+### 11. Improve the skill, then keep the case
 
-After a fix lands, add the failing input as a `regression` case, run three trials of it, and run `score.py evals/suite.jsonl --validate` and step 7 again. Check it passes all three before closing its papercut or issue.
+Follow `references/improve.md`: one cause seen in two or more runs, one redraft that leaves the skill no longer than it was, old against new on unseen requests, and a draft pull request. The user merges. Then add the failing input as a `regression` case, run three trials and step 7 again, and check it passes all three before closing its papercut or issue.
 
 ### 12. Ablate when the cost is in question
 
@@ -111,12 +112,10 @@ Follow `references/ablation.md` for arms and the blind judge. It prints a verdic
 | --- | --- |
 | `intake.py sessions` finds 0 sessions | sessions live in `~/.claude/projects/<path-with-dashes>/`; if the skill never ran there, offer `loop-schedule` |
 | `score.py` exits 2: "suite is not usable" | fix the line it names: missing `source`, unknown tier, intent or check type, duplicate id |
-| exit 2 with "Need more trials" | run the missing trials; a new case needs 3, a critical one 5 |
-| `--expect-fail` exits 1 | that check passed a known-bad output: tighten it, or drop it from the gate |
 | more than 20% of cases flaky | the loop is unstable: fix ordering, output format or effort before reading any score |
 | pass rate 100% in every trial | add harder real prompts and must-not cases until it falls into 70–90% |
-| `--hidden` says overfitted | stop tuning on the suite; add fresh real cases to both sets |
 | a correct run fails the token budget | that is the gate working: cut the skill's cost (scripts, smaller worker) or raise the budget on purpose |
+| `grade.py read` exits 1 | a grader got a planted answer wrong: fix the rubric or a wrong label, and grade again |
 | author verdicts stay pending | report the score as partial; never substitute your own |
 
 ## Exit test (level 3)

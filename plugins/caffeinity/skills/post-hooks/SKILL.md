@@ -9,10 +9,10 @@ description: >-
   attention research (mirror the reader, let them half-guess, one surprise,
   exact numbers, readable in one breath), and picks the one that passes all
   five, with a scorecard. Never invents numbers or stories, and never posts.
-  Not for whole posts, threads or content packs (use platform-content or
-  x-client-calendar), X posts for repo stars (use x-growth-post), sales and ad
+  Not for whole posts, threads, calendars or content packs (use
+  platform-content), X posts for repo stars (use x-growth-post), sales and ad
   headlines (use sales-copy), or general editing (use wordsmith).
-version: 0.1.0
+version: 0.1.1
 ---
 
 # post-hooks

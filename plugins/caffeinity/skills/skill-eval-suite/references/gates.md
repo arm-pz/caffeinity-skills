@@ -78,8 +78,8 @@ one from another model family catches.
   `why`, and a `source`; `outputs/` holds the bad outputs or traces.
 - `score.py known-bad.jsonl outputs/ --expect-fail` inverts the verdict: every entry must fail. Exit 1
   names the entries a check let through: that check is untrusted until fixed.
-- For a judge, put its rubric in the entry's checks and have it grade the outputs blind, mixed in with
-  real ones, so it cannot tell which are the test.
+- For a judge, `grade.py pack` mixes these outputs and their controls into the live ones under neutral
+  ids, so it cannot tell which are the test, and `grade.py read` checks it on them first.
 - Give every entry a **control**: a correct output the same check must pass. A check that fails everything also "catches" every known-bad; the controls expose it.
 - Seed it with real incidents first, then synthetic fixtures for rules no incident has tested yet. Pipeline gates (`triage_skips_open_pr`, `triage_trusted_source`, `diff_within_spec`) are written for exactly these.
 - Use the cheapest judge that still fails all known-bads.
