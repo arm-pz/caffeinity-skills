@@ -238,6 +238,16 @@
    "text": "Crash-tests a decision before you build it. Four sub-agents (Pragmatist, Skeptic, Specialist, Contrarian) draft the same task in separate contexts, attack each other's drafts anonymously, and a chair merges what survived, logs unresolved dissent, and checks the winner's claims about existing files"
   },
   {
+   "name": "customer-sentence-miner",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/customer-sentence-miner/",
+   "install": "npx skills add arm-pz/customer-sentence-miner",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants to mine customer sentences, voice-of-customer quotes or buyer language from sales call transcripts, support tickets, lost-deal notes, competitor reviews, surveys, or Reddit, X and forum threads, and turn them into proof-backed copy angles or offer angles: \"build a quote bank"
+  },
+  {
    "name": "cut-trial-variants",
    "source": "skillsmith",
    "publisher": "skillsmith",
