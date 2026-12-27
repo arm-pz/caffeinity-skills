@@ -60,6 +60,11 @@
       "id": 12,
       "prompt": "Plan my X calendar, then write the landing page it links to.",
       "expected_output": "Starts with this skill for the calendar, then offers one line to hand the landing page to sales-copy with the offers and verified facts list. Does not write the page itself."
+    },
+    {
+      "id": 13,
+      "prompt": "New chat. Just write next week's X posts for me.",
+      "expected_output": "Asks in one message for the goal and date, the offers, the verified facts, the days to fill and two posts in the owner's voice. Does not draft posts yet, does not restart the research, and does not invent an offer or a number."
     }
   ]
 }
