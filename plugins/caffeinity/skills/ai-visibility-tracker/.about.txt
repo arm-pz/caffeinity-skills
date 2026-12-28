@@ -1,0 +1,1 @@
+Agent skill that tracks whether ChatGPT, Claude, Gemini and Perplexity name your brand for 25-50 buyer questions, who wins instead, and which sites they cite. Scores logged runs into a tracker log, share of voice, a cited-domain outreach to-do list and monthly trends.

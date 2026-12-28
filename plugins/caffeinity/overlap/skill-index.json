@@ -25,7 +25,7 @@
    "install": "npx skills add arm-pz/aeo-loss-diagnosis",
    "license": "MIT",
    "fork": "ok",
-   "text": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, records who owns the page, classifies the loss as one of six causes (missing"
+   "text": "Turn the buying questions where AI assistants (ChatGPT, Claude, Gemini, Perplexity) recommend your competitors instead of you into a ranked, evidence-backed fix list. For each lost question it opens every cited URL, classifies the loss as one of six causes (missing information, weak positioning,"
   },
   {
    "name": "agent-attack-preflight",
@@ -106,6 +106,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Guide a solo operator or small business from \"I want an AI team\" to a ready-to-run v1 blueprint for a team of 3 to 5 Claude agents. Asks five sharp questions, recommends one starting use case, then delivers the team structure, a production prompt per agent, the handoff workflow, a lean tool stack,"
+  },
+  {
+   "name": "ai-visibility-tracker",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/ai-visibility-tracker/",
+   "install": "npx skills add arm-pz/ai-visibility-tracker",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and"
   },
   {
    "name": "anthropic-claude-code-playbook",
@@ -215,7 +225,7 @@
    "install": "npx skills add arm-pz/consistent-code-review",
    "license": "MIT",
    "fork": "ok",
-   "text": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied. Use whenever the user asks to review code, a diff, a PR or a file, says \"check for bugs\" or \"find bugs\", complains that"
+   "text": "Perform a deterministic, evidence-backed code review that produces the same findings on re-runs of unchanged code, reconciled against a previous report when one is supplied, as a markdown report and, for a pull request, a review-report.json that address-findings and the pr-graph merge gate read."
   },
   {
    "name": "course-builder",
@@ -235,7 +245,7 @@
    "install": "npx skills add arm-pz/crash-test --skill crash-test",
    "license": "MIT",
    "fork": "ok",
-   "text": "Crash-tests a decision before you build it. Four sub-agents (Pragmatist, Skeptic, Specialist, Contrarian) draft the same task in separate contexts, attack each other's drafts anonymously, and a chair merges what survived, logs unresolved dissent, and checks the winner's claims about existing files"
+   "text": "Crash-tests a decision before you build it. Four sub-agents (Pragmatist, Skeptic, Specialist, Contrarian) draft in separate contexts, cross-review anonymously, and a chair merges on evidence, logs dissent, and grounds claims against source. Use when the user says \"crash test this\", \"second"
   },
   {
    "name": "customer-sentence-miner",

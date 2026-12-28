@@ -2,18 +2,17 @@
 name: crash-test
 description: >-
   Crash-tests a decision before you build it. Four sub-agents (Pragmatist, Skeptic,
-  Specialist, Contrarian) draft the same task in separate contexts, attack each other's
-  drafts anonymously, and a chair merges what survived, logs unresolved dissent, and
-  checks the winner's claims about existing files against the source before adopting it.
-  Use when the user says "crash test this", "second opinion", "council", "review panel",
-  "pressure-test this", "I don't trust this answer", or faces a costly decision
-  (architecture, plan, positioning, debugging hypothesis). Lighter plan-debate mode
-  (Skeptic vs Contrarian, ~5 calls) for a verdict before committing. Optional Operator
-  seat reviews cost, rollout and reversibility (+1 call). Custom role files and
+  Specialist, Contrarian) draft in separate contexts, cross-review anonymously, and a
+  chair merges on evidence, logs dissent, and grounds claims against source. Use when
+  the user says "crash test this", "second opinion", "council", "review panel",
+  "pressure-test this", "I don't trust this answer", "board of directors", "premortem",
+  "devil's advocate", "innovation lab", or "strategic retreat", or faces a costly
+  decision. Plan-debate (~5 calls) for a plan verdict. Optional Boardroom track (five
+  lenses, two rounds, Chair's resolution) and Operator seat. Custom roles and
   per-member models supported. About 9 calls, no API keys, no server. Not for factual
   lookups, small edits, debugging an actual crash, or reviewing code for defects: it
   examines a decision, not a diff.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Crash test
@@ -25,6 +24,16 @@ A single draft inherits the blind spots of whoever wrote it. This gets four deli
 Use it when the cost of a wrong answer is higher than the cost of ~9 calls: design and architecture choices, plans, strategy and positioning, ambiguous debugging, approach selection before a big code change, anything the user has already said "feels off" about.
 
 Do not use it for factual lookups, formatting, small edits, tasks with one obviously correct answer, or reviews that scan code for defects (a panel of four re-reading the same diff adds cost, not coverage). If the task is that simple, answer it directly and say a run wasn't needed.
+
+Pick the track from the request, then stay on it:
+
+| Request | Track |
+|---|---|
+| "crash test this", costly design or debugging choice | Full panel (default) |
+| "debate this plan", a verdict before committing | Plan debate |
+| "board of directors", "executive session", "premortem", "devil's advocate", "innovation lab", "strategic retreat" | Boardroom |
+
+If the user names a Boardroom mode, run that mode. If they ask for a board without naming a mode, pick from `references/boardroom.md`. Do not fold Boardroom into the four-role panel.
 
 ## The four members
 
@@ -57,6 +66,8 @@ The same evidence rule binds it: an Operator objection with no concrete failure 
 ### Custom role files
 
 If the user names a role file, or the project has a `crash-test-roles/` folder, use each file's contents verbatim as a role card. A custom card can replace a default member or fill the Operator seat. Never run more than one drafting seat beyond the four defaults: past five the drafts converge and cost climbs without adding new angles.
+
+Boardroom is the exception: it uses five strategic seats, not a fifth drafting member on this panel. Seat cards and the swap rule live in `references/strategic-lenses.md`.
 
 ### Different models per member (optional)
 
@@ -139,12 +150,28 @@ Use this instead of the full workflow when the user brings a plan they are about
 
 Report with the same structure as step 5, where **Answer** is the verdict and the **Dissent log** holds what the rebuttals left unresolved. If the verdict is "Need information" or confidence is low, offer to run the full panel.
 
+## Boardroom track
+
+Use this when the user asks for a board of directors, an executive session, a premortem, a devil's advocate, an innovation lab, or a strategic retreat. It is a separate track: five strategic seats, two rounds, a binding vote, and a Chair's Board Resolution. The four-role panel and plan-debate stay unchanged.
+
+Before the first round, run the **neutral-framing check**. If the prompt already argues for one answer, rewrite it as balanced options with the real numbers the user supplied. Ask for missing numbers rather than inventing them. Details, seat cards, mode scripts, the resolution template, and a standalone-chat prompt are in:
+
+- `references/boardroom.md` — when to open: modes, charter, framing, vote, resolution
+- `references/strategic-lenses.md` — when to open: default seats or a domain seat-swap
+- `references/boardroom-prompt.md` — when to open: single-chat prompt, or upgrading to separate bots
+
+Charter, in brief: truth over harmony; 3–5 sentences per seat per round; Round 2 must challenge at least one other seat by name before revising or voting; stop after two rounds. Seats are simulated strategic lenses, never endorsements or statements from real people. The vote is a filter. The user still makes the call.
+
+A Boardroom run with sub-agents is about 11 calls (five Round 1 positions, five Round 2 challenges, one chair resolution). Report **Independence** the same way as the panel: separate contexts, mixed models, or shared context. If seats ran sequentially in one context, say so and lower confidence by one level.
+
 ## When sub-agents are not available
 
 Some agents cannot spawn sub-agents. Then run the roles sequentially in one context:
 - Write all four drafts before reading any review, each in its own labelled section, as if the others did not exist.
 - Do the cross-review with Draft A, B, C labels, not role names.
 - Set **Independence: shared context** in the report. Independence is weaker because one model holds all four drafts, so tell the user and lower confidence by one level.
+
+The same honesty applies to Boardroom. Write every Round 1 position before any seat sees another seat's text. Then run Round 2. Mark the resolution **Independence: shared context**. A single chat is a useful approximation, not parallel reasoning.
 
 ## Escalate when the panel is stuck
 
@@ -155,5 +182,9 @@ If the decision is "None good enough", or confidence is low with a large unresol
 - **Diversity before debate.** Four drafts that all agree usually mean the roles were not followed. If so, rerun the weakest-differentiated member with its role card repeated at the top.
 - **Evidence over eloquence.** Judge claims on whether they hold against the task, not on how confidently they are written.
 - **No invented facts.** Members and chair mark uncertainty instead of filling gaps. Never fabricate metrics, quotes or sources.
-- **Honest about context.** Four members are one model in four contexts: independent in context, not in training — say so when confidence is claimed, and use mixed models where the host allows it.
-- **Honest about cost.** About nine calls for a full run, ten with the Operator, five for a plan-debate verdict, six with the Operator; the grounding pass adds a few file reads. Mention this if the user seems surprised by the wait.
+- **Honest about context.** Four members are one model in four contexts: independent in context, not in training — say so when confidence is claimed, and use mixed models where the host allows it. The same disclosure applies when five Boardroom seats share one context.
+- **Honest about cost.** About nine calls for a full run, ten with the Operator, five for a plan-debate verdict, six with the Operator, about eleven for Boardroom; the grounding pass adds a few file reads. Mention this if the user seems surprised by the wait.
+
+## Attribution
+
+The Boardroom track is inspired by Parker (`@DotComParker`), [How to Build Your Own AI Board of Directors in 60 Seconds](https://x.com/DotComParker/status/2136549871700320561) (25 Dec 2026). Modes, lenses, charter and resolution here are restated for this skill. No article text is copied.

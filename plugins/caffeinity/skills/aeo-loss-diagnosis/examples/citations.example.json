@@ -1,0 +1,29 @@
+{
+  "site": "https://acme-payroll.example",
+  "run_date": "2026-12-05",
+  "runs": [
+    {"id": "Q03", "engine": "claude", "run": 1, "own_status": "absent", "cited": ["https://roundups.example/best-payroll-small-business", "https://gusto.example/compare"]},
+    {"id": "Q03", "engine": "claude", "run": 2, "own_status": "absent", "cited": ["https://www.roundups.example/best-payroll-small-business/?utm_source=ai"]},
+    {"id": "Q03", "engine": "claude", "run": 3, "own_status": "absent", "cited": ["https://roundups.example/best-payroll-small-business", "https://forum.example/t/payroll-advice"]},
+    {"id": "Q05", "engine": "claude", "run": 1, "own_status": "absent", "cited": ["https://roundups.example/best-payroll-small-business", "https://listings.example/payroll"]},
+    {"id": "Q05", "engine": "claude", "run": 2, "own_status": "mentioned", "cited": ["https://roundups.example/best-payroll-small-business", "https://listings.example/payroll"]},
+    {"id": "Q05", "engine": "claude", "run": 3, "own_status": "absent", "cited": ["https://dead.example/old-list"]}
+  ],
+  "pages": [
+    {
+      "url": "https://roundups.example/best-payroll-small-business",
+      "owner": "publisher",
+      "opened": true,
+      "names_us": false,
+      "names_competitors": ["Gusto", "Rippling"],
+      "accepts_additions": "yes",
+      "contact": {"name": "Editorial team", "found_at": "https://roundups.example/contact"},
+      "section": "The 'Best for teams under 20' table",
+      "pitch": "Hello,\n\nYour small-business payroll roundup compares Gusto and Rippling for teams under 20. Acme Payroll serves the same size of team and isn't in the table. I work at Acme.\n\nOur pricing is at https://acme-payroll.example/pricing if you want to check it for the next update. Happy to set up a test account."
+    },
+    {"url": "https://listings.example/payroll", "owner": "directory", "opened": true, "names_us": false, "names_competitors": ["Gusto"], "accepts_additions": "unknown"},
+    {"url": "https://gusto.example/compare", "owner": "competitor", "opened": true, "names_us": false, "names_competitors": ["Gusto"], "accepts_additions": "no"},
+    {"url": "https://forum.example/t/payroll-advice", "owner": "community", "opened": true, "names_us": false, "names_competitors": ["Gusto"], "accepts_additions": "yes"},
+    {"url": "https://dead.example/old-list", "owner": "publisher", "opened": false, "reason": "404"}
+  ]
+}

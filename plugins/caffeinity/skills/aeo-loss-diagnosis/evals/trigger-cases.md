@@ -17,5 +17,7 @@ Written, then read against the descriptions by hand (this skill's and the siblin
 | 11 | "Why am I not cited by AI answers or Google, and what is wrong with the site's indexing?" | diagnose-search-visibility, then aeo-loss-diagnosis for the lost questions | pass | spans both: indexing first, question-level losses second |
 | 12 | "What does Claude search for before it recommends a payroll tool? I want to see if our competitors are in those searches." | aeo-loss-diagnosis | pass | implicit trigger: step 4 search capture |
 | 13 | "Check if my pages rank in Google and AI for these keywords over time" | verify-search-visibility | pass | near miss: tracking, not capturing the AI's searches |
+| 14 | "Which of the pages Claude keeps citing should we pitch to get added to?" | aeo-loss-diagnosis | pass | clear trigger: step 9 outreach sheet |
+| 15 | "Write a cold email sequence for 200 prospects" | none of this skill | pass | near miss: sales outreach, not pages cited by AI |
 
 Not covered: engines that do not show their sources, which leave the sources list thin. The skill says so in its report instead of guessing.
