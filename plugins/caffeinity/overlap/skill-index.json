@@ -1608,6 +1608,16 @@
    "text": "Manage and query Agent Platform RAG Engine Corpora and retrieve grounded contexts using the Google GenAI SDK. Use when listing RAG corpora or files, inspecting a corpus, retrieving contexts, or generating content grounded in a RAG corpus."
   },
   {
+   "name": "agent-platform-semantic-governance",
+   "source": "google",
+   "publisher": "Google",
+   "url": "https://github.com/google/skills/tree/main/skills/cloud/agent-platform-semantic-governance",
+   "install": "npx skills add google/skills --skill agent-platform-semantic-governance",
+   "license": "Apache-2.0",
+   "fork": "ok",
+   "text": "Provisions, inspects, and manages Semantic Governance (SGP) on Agent Gateway in Gemini Enterprise Agent Platform through the agents-cli sgp extension: the policy engine and its networking, natural-language governance policies, MCP server registration, dry-run enforcement, policy verdicts, and usage"
+  },
+  {
    "name": "agent-platform-skill-registry",
    "source": "google",
    "publisher": "Google",
