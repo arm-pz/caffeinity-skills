@@ -65,7 +65,7 @@ off. Doing a step's job here produces a worse version of a skill that already ex
 
 | # | Goal | Steps, in order |
 | --- | --- | --- |
-| Workflow 1 · build-a-skill | Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → prompts-to-skill-release → skill-to-mod (only if it must run at a fixed moment) |
+| Workflow 1 · build-a-skill | Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → fix-skill-checks → plugin-directory-gate (optional) → prompts-to-skill-release → skill-to-mod (only if it must run at a fixed moment) |
 | Workflow 2 · get-found | Get a repo, skill or plugin found | findable → publish-pipeline → upstream-check → upstream-check (listing drift) → get-indexed (if new pages went live) |
 | Workflow 3 · launch-safely | Decide whether a site is safe to launch | web-preflight → pre-ship-security-red-team → pre-ship-performance-audit → release-gate-chair (or its -ledger and -validator forks) |
 | Workflow 4 · grow-search-traffic | Grow organic search traffic | diagnose-search-visibility → seo-crawl → keyword-guard → wordsmith → pre-ship-performance-audit, platform-content, get-indexed (each if it applies) → verify-search-visibility |

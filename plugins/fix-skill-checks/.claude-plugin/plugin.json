@@ -1,0 +1,7 @@
+{
+  "name": "fix-skill-checks",
+  "version": "0.1.0",
+  "description": "Read-only static skill check triage, minimal evidenced repairs and verification.",
+  "author": {"name": "Abdul Rahman P Z"},
+  "repository": "https://github.com/arm-pz/caffeinity-skills"
+}

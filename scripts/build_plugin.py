@@ -191,7 +191,16 @@ def build_skills(manifest, fetch):
     if dest.exists():
         shutil.rmtree(dest)
     rows, cache = [], {}
-    for s in sorted(manifest["skills"], key=lambda s: s["name"]):
+    # Bundle this local skill even before it has a published catalog entry.
+    local = {"name": "fix-skill-checks", "repo": "arm-pz/caffeinity-skills",
+             "path": "plugins/fix-skill-checks/skills/fix-skill-checks"}
+    members = list(manifest["skills"])
+    matches = [s for s in members if s["name"] == local["name"]]
+    if not matches:
+        members.append(local)
+    elif len(matches) != 1 or any(matches[0].get(k) != local[k] for k in ("repo", "path")):
+        raise SystemExit("fix-skill-checks catalog source conflicts with local skill")
+    for s in sorted(members, key=lambda s: s["name"]):
         if s.get("repo") is None or s.get("kind") == "mod":
             continue
         if s["repo"] == "arm-pz/caffeinity-skills":   # lives in this repo
