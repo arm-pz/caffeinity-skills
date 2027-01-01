@@ -39,6 +39,7 @@ Every skill below installs on its own, for Claude Code, Codex, Cursor and any ot
 | --- | --- | --- |
 | [`harness-audit`](https://skillsmith.tech/harness-audit/) | `npx skills add arm-pz/harness-audit` | [v1.0.0](https://clawhub.ai/arm-pz/skills/harness-audit) |
 | [`seo-crawl`](https://skillsmith.tech/seo-crawl/) | `npx skills add arm-pz/seo-crawl` | [v1.0.2](https://clawhub.ai/arm-pz/skills/seo-crawl) |
+| fix-skill-checks | `npx skills add arm-pz/caffeinity-skills --skill fix-skill-checks` | |
 | [`tune-skill`](https://skillsmith.tech/tune-skill/) | `npx skills add arm-pz/tune-skill` | [v1.0.1](https://clawhub.ai/arm-pz/skills/tune-skill) |
 | [`web-preflight`](https://skillsmith.tech/web-preflight/) | `npx skills add arm-pz/web-preflight` | [v1.0.0](https://clawhub.ai/arm-pz/skills/web-preflight) |
 | [`wordsmith`](https://skillsmith.tech/wordsmith/) | `npx skills add arm-pz/wordsmith` | [v1.0.0](https://clawhub.ai/arm-pz/skills/wordsmith) |
@@ -125,7 +126,7 @@ Each agent runs one workflow and preloads the skills it needs. In Claude Code, a
 
 | Agent | Workflow | Skills, in order |
 | --- | --- | --- |
-| `skill-builder` | Workflow 1 · build-a-skill: Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → prompts-to-skill-release → skill-to-mod |
+| `skill-builder` | Workflow 1 · build-a-skill: Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → fix-skill-checks → plugin-directory-gate (optional) → prompts-to-skill-release → skill-to-mod |
 | `discovery-lead` | Workflow 2 · get-found: Get a repo, skill or plugin found | findable → publish-pipeline → upstream-check → upstream-check (listing drift) → get-indexed |
 | `release-gatekeeper` | Workflow 3 · launch-safely: Decide whether a site is safe to launch | web-preflight → pre-ship-security-red-team → pre-ship-performance-audit → release-gate-chair |
 | `seo-lead` | Workflow 4 · grow-search-traffic: Grow organic search traffic | seo-crawl → keyword-guard → wordsmith → pre-ship-performance-audit / platform-content / get-indexed |

@@ -21,7 +21,7 @@ const DIR = join(ROOT, 'plugins', 'caffeinity', 'workflows')
 // Arguments for the "every step finishes" dry run. A workflow with no entry runs with {}.
 const DRY_ARGS = {
   'launch-safely': { url: 'https://staging.example.com', source: '.', isolatedEnv: 'http://localhost:3000' },
-  'build-a-skill': { idea: 'a skill that drafts release notes', confirmed: { purpose: 'x', triggers: ['y'] }, fixedMoment: 'before git push' },
+  'build-a-skill': { idea: 'a skill that drafts release notes', confirmed: { purpose: 'x', triggers: ['y'] }, fixedMoment: 'before git push', directorySubmission: true },
   'get-found': { repo: 'arm-pz/example', what: 'an example skill', site: 'https://skillsmith.tech' },
   'grow-search-traffic': { site: 'https://example.com', queries: ['example query'], speed: true, posts: 'LinkedIn' },
   'land-a-job': { resume: 'resume.pdf', jobDescription: 'jd.md', offer: 'offer.pdf' },

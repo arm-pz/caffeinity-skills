@@ -6,7 +6,7 @@ skills in order with what each one hands the next, and names the ones you have n
 
 | # | Goal | Steps |
 | --- | --- | --- |
-| Workflow 1 · build-a-skill | Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → prompts-to-skill-release → skill-to-mod |
+| Workflow 1 · build-a-skill | Build a skill and make it installable | draft-skill or prompts-to-skill → tune-skill → fix-skill-checks → plugin-directory-gate (optional) → prompts-to-skill-release → skill-to-mod |
 | Workflow 2 · get-found | Get a repo, skill or plugin found | findable → publish-pipeline → upstream-check → upstream-check (listing drift) → get-indexed (optional) |
 | Workflow 3 · launch-safely | Decide whether a site is safe to launch | web-preflight → pre-ship-security-red-team → pre-ship-performance-audit → release-gate-chair |
 | Workflow 4 · grow-search-traffic | Grow organic search traffic | seo-crawl → keyword-guard → wordsmith → pre-ship-performance-audit / platform-content / get-indexed (optional) |

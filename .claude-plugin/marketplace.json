@@ -16,6 +16,11 @@
       "description": "Start here: picks which caffeinity skills to run, in what order, for a goal that spans several of them, and names the ones you have not installed."
     },
     {
+      "name": "fix-skill-checks",
+      "source": "./plugins/fix-skill-checks",
+      "description": "Read-only static skill check triage and minimal evidenced repairs."
+    },
+    {
       "name": "paper-trail",
       "source": "./plugins/paper-trail",
       "description": "Drafts the privacy policy, terms, refund policy and cookie notice a small product needs from a confirmed fact sheet, and checks them for placeholders, missing sections and invented facts. Not legal advice."

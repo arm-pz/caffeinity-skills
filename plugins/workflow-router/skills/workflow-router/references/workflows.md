@@ -10,7 +10,7 @@ from the second column, so keep one skill per row and mark optional steps with `
 A row may name alternatives as `` `a` or `b` ``; either one satisfies the step.
 
 Install any of them with `npx skills add arm-pz/<skill>`, except the ones that live in this repo
-(`paper-trail`, `course-builder`, `skill-estate`, `tune-and-ship`, `agent-audit`, `x-client-calendar` and this skill):
+(`paper-trail`, `course-builder`, `skill-estate`, `tune-and-ship`, `agent-audit`, `x-client-calendar`, `fix-skill-checks` and this skill):
 `npx skills add arm-pz/caffeinity-skills --skill <skill>`.
 
 ## Workflow 1 · build-a-skill: Build a skill and make it installable
@@ -19,14 +19,16 @@ Install any of them with `npx skills add arm-pz/<skill>`, except the ones that l
 | --- | --- | --- | --- | --- |
 | 1 | `draft-skill` or `prompts-to-skill` | a plain idea (draft-skill) or a list of prompts the user keeps pasting (prompts-to-skill) | a skill folder that passes `check_skill.py`, plus written test cases | the user has not confirmed the purpose and trigger phrases |
 | 2 | `tune-skill` | the new folder and every sibling it touches | minimal edits, one owner per request, boundary pairs | two skills still claim the same request and the user has not picked an owner |
-| 3 | `prompts-to-skill-release` | the tuned folder and its test cases | a zip, a version, a README, an install checklist, recorded test results | a test case fails and the user has not accepted it |
-| 4 | `skill-to-mod` (optional) | a skill that must run at a fixed moment, such as before git push | a mod plugin, or a decision that a description is enough | — |
+| 3 | `fix-skill-checks` | the tuned folder and Tier 1 JSON or local scanner setup | reviewed static findings, an exact before/after scorecard and test receipts | any unresolved finding or incomplete required scan |
+| 4 | `plugin-directory-gate` (optional) | the reviewed folder and scorecard, if intended for the Claude plugin directory | GO or HOLD with rule evidence | HOLD |
+| 5 | `prompts-to-skill-release` | the reviewed folder and its test cases | a zip, a version, a README, an install checklist, recorded test results | a test case fails and the user has not accepted it |
+| 6 | `skill-to-mod` (optional) | a skill that must run at a fixed moment, such as before git push | a mod plugin, or a decision that a description is enough | — |
 
 Before step 1, check whether the skill already exists: run `python3 overlap/skill_overlap.py check "<the idea>"` from the caffeinity plugin folder. It is a keyword match with no model, so it costs no tokens. It only warns: if it lists a close match, show it with the three choices (use it as is, fork it and tweak it where its license allows, or build anyway) and go on with step 1. Without the caffeinity plugin, skip the check.
 
 `skill-launch` packages steps 1 and 2 with a discovery pass. Offer it when the user wants one
 command; keep the steps visible when they want to stop between them. The `tune-skill-mod` and
-`skill-release-mod` plugins hold `git push` and releases until steps 2 and 3 have run.
+`skill-release-mod` plugins hold `git push` and releases until tuning and release checks have run.
 
 ## Workflow 2 · get-found: Get a repo, skill or plugin found
 

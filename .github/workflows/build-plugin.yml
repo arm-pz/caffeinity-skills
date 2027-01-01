@@ -16,6 +16,7 @@ on:
     paths:
       - "plugins/caffeinity/agents.json"
       - "plugins/workflow-router/**"
+      - "plugins/fix-skill-checks/**"
       - "scripts/build_plugin.py"
       - "plugins/caffeinity/overlap/skill_overlap.py"
   pull_request:
@@ -41,6 +42,7 @@ jobs:
         run: python -I plugins/workflow-router/tests/test_route_check.py
       - name: skill self-checks
         run: |
+          python -I plugins/fix-skill-checks/tests/test_triage.py
           python -I plugins/paper-trail/tests/test_check_pages.py
           python -I plugins/course-builder/tests/test_check_course.py
           python -I plugins/agent-audit/tests/test_check_agent.py
