@@ -398,6 +398,16 @@
    "text": "Audit content for discoverability gaps with the Findable skill, then generate improved alternatives with Wordsmith. Use when the user wants to improve SEO, search visibility, or findability of a repo README, skill page, landing page, article, or marketing copy — and wants both the diagnosis and"
   },
   {
+   "name": "fix-skill-checks",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://github.com/arm-pz/caffeinity-skills",
+   "install": "npx skills add arm-pz/caffeinity-skills --skill fix-skill-checks",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard. Use when Tier 1, SkillSpector, Bandit, Gitleaks, PII, schema or harness compatibility checks report"
+  },
+  {
    "name": "fix-skill-visibility",
    "source": "skillsmith",
    "publisher": "skillsmith",
