@@ -1,6 +1,14 @@
 {
   "about": "Trigger cases for every skill in the caffeinity bundle. Each case is one user message; `expect` is the skill that must load (null when none of these skills should), `not` lists skills that must not load; `agent` is the workflow agent the message must be delegated to, and `not_agents` lists agents it must not go to. scripts/build_evals.py turns this file into plugins/caffeinity/evals/; scripts/run_evals.sh runs them with `claude plugin eval`. Add a case whenever a description changes or a misfire is reported.",
   "cases": [
+    {"id": "ai-board-of-directors-request", "prompt": "Have a board of AI advisors debate whether our startup should bootstrap or raise a seed round.", "expect": "ai-board-of-directors"},
+    {"id": "ai-visibility-tracker-request", "prompt": "Track whether AI assistants mention our brand when buyers ask for alternatives to our competitors.", "expect": "ai-visibility-tracker"},
+    {"id": "build-scroll-page-request", "prompt": "Build a scroll-driven landing page where the product opens as you scroll.", "expect": "build-scroll-page"},
+    {"id": "customer-sentence-miner-request", "prompt": "Pull exact customer quotes from these interviews and group them by the problem customers describe.", "expect": "customer-sentence-miner"},
+    {"id": "gemini-docs-mcp-setup-request", "prompt": "Help me connect the Gemini documentation MCP server to my coding assistant.", "expect": "gemini-docs-mcp-setup"},
+    {"id": "gemini-file-slicing-request", "prompt": "I only need pages 30 through 44 of this PDF in Gemini. How do I send just that slice?", "expect": "gemini-file-slicing"},
+    {"id": "google-security-checkup-request", "prompt": "Walk me through Google's official Security Checkup for my own Google account.", "expect": "google-security-checkup"},
+    {"id": "skills-in-chrome-request", "prompt": "Show me how to use saved skills in Chrome with Gemini.", "expect": "skills-in-chrome"},
     {"id": "fix-skill-checks-tier1", "prompt": "My SkillEvaluator Tier 1 JSON shows scanner failures in this skill. Audit the findings and give me a before and after scorecard.", "expect": "fix-skill-checks", "not": ["tune-skill", "plugin-directory-gate", "skill-eval-suite"]},
     {"id": "insights-to-prompts-coach", "prompt": "I just ran /insights in Claude Code. Use that report to show me which of my prompts caused the most friction and rewrite the worst ones.", "expect": "insights-to-prompts", "not": ["harness-audit"]},
     {"id": "prompts-to-workflow-batch", "prompt": "Here is my prompt log for onboarding a new client; I paste these eight prompts in order every time:\n1. Summarise the intake form\n2. Draft the kickoff agenda\n3. Write the welcome email\n4. Build the project plan\n5. List the risks\nTurn this into a workflow and work out which skills I already have for each step.", "expect": "prompts-to-workflow", "not": ["prompts-to-skill"]},

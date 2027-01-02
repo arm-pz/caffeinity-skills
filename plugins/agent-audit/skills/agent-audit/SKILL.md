@@ -1,19 +1,16 @@
 ---
 name: agent-audit
 description: >-
-  Audits an AI agent definition (a Claude Code subagent, a plugin's agents, or another
-  framework's agent prompt and config) against the seven layers a production agent needs:
-  model, instructions, tools, memory, loop, guardrails and human approval. A script lints
-  Claude Code agent files for misspelled or ignored fields, no loop cap, no tool boundary and
-  no approval rule; the rest is judged from the file with quoted evidence. Returns one finding
-  per gap with the smallest fix, applies the fixes on request (editing the generator's sources
-  when the agent is generated), and writes delegation test cases. Use when someone asks to
-  review, audit, harden or improve their agents or subagents, asks why an agent misbehaves in
-  production, loops, acts without asking or never gets picked, or wants an agent made
-  production-ready, even if they never say "audit". Not for SKILL.md files (use tune-skill),
-  designing a new agent team (use ai-team-blueprint), building a new skill from an idea (use
-  skill-builder), reviewing ordinary code (use consistent-code-review), or red-teaming a live
-  app (use pre-ship-security-red-team).
+  Audits AI agent definitions, including Claude Code subagents, plugin agents and other
+  frameworks' prompts and configs. Checks model, instructions, tools, memory, loop,
+  guardrails and human approval. Lints Claude Code files for ignored fields and missing
+  loop caps, tool boundaries or approval rules. Quotes evidence, suggests the smallest
+  fix for each gap and writes delegation tests. Applies fixes on request, editing the
+  generator source for generated agents. Use to review, harden or improve agents and
+  subagents, investigate loops, unexpected actions or missed delegation, or prepare
+  an agent for production. For SKILL.md reviews use tune-skill, for new agent teams
+  use ai-team-blueprint, for new skills use skill-builder, for code reviews use
+  consistent-code-review and for live app red-teaming use pre-ship-security-red-team.
 ---
 
 # agent-audit
