@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'For a repo with no agent rules yet, or one whose CLAUDE.md and hooks have grown. Pass {repo}; add {mode: "audit"} for an existing harness.',
   phases: [
     { title: 'Harness', detail: 'portable-harness or harness-audit', model: 'opus' },
-    { title: 'Tune usage', detail: 'setup-claude-advisor, diagnose-usage and choose-effort, when asked', model: 'sonnet' },
+    { title: 'Tune usage', detail: 'setup-model-advisor, diagnose-usage and choose-effort, when asked', model: 'sonnet' },
   ],
 }
 
@@ -133,7 +133,7 @@ return chain(NAME, [
       : 'a repo with no agent rules yet and where the agent keeps going wrong',
     input: () => `Repo: ${input.repo}\nPropose every change as a diff; write nothing until the user approves.`,
     stopsWhen: 'the user has not approved the diffs' },
-  { n: 2, skill: 'setup-claude-advisor', phase: 'Tune usage', opts: SONNET,
+  { n: 2, skill: 'setup-model-advisor', phase: 'Tune usage', opts: SONNET,
     receives: 'the Claude Code settings, subagents and CLI version, when plan quota is the constraint',
     when: () => Boolean(input.quota),
     whenNot: 'optional: pass quota: true when plan limits are the constraint',

@@ -95,7 +95,7 @@ Every skill below installs on its own, for Claude Code, Codex, Cursor and any ot
 | [`seo-polish`](https://skillsmith.tech/seo-polish/) | `npx skills add arm-pz/seo-polish` |  |
 | [`seo-sweep`](https://skillsmith.tech/seo-sweep/) | `npx skills add arm-pz/seo-sweep` |  |
 | [`session-retrace`](https://skillsmith.tech/session-retrace/) | `npx skills add arm-pz/session-retrace` |  |
-| [`setup-claude-advisor`](https://skillsmith.tech/setup-claude-advisor/) | `npx skills add arm-pz/setup-claude-advisor` |  |
+| [`setup-model-advisor`](https://skillsmith.tech/setup-model-advisor/) | `npx skills add arm-pz/setup-claude-advisor` |  |
 | [`ship-second-brain`](https://skillsmith.tech/ship-second-brain/) | `npx skills add arm-pz/ship-second-brain` |  |
 | [`site-prompt`](https://skillsmith.tech/site-prompt/) | `npx skills add arm-pz/site-prompt` |  |
 | [`skill-estate`](https://skillsmith.tech/skill-estate/) | `npx skills add arm-pz/caffeinity-skills --skill skill-estate` |  |
@@ -137,7 +137,7 @@ Each agent runs one workflow and preloads the skills it needs. In Claude Code, a
 | `solo-launcher` | Workflow 9 · launch-a-product: Launch a one-person product | solo-income-blueprint → site-prompt → production-code → paper-trail → release-gate-chair → platform-content |
 | `skill-maintainer` | Workflow 10 · maintain-skills: Maintain the skill family | tune-skill → prompts-to-skill-release → upstream-check → upstream-check (listing drift) |
 | `estate-lead` | Workflow 11 · audit-agent-skills: Stand up or audit a set of agent skills | skill-estate |
-| `harness-lead` | Workflow 12 · set-up-a-coding-agent: Set up a coding agent for a repo | portable-harness or harness-audit → setup-claude-advisor → diagnose-usage → choose-effort |
+| `harness-lead` | Workflow 12 · set-up-a-coding-agent: Set up a coding agent for a repo | portable-harness or harness-audit → setup-model-advisor → diagnose-usage → choose-effort |
 
 These twelve are Claude Code subagent files. Current Codex releases also have subagents (on by
 default; see the [Codex subagent docs](https://learn.chatgpt.com/docs/agent-configuration/subagents.md)),

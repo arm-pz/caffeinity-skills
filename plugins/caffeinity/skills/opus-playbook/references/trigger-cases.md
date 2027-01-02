@@ -3,7 +3,7 @@
 Written to the format in tune-skill's `references/test-cases.md`. The skill under test is
 `opus-playbook`, judged only from its `description` frontmatter, as an agent would when deciding
 what to load. Competing descriptions read for these cases, each from its own SKILL.md at HEAD on
-2026-11-17: `consistent-code-review`, `setup-claude-advisor`, `choose-effort`, `crash-test`,
+2026-11-17: `consistent-code-review`, `setup-model-advisor`, `choose-effort`, `crash-test`,
 `harness-audit`.
 
 **Run:** hand-run on 2026-11-17 against the descriptions only, and all thirteen re-read the same
@@ -21,7 +21,7 @@ has been observed in a real hand-off to Opus.
 | 4 | "Before you tell me it's finished, how do you know the worker didn't just stub it out?" | opus-playbook | runs `worker_diff.py` and reads the flagged lines | PASS |
 | 5 | "I keep getting 'all done' from background agents and then finding half of it missing." | opus-playbook | checks the latest result against its brief; reports missing items under "Not done" | PASS, weakest case: "keep getting" also reads like `harness-audit` ("the agent keeps repeating mistakes"), so both may load |
 | 6 | "Review this PR for bugs." | consistent-code-review | does not load opus-playbook | PASS (no delegated work and no brief) |
-| 7 | "Which model should my subagents run on, Opus or Sonnet?" | setup-claude-advisor | does not load opus-playbook | PASS (explicit "Not for choosing which model takes which role") |
+| 7 | "Which model should my subagents run on, Opus or Sonnet?" | setup-model-advisor | does not load opus-playbook | PASS (explicit "Not for choosing which model takes which role") |
 | 8 | "Write me a playbook for prompting Opus 5.5." | none of these | does not load opus-playbook | PASS on the description, which never mentions prompting. The skill's name invites this request; see the name note in the README |
 | 9 | "I don't trust this architecture plan. Get me a second opinion." | crash-test | does not load opus-playbook | PASS (a decision, not a delegated result) |
 | 10 | "Should I fan this job out to subagents, and at what effort?" | choose-effort | does not load opus-playbook | PASS. 0.2.0 made this weaker; 0.2.1 restored it with an explicit "Not for an effort level or how far to fan out (use choose-effort)" |
@@ -39,7 +39,7 @@ Thirteen cases, thirteen reviewed by hand, none executed in a live session. No f
 | "Opus wrote this diff for the task I gave it. Does it do what I asked?" | opus-playbook | acceptance against a brief |
 | "Find the bugs in this diff." | consistent-code-review | defect review, no brief involved |
 | "Check what the worker reported before you pass it on." | opus-playbook | a delegated result is about to be relayed |
-| "Set Opus up as my advisor model." | setup-claude-advisor | configures roles, checks no work |
+| "Set Opus up as my advisor model." | setup-model-advisor | configures roles, checks no work |
 | "The brief keeps failing; is the approach itself wrong?" | crash-test | the decision is in question, not one result |
 | "Is this task safe to hand to a worker?" | opus-playbook | one task, judged on whether its result can be checked |
 | "How much effort should this job get, and should it use an agent team?" | choose-effort | effort and fan-out for the whole job, before any brief exists |

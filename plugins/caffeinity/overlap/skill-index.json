@@ -118,10 +118,10 @@
    "text": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and"
   },
   {
-   "name": "anthropic-claude-code-playbook",
+   "name": "team-coding-playbook",
    "source": "skillsmith",
    "publisher": "skillsmith",
-   "url": "https://skillsmith.tech/anthropic-claude-code-playbook/",
+   "url": "https://skillsmith.tech/team-coding-playbook/",
    "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
    "license": "MIT",
    "fork": "ok",
@@ -928,10 +928,10 @@
    "text": "Find a past AI coding conversation from a fuzzy memory — \"the session where we fixed the redirect\" — across Qoder, Claude Code, Codex and Gemini CLI. Searches the transcript files those tools already keep on disk, ranks sessions with verbatim evidence and a session ID, then prints the chosen chat."
   },
   {
-   "name": "setup-claude-advisor",
+   "name": "setup-model-advisor",
    "source": "skillsmith",
    "publisher": "skillsmith",
-   "url": "https://skillsmith.tech/setup-claude-advisor/",
+   "url": "https://skillsmith.tech/setup-model-advisor/",
    "install": "npx skills add arm-pz/setup-claude-advisor",
    "license": "MIT",
    "fork": "ok",

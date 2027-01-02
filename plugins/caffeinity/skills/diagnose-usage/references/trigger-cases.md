@@ -20,7 +20,7 @@ Status: 19 cases reviewed manually. D1-D13 were reviewed on 2026-10-29 and check
 | D14 | Why did yesterday's Codex automation burn through my limit? | load | clear | pass | A finished run with an affected usage window |
 | D15 | My quota dropped after an Ultra run. What did each agent cost? | load | clear | pass | Account data alone cannot attribute subagent cost |
 | D16 | Should I use Ultra or High for tomorrow's Codex migration? | no load, use choose-effort | boundary | pass | Upcoming task |
-| D17 | Set up a cheaper reader model for all my Codex projects | no load, use setup-claude-advisor | boundary | pass | Persistent model configuration |
+| D17 | Set up a cheaper reader model for all my Codex projects | no load, use setup-model-advisor | boundary | pass | Persistent model configuration |
 | D18 | How much does my Codex plan include? | no load, use official docs | near-miss | pass | Plan allowance |
 | D19 | Why did yesterday's run eat my limit? (active host: Claude Code) | load | runtime | pass | Requests the Claude Code usage breakdown without asking the user to pick a host |
 

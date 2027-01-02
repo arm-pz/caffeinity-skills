@@ -3,7 +3,7 @@
 Judged by hand on 25 Dec 2026 from the skill descriptions only, the way an agent
 decides what to load. This is a read-through, not a live triggering session.
 Competing descriptions read: `harness-audit`, `portable-harness`,
-`trim-agent-harness`, `setup-claude-advisor`, `anthropic-claude-code-playbook`,
+`trim-agent-harness`, `setup-model-advisor`, `team-coding-playbook`,
 `session-retrace`. No existing Skillsmith skill covers Gemini docs or Gemini
 API setup.
 

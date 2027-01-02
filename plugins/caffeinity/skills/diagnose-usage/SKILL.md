@@ -1,6 +1,6 @@
 ---
 name: diagnose-usage
-description: Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-claude-advisor), or plan limits, prices, and API billing.
+description: Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-model-advisor), or plan limits, prices, and API billing.
 version: 1.1.0
 ---
 
@@ -40,5 +40,5 @@ Up to three culprits, ranked. Each one: what the paste shows, why that costs a l
 ## Hand off
 
 - Setting an effort level or fan-out for the next heavy task goes to `choose-effort`, as does "how do I use less from now on" when there is no past session to look at.
-- Persistent advisor or subagent model tiers go to `setup-claude-advisor`.
+- Persistent advisor or subagent model tiers go to `setup-model-advisor`.
 - Plan allowances, prices, and API billing go to current provider docs or `product-self-knowledge` for Claude Code.

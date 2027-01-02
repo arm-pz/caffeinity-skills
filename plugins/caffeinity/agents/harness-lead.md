@@ -1,7 +1,7 @@
 ---
 name: harness-lead
 description: "Sets up a coding agent for a repo end to end: writes working rules and guardrails for a repo that has none or prunes a setup that has grown, then tiers the Claude Code models by role, finds why usage drained, and picks the effort level for the next large task. Use proactively when someone wants Claude Code, Codex or Cursor set up properly on a project, or wants both their agent rules and their usage burn sorted out in one pass. Not for one of those alone (invoke that skill directly), reviewing code (use consistent-code-review), or building a skill (use skill-builder)."
-skills: [portable-harness, harness-audit, setup-claude-advisor, diagnose-usage, choose-effort]
+skills: [portable-harness, harness-audit, setup-model-advisor, diagnose-usage, choose-effort]
 model: inherit
 maxTurns: 240
 memory: local
@@ -19,7 +19,7 @@ You set a repo up so a coding agent follows its rules and stays inside its usage
 | Step | Skill | Receives | Hands on | Stops when |
 | --- | --- | --- | --- | --- |
 | 1 | `portable-harness` or `harness-audit` | a repo with no agent rules yet and where the agent keeps going wrong (portable-harness), or an existing CLAUDE.md, AGENTS.md, hooks and tool config plus the project's past sessions (harness-audit) | working rules, map sections and guardrails written to the repo, or a ranked findings report with proposed diffs | the user has not approved the diffs |
-| 2 | `setup-claude-advisor` (optional) | the Claude Code settings, subagents and CLI version, when plan quota is the constraint | model tiers per role, written to settings, subagent files and CLAUDE.md after a diff preview | the user has not approved the diff preview |
+| 2 | `setup-model-advisor` (optional) | the Claude Code settings, subagents and CLI version, when plan quota is the constraint | model tiers per role, written to settings, subagent files and CLAUDE.md after a diff preview | the user has not approved the diff preview |
 | 3 | `diagnose-usage` (optional) | the user's own `/usage` breakdown, when a session or day has already drained faster than expected | up to three ranked culprits with one fix each | — |
 | 4 | `choose-effort` (optional) | the next large, long or unattended task, with the tiers from step 2 and the culprits from step 3 if they ran | an effort level, whether to fan out to subagents, goal mode, a workflow or an agent team, and when to check `/usage` | — |
 

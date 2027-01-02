@@ -76,7 +76,7 @@ off. Doing a step's job here produces a worse version of a skill that already ex
 | Workflow 9 · launch-a-product | Launch a one-person product | solo-income-blueprint → site-prompt → production-code → paper-trail → Workflow 3 · launch-safely → platform-content |
 | Workflow 10 · maintain-skills | Maintain the skill family | tune-skill (regress.py) → prompts-to-skill-release (if behaviour changed) → upstream-check → upstream-check (listing drift) |
 | Workflow 11 · audit-agent-skills | Stand up or audit a set of agent skills | skill-estate (eight gated phases over the whole collection) |
-| Workflow 12 · set-up-a-coding-agent | Set up a coding agent for a repo | portable-harness or harness-audit → setup-claude-advisor (if quota is the constraint) → diagnose-usage (if usage already drained) → choose-effort (before a large task) |
+| Workflow 12 · set-up-a-coding-agent | Set up a coding agent for a repo | portable-harness or harness-audit → setup-model-advisor (if quota is the constraint) → diagnose-usage (if usage already drained) → choose-effort (before a large task) |
 
 Per-step inputs, outputs and stop conditions are in `references/workflows.md`. Open it at step 3,
 and whenever a user asks what one skill needs from the previous one.
