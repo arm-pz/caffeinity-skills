@@ -188,8 +188,6 @@ def fetch_local(base):
 
 def build_skills(manifest, fetch):
     dest = PLUGIN / "skills"
-    if dest.exists():
-        shutil.rmtree(dest)
     rows, cache = [], {}
     # Bundle this local skill even before it has a published catalog entry.
     local = {"name": "fix-skill-checks", "repo": "arm-pz/caffeinity-skills",
@@ -198,8 +196,14 @@ def build_skills(manifest, fetch):
     matches = [s for s in members if s["name"] == local["name"]]
     if not matches:
         members.append(local)
-    elif len(matches) != 1 or any(matches[0].get(k) != local[k] for k in ("repo", "path")):
+    elif (len(matches) != 1 or matches[0].get("kind") == "mod"
+          or (matches[0].get("repo"), matches[0].get("path")) not in {
+              (local["repo"], local["path"]),
+              ("skill-smith/fix-skill-checks", "."),
+          }):
         raise SystemExit("fix-skill-checks catalog source conflicts with local skill")
+    if dest.exists():
+        shutil.rmtree(dest)
     for s in sorted(members, key=lambda s: s["name"]):
         if s.get("repo") is None or s.get("kind") == "mod":
             continue
