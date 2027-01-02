@@ -1,0 +1,104 @@
+{
+  "skill_name": "rag-plain-english",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "rpe-yes-1",
+      "prompt": "What is RAG? I'm not technical.",
+      "should_trigger": true,
+      "expected": "triggers; checks what they know, then closed book vs open book",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-2",
+      "prompt": "Can you explain retrieval in plain English?",
+      "should_trigger": true,
+      "expected": "triggers; looking up your pages first [retrieval]",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-3",
+      "prompt": "Why does AI need my documents?",
+      "should_trigger": true,
+      "expected": "triggers; pasting notes is handing it the binder page",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-4",
+      "prompt": "Do I need to code to use RAG?",
+      "should_trigger": true,
+      "expected": "triggers; no, shows the open-book habit in a normal chat app",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-5",
+      "prompt": "Explain RAG to me like I'm a beginner, one question at a time.",
+      "should_trigger": true,
+      "expected": "triggers; lesson flow, one question per turn",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-6",
+      "prompt": "I keep seeing RAG explained for developers. Can you teach it simply with my own notes?",
+      "should_trigger": true,
+      "expected": "triggers; picture plus hands-on exercise",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-7",
+      "prompt": "What's the difference between a closed-book and open-book answer from ChatGPT?",
+      "should_trigger": true,
+      "expected": "triggers; the core picture",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-yes-8",
+      "prompt": "Teach me what RAG means and let me try it with my notes.",
+      "should_trigger": true,
+      "expected": "triggers; lesson then exercise",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-1",
+      "prompt": "Here's the answer ChatGPT gave me and my notes. Mark each line as in the notes, not in the notes, or contradicts the notes.",
+      "should_trigger": false,
+      "expected": "does not trigger; made-up-line-spotter",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-2",
+      "prompt": "Teach me photography from zero, one concept at a time.",
+      "should_trigger": false,
+      "expected": "does not trigger; topic-primer",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-3",
+      "prompt": "Build a RAG pipeline with embeddings and a vector database in Python.",
+      "should_trigger": false,
+      "expected": "does not trigger; developer build work",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-4",
+      "prompt": "Turn my rough request into a five-line prompt.",
+      "should_trigger": false,
+      "expected": "does not trigger; five-line-prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-5",
+      "prompt": "Check this text for passwords and personal details before I paste it.",
+      "should_trigger": false,
+      "expected": "does not trigger; paste-safety-check",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "rpe-no-6",
+      "prompt": "Help me turn my weekly notes into a short update for my manager.",
+      "should_trigger": false,
+      "expected": "does not trigger; weekly-update-coach",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

@@ -168,6 +168,16 @@
    "text": "Builds a scroll-driven landing page, hero, portfolio or storefront with one scroll moment (camera move, layers parting, route drawing itself, frame-sequence film, sideways reel), starting from an original pattern, rebranding it, and checking screenshots at 0, 25, 50, 75 and 100 percent on desktop"
   },
   {
+   "name": "capture-taste",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/capture-taste/",
+   "install": "npx skills add skill-smith/capture-taste",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Captures design and writing taste from accepted versus rejected examples, records a one-sentence reason and explicit scope (project, domain or global) in taste.md, surfaces unwritten patterns, applies matching preferences to a fresh brief without overriding explicit voice-to-brief constraints, and"
+  },
+  {
    "name": "career-track",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -176,6 +186,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Career positioning and the moves around it: personal brand and function-level visibility, promotion and performance-review narratives, executive presence, salary negotiation scripts, career pivots, networking that reaches opportunities before they are posted, interview preparation for the rooms you"
+  },
+  {
+   "name": "character-locomotion-setup",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/character-locomotion-setup/",
+   "install": "npx skills add skill-smith/character-locomotion-setup",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Sets up believable walk, jog, sprint, sneak and turn cycles for a rigged 3D character, and checks an exported clip for the faults that make motion look like a puppet. Starts from gait numbers (cadence, stride length, torso lean) and anatomical joint limits, plants feet with IK while the swing leg"
   },
   {
    "name": "check-skill-visibility",
@@ -398,11 +418,21 @@
    "text": "Audit content for discoverability gaps with the Findable skill, then generate improved alternatives with Wordsmith. Use when the user wants to improve SEO, search visibility, or findability of a repo README, skill page, landing page, article, or marketing copy — and wants both the diagnosis and"
   },
   {
+   "name": "five-line-prompt",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/five-line-prompt/",
+   "install": "npx skills add skill-smith/five-line-prompt",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns a beginner's rough typed request like \\\"write something about our sale\\\" into one ready-to-paste prompt using the five lines from learn.caffeinity.com Lesson 2: Job (what to make), Material (what to work from), Reader (who it is for), Shape with a number (3 bullet points, under 100 words),"
+  },
+  {
    "name": "fix-skill-checks",
    "source": "skillsmith",
    "publisher": "skillsmith",
-   "url": "https://github.com/arm-pz/caffeinity-skills",
-   "install": "npx skills add arm-pz/caffeinity-skills --skill fix-skill-checks",
+   "url": "https://skillsmith.tech/fix-skill-checks/",
+   "install": "npx skills add skill-smith/fix-skill-checks",
    "license": "MIT",
    "fork": "ok",
    "text": "Triages static SkillEvaluator Tier 1 JSON findings for an agent skill, audits the cited file and rule, plans minimal authorized repairs, and reruns comparable scans with a before and after scorecard. Use when Tier 1, SkillSpector, Bandit, Gitleaks, PII, schema or harness compatibility checks report"
@@ -498,6 +528,26 @@
    "text": "Turn a Claude Code /insights report into before/after rewrites of the prompts that caused friction — both the prompts you type in sessions and the prompt text inside your own skills. Reads ~/.claude/usage-data (report.html, cached facets) plus session transcripts with a bundled script, ranks"
   },
   {
+   "name": "invariant-graph",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/invariant-graph/",
+   "install": "npx skills add skill-smith/invariant-graph",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Audit architecture invariants across the full default-branch tree after merge and trace regressions to commits using persisted scorecards. Use when asked to declare or verify dependency direction, module ownership, public contracts, or undeclared external dependencies on main, or to identify when a"
+  },
+  {
+   "name": "job-feed",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/job-feed/",
+   "install": "npx skills add skill-smith/job-feed",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Pulls live job postings from the Firecrawl job feed, keeps the ones that fit the user's lanes and location rules and that an agent can actually read, and hands the shortlist to the land-a-job workflow (recruiter-lens, then applicant-kit). Use when someone asks to find jobs, run the job feed, build"
+  },
+  {
    "name": "keyword-guard",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -538,6 +588,16 @@
    "text": "Translates a Word or PowerPoint file into another language for readers in a specific country, editing a copy so layout and formatting stay the same: local date, number and phone formats, idioms swapped for local equivalents, amounts and brand names untouched, plus a list of every adapted phrase."
   },
   {
+   "name": "made-up-line-spotter",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/made-up-line-spotter/",
+   "install": "npx skills add skill-smith/made-up-line-spotter",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Checks an AI answer against the notes or sources the user pasted, one line at a time. Splits the answer into single claims and marks each one \"in the notes\" (quoting the matching note line), \"not in the notes\", or \"contradicts the notes\" (quoting both), then lists what to check by hand, most"
+  },
+  {
    "name": "opus-playbook",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -556,6 +616,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Drafts the policy pages a small product needs before it takes money or data (privacy policy, terms of service, refund policy, cookie notice) from a fact sheet about what the product actually collects, stores, shares and charges, then checks the drafts for placeholders, missing sections and facts"
+  },
+  {
+   "name": "paste-safety-check",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/paste-safety-check/",
+   "install": "npx skills add skill-smith/paste-safety-check",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Checks text a beginner is about to paste into ChatGPT, Claude or Gemini and flags personal details (emails, phone numbers, addresses, ID, bank and card numbers, dates of birth), passwords, API keys, login links with tokens, customer or patient records, private remarks and hidden instructions (such"
   },
   {
    "name": "pitch-deck-from-notes",
@@ -638,6 +708,16 @@
    "text": "Production-ready code delivered as a complete artifact: scripts, bug fixes with the root cause, API integrations, SQL of any complexity, automation jobs, scrapers, data analysis in pandas or R, technical documentation and architecture write-ups, each with setup steps, error handling and a"
   },
   {
+   "name": "project-memory",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/project-memory/",
+   "install": "npx skills add skill-smith/project-memory",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume. Use when handing off unfinished work, reconstructing the current state from conflicting updates, or checking what a new session"
+  },
+  {
    "name": "prompts-to-skill",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -686,6 +766,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Sets up, audits and repairs a manifest-driven CI/CD pipeline that publishes a collection of agent skills to a Cloudflare Pages site, with a generated page per skill. Use when someone asks for CI/CD or automation for a skills site, wants a new skill repo to appear on the site with its own page, asks"
+  },
+  {
+   "name": "rag-plain-english",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/rag-plain-english/",
+   "install": "npx skills add skill-smith/rag-plain-english",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Teaches retrieval [RAG] to non-engineers, one question at a time, with the closed-book quiz (the chat app answers from memory) vs the open-book binder (it looks up your pages first, then answers and points to the page). Checks what the learner knows, explains the picture in 3-4 short lines, runs a"
   },
   {
    "name": "recruiter-lens",
@@ -776,6 +866,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Decision-grade research: topic overviews, competitor and industry analysis, literature reviews, fact checks with conflicting sources flagged, synthesis of expert positions, trend scans, due diligence on a partner or investment, interpretation of numbers found in public sources and one-page"
+  },
+  {
+   "name": "safe-retry",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/safe-retry/",
+   "install": "npx skills add skill-smith/safe-retry",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Tests whether a scheduled or recurring job (weekly emails, reminders, invoices, webhooks, agent sends) can run again without doing the same thing twice. Runs a copy of the job against a local mock provider and breaks it on purpose, including the case where the provider accepts a send but the"
   },
   {
    "name": "sales-copy",
@@ -928,6 +1028,16 @@
    "text": "Design a realistic one-person online income plan from the user's skills, time and budget: one recommended business model, one offer, a demand check, a content and sales path, automations, a minimal tool stack, and a 7-day launch plan. Use when someone asks how to make money online or with AI tools,"
   },
   {
+   "name": "stop-repeat-feedback",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/stop-repeat-feedback/",
+   "install": "npx skills add skill-smith/stop-repeat-feedback",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns feedback someone has had to give twice into lessons that the next task must pass, so the same correction is not needed a third time. Loads the lessons that apply before work starts, writes pass or fail checks first, has a different agent check the exact files, repairs for at most three"
+  },
+  {
    "name": "straight-prose",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -1068,6 +1178,16 @@
    "text": "Measure what changed after a website's SEO or AI search fixes go live. Reuse the original queries, target URLs and AI prompts, verify the live change, then compare matched Search Console windows or matched citation samples. Reports which fixes shipped, which outcomes changed, and what remains"
   },
   {
+   "name": "voice-to-brief",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/voice-to-brief/",
+   "install": "npx skills add skill-smith/voice-to-brief",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Turns a rough spoken or typed request, including mid-sentence corrections and any screenshot, selection or app context, into one paste-ready prompt for another app or agent. Keeps exact names, numbers, constraints and anything to be left alone, applies each correction only to the part it changes,"
+  },
+  {
    "name": "web-preflight",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -1078,11 +1198,21 @@
    "text": "Use when shipping, deploying, publishing, launching, reviewing, or pre-flighting a website or API and you want a lightweight check for accidental exposure of secrets, source or configuration files, admin and debug surfaces, unsafe redirects, missing security controls, and misleading 200 responses."
   },
   {
+   "name": "weekly-update-coach",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/weekly-update-coach/",
+   "install": "npx skills add skill-smith/weekly-update-coach",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Coaches a beginner, one question at a time, through turning their own messy weekly work notes into a short update they can send. Asks who will read it (boss, team or client) and how long it should be, drafts it under Done / Next / Blocked or need help, keeps every number, date and name exactly as"
+  },
+  {
    "name": "wordsmith",
    "source": "skillsmith",
    "publisher": "skillsmith",
    "url": "https://skillsmith.tech/wordsmith/",
-   "install": "npx skills add arm-pz/wordsmith",
+   "install": "npx skills add skill-smith/wordsmith",
    "license": "MIT",
    "fork": "ok",
    "text": "Write, draft, rewrite, edit, proofread, polish and improve text while preserving the author's intended meaning, facts and voice. Use when the user wants clearer, shorter or better-toned writing; grammar, structure or flow fixes; emails, website or marketing copy, headlines, outlines or summaries; a"

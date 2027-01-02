@@ -1,0 +1,104 @@
+{
+  "skill_name": "character-locomotion-setup",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "cls-yes-1",
+      "prompt": "The AI walk cycle looks like a puppet. The feet slide and the wrists are twisted.",
+      "should_trigger": true,
+      "expected": "triggers; sets gait numbers and joint limits, then checks the export",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-2",
+      "prompt": "How do I prompt a natural walk cycle for my 3D character?",
+      "should_trigger": true,
+      "expected": "triggers; studies the gait, gives cadence, stride and lean, writes checks into the request",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-3",
+      "prompt": "My run loop hitches for a split second every time it repeats.",
+      "should_trigger": true,
+      "expected": "triggers; checks for a duplicate end frame and trims the loop",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-4",
+      "prompt": "Can you rig the walk so the planted foot stays locked and the swing comes from the hip?",
+      "should_trigger": true,
+      "expected": "triggers; IK stance, FK swing",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-5",
+      "prompt": "The character's arms clip through the torso when walking.",
+      "should_trigger": true,
+      "expected": "triggers; front preview at 0.25x speed plus side view",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-6",
+      "prompt": "Make a sneak cycle for this rig that doesn't look stiff.",
+      "should_trigger": true,
+      "expected": "triggers; sneak gait numbers, low centre of mass",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-7",
+      "prompt": "Check this exported animation JSON for joint snapping and broken loops.",
+      "should_trigger": true,
+      "expected": "triggers; runs check_locomotion.py",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-yes-8",
+      "prompt": "The jog looks robotic, the arms move as one piece with the shoulders.",
+      "should_trigger": true,
+      "expected": "triggers; arm timing offsets for follow-through",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-1",
+      "prompt": "Turn this sprite sheet into a 2D walk animation.",
+      "should_trigger": false,
+      "expected": "does not trigger; 2D sprite work",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-2",
+      "prompt": "Make the player controller accelerate smoothly and add coyote time.",
+      "should_trigger": false,
+      "expected": "does not trigger; game movement code",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-3",
+      "prompt": "Lip sync this character to the voiceover.",
+      "should_trigger": false,
+      "expected": "does not trigger; facial animation",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-4",
+      "prompt": "Review PR 42",
+      "should_trigger": false,
+      "expected": "does not trigger; code review",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-5",
+      "prompt": "Write a blog post about animation trends.",
+      "should_trigger": false,
+      "expected": "does not trigger; writing",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "cls-no-6",
+      "prompt": "Generate a 3D model of a chair from this photo.",
+      "should_trigger": false,
+      "expected": "does not trigger; 3D modelling, no locomotion",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

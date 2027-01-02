@@ -1,0 +1,92 @@
+{
+  "invariants": [
+    {
+      "id": "boundary-dup-check",
+      "rule": "dup_check.py may import only its explicitly allowed PR Graph sibling modules.",
+      "paths": [
+        "tools/pr-graph/dup_check.py"
+      ],
+      "owner": "arm-pz",
+      "severity": "medium",
+      "check": {
+        "type": "python-deny-import",
+        "modules": [
+          "install",
+          "merge_gate",
+          "pre_pass",
+          "stop_record"
+        ]
+      }
+    },
+    {
+      "id": "boundary-merge-gate",
+      "rule": "merge_gate.py may import only its explicitly allowed PR Graph sibling modules.",
+      "paths": [
+        "tools/pr-graph/merge_gate.py"
+      ],
+      "owner": "arm-pz",
+      "severity": "medium",
+      "check": {
+        "type": "python-deny-import",
+        "modules": [
+          "dup_check",
+          "install",
+          "pre_pass",
+          "stop_record"
+        ]
+      }
+    },
+    {
+      "id": "boundary-install",
+      "rule": "install.py may import only its explicitly allowed PR Graph sibling modules.",
+      "paths": [
+        "tools/pr-graph/install.py"
+      ],
+      "owner": "arm-pz",
+      "severity": "medium",
+      "check": {
+        "type": "python-deny-import",
+        "modules": [
+          "dup_check",
+          "merge_gate",
+          "pre_pass",
+          "stop_record"
+        ]
+      }
+    },
+    {
+      "id": "boundary-pre-pass",
+      "rule": "pre_pass.py may import only its explicitly allowed PR Graph sibling modules.",
+      "paths": [
+        "tools/pr-graph/pre_pass.py"
+      ],
+      "owner": "arm-pz",
+      "severity": "medium",
+      "check": {
+        "type": "python-deny-import",
+        "modules": [
+          "install",
+          "merge_gate",
+          "stop_record"
+        ]
+      }
+    },
+    {
+      "id": "boundary-stop-record",
+      "rule": "stop_record.py may import only its explicitly allowed PR Graph sibling modules.",
+      "paths": [
+        "tools/pr-graph/stop_record.py"
+      ],
+      "owner": "arm-pz",
+      "severity": "medium",
+      "check": {
+        "type": "python-deny-import",
+        "modules": [
+          "dup_check",
+          "install",
+          "pre_pass"
+        ]
+      }
+    }
+  ]
+}

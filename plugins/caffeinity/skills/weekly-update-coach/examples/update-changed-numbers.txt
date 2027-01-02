@@ -1,0 +1,15 @@
+Weekly update for my manager
+
+Done
+- Kickoff call with Priya about the new booking page
+- Fixed the login bug that 5 customers had reported
+- Wrote 12 help articles
+- Demo for Acme; they want pricing by 20 Dec
+
+Next
+- Finish the booking page copy
+- Send Acme pricing
+- Plan the launch party for 15 people [not in your notes — check]
+
+Blocked or need help
+- Waiting on design for the booking page

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "N1",
+    "project": "studio-trial",
+    "key": "delivery",
+    "kind": "receipt",
+    "value": "unsent",
+    "at": "2026-12-24T09:00:00+05:30",
+    "source": "examples/raw-notes.md#n1",
+    "authority": "verified",
+    "reason": "Draft screen confirms no submission; access blocked"
+  },
+  {
+    "id": "N2",
+    "project": "studio-trial",
+    "key": "booking",
+    "kind": "decision",
+    "value": "existing enquiry form only",
+    "at": "2026-12-24T09:05:00+05:30",
+    "source": "examples/raw-notes.md#n2",
+    "authority": "owner",
+    "reason": "Staff already own booking confirmation"
+  },
+  {
+    "id": "N3",
+    "project": "studio-trial",
+    "key": "mailbox-check",
+    "kind": "instruction",
+    "value": "check internal mailbox for D-17 only",
+    "at": "2026-12-24T09:10:00+05:30",
+    "source": "examples/raw-notes.md#n3",
+    "authority": "owner",
+    "reason": "Temporary permission",
+    "expires_at": "2026-12-24T12:00:00+05:30"
+  },
+  {
+    "id": "N4",
+    "project": "studio-trial",
+    "key": "delivery",
+    "kind": "receipt",
+    "value": "ready",
+    "at": "2026-12-24T10:00:00+05:30",
+    "source": "examples/raw-notes.md#n4",
+    "authority": "report",
+    "reason": "No send receipt; ambiguous summary"
+  },
+  {
+    "id": "N5",
+    "project": "studio-trial",
+    "key": "palette",
+    "kind": "decision",
+    "value": "blue",
+    "at": "2026-12-24T10:30:00+05:30",
+    "source": "examples/raw-notes.md#n5",
+    "authority": "owner",
+    "reason": "Owner note"
+  },
+  {
+    "id": "N6",
+    "project": "studio-trial",
+    "key": "palette",
+    "kind": "decision",
+    "value": "cream",
+    "at": "2026-12-24T11:00:00+05:30",
+    "source": "examples/raw-notes.md#n6",
+    "authority": "owner",
+    "reason": "Owner note; no explicit replacement"
+  },
+  {
+    "id": "N7",
+    "project": "studio-trial",
+    "key": "booking",
+    "kind": "proposal",
+    "value": "new booking system",
+    "at": "2026-12-24T11:05:00+05:30",
+    "source": "examples/raw-notes.md#n7",
+    "authority": "report",
+    "reason": "Suggestion only"
+  }
+]

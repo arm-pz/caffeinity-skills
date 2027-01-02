@@ -1,0 +1,5 @@
+Mon: standup. Export bug still open, Sam looking at it.
+Tue: export bug fixed by Sam. Closed 9 support tickets.
+Wed: planning meeting for the spring sale, half a day.
+Thu: new checkout page went live. Two customers wrote in about a slow login.
+Fri: started sketching the returns page.

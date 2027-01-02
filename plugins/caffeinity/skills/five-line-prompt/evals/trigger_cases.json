@@ -1,0 +1,104 @@
+{
+  "skill_name": "five-line-prompt",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "flp-yes-1",
+      "prompt": "write something about our sale",
+      "should_trigger": true,
+      "expected": "triggers; maps Job, asks for the missing lines one at a time, returns a five-line prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-2",
+      "prompt": "How do I write a good prompt as a beginner?",
+      "should_trigger": true,
+      "expected": "triggers; explains the five lines and offers to build one from the user's own request",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-3",
+      "prompt": "Why does ChatGPT give such vague answers? I just typed \"make a post\".",
+      "should_trigger": true,
+      "expected": "triggers; shows which lines the request left out",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-4",
+      "prompt": "What should a prompt include?",
+      "should_trigger": true,
+      "expected": "triggers; Job, Material, Reader, Shape with a number, Don'ts",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-5",
+      "prompt": "Help me turn \"summarise the meeting\" into a prompt I can paste.",
+      "should_trigger": true,
+      "expected": "triggers; asks for Material, Reader, Shape and Don'ts",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-6",
+      "prompt": "Can you help me finish my prompt? I have the job but not who it's for or how long.",
+      "should_trigger": true,
+      "expected": "triggers; asks only for the missing lines",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-7",
+      "prompt": "I'm new to Claude. Walk me through writing a better request for an email to my customers.",
+      "should_trigger": true,
+      "expected": "triggers; beginner coaching through the five lines",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-yes-8",
+      "prompt": "Check that my prompt has all five lines and a number in the shape.",
+      "should_trigger": true,
+      "expected": "triggers; runs check_five_lines.py",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-1",
+      "prompt": "Here's my voice note transcript, I changed my mind halfway: turn it into a prompt for Cursor.",
+      "should_trigger": false,
+      "expected": "does not trigger; spoken ramble with corrections, use voice-to-brief",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-2",
+      "prompt": "Check this AI answer against my notes and mark any made-up lines.",
+      "should_trigger": false,
+      "expected": "does not trigger; use made-up-line-spotter",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-3",
+      "prompt": "Is it safe to paste this customer email into ChatGPT?",
+      "should_trigger": false,
+      "expected": "does not trigger; use paste-safety-check",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-4",
+      "prompt": "Coach me through turning my weekly notes into a short update for my manager.",
+      "should_trigger": false,
+      "expected": "does not trigger; use weekly-update-coach",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-5",
+      "prompt": "Explain RAG to me like I'm not an engineer.",
+      "should_trigger": false,
+      "expected": "does not trigger; use rag-plain-english",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "flp-no-6",
+      "prompt": "Turn these saved prompts into a SKILL.md file.",
+      "should_trigger": false,
+      "expected": "does not trigger; use draft-skill or prompts-to-skill",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

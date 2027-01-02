@@ -1,0 +1,7 @@
+mon - kickoff call w/ Priya re: new booking page
+tues fixed login bug, 3 customers had reported it
+wed wrote 12 help articles (target was 10)
+thurs demo for Acme, went ok, they want pricing by 18 Dec
+fri - waiting on design for booking page, blocked since wed
+also: 2 support tickets still open
+next wk: finish booking page copy, send Acme pricing

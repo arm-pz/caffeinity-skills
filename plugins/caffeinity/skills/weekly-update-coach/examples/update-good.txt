@@ -1,0 +1,15 @@
+Weekly update for my manager
+
+Done
+- Kickoff call with Priya about the new booking page
+- Fixed the login bug that 3 customers had reported
+- Wrote 12 help articles (target was 10)
+- Demo for Acme; they want pricing by 18 Dec
+
+Next
+- Finish the booking page copy
+- Send Acme pricing
+
+Blocked or need help
+- Waiting on design for the booking page, blocked since wed
+- 2 support tickets still open

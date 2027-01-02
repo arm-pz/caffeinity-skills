@@ -1,0 +1,104 @@
+{
+  "skill_name": "weekly-update-coach",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "wuc-yes-1",
+      "prompt": "Help me turn these messy notes into my weekly update for my manager.",
+      "should_trigger": true,
+      "expected": "triggers; asks who reads it and how long, then drafts Done / Next / Blocked",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-2",
+      "prompt": "Here are my notes from this week. Can you coach me to write a status update?",
+      "should_trigger": true,
+      "expected": "triggers; one question at a time",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-3",
+      "prompt": "I need to write my Friday update but my notes are a mess.",
+      "should_trigger": true,
+      "expected": "triggers; gets the notes, asks the reader",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-4",
+      "prompt": "Write a weekly update for my client from these notes, and don't change any numbers.",
+      "should_trigger": true,
+      "expected": "triggers; keeps numbers exactly, checks with the script",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-5",
+      "prompt": "Can you help me practise writing a weekly work update with AI?",
+      "should_trigger": true,
+      "expected": "triggers; coaches, then teaches the 5-line prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-6",
+      "prompt": "Summarise my week for my boss from these notes.",
+      "should_trigger": true,
+      "expected": "triggers; asks length, drafts from notes only",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-7",
+      "prompt": "Make a short team update from my notes and flag anything that isn't in them.",
+      "should_trigger": true,
+      "expected": "triggers; flags gaps",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-yes-8",
+      "prompt": "Check that the numbers in this weekly update draft match my notes.",
+      "should_trigger": true,
+      "expected": "triggers; runs check_update.py",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-1",
+      "prompt": "Turn this rough request into a good prompt: plan my team offsite.",
+      "should_trigger": false,
+      "expected": "does not trigger; five-line-prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-2",
+      "prompt": "Check this AI answer against my notes and mark which claims are made up.",
+      "should_trigger": false,
+      "expected": "does not trigger; made-up-line-spotter",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-3",
+      "prompt": "Rewrite this update so it doesn't sound like ChatGPT.",
+      "should_trigger": false,
+      "expected": "does not trigger; straight-prose",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-4",
+      "prompt": "Is it safe to paste these customer emails into ChatGPT?",
+      "should_trigger": false,
+      "expected": "does not trigger; paste-safety-check",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-5",
+      "prompt": "Explain RAG to me in plain English.",
+      "should_trigger": false,
+      "expected": "does not trigger; rag-plain-english",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "wuc-no-6",
+      "prompt": "Write a Python script that sends a weekly report email.",
+      "should_trigger": false,
+      "expected": "does not trigger; coding task",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

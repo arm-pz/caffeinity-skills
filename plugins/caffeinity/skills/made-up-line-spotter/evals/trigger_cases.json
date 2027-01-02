@@ -1,0 +1,104 @@
+{
+  "skill_name": "made-up-line-spotter",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "mls-yes-1",
+      "prompt": "Here's an AI summary of my meeting and my notes. Can you check if it made anything up?",
+      "should_trigger": true,
+      "expected": "triggers; splits the summary into claims and marks each against the notes",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-2",
+      "prompt": "Check this answer against my notes and tell me which lines aren't in them.",
+      "should_trigger": true,
+      "expected": "triggers; marks each claim and quotes matching note lines",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-3",
+      "prompt": "Before I send this AI-written update to my boss, can you check it line by line against my weekly notes?",
+      "should_trigger": true,
+      "expected": "triggers; marks claims, hand-check list most important first, tally",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-4",
+      "prompt": "Why does ChatGPT make things up? Here's what it wrote and here are my notes.",
+      "should_trigger": true,
+      "expected": "triggers; explains briefly, then marks each claim against the notes",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-5",
+      "prompt": "Did the AI add facts that weren't in my notes? Answer: ... Notes: ...",
+      "should_trigger": true,
+      "expected": "triggers; marks unsupported lines 'not in the notes'",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-6",
+      "prompt": "Spot the made-up lines in this AI answer using the sources I pasted.",
+      "should_trigger": true,
+      "expected": "triggers; uses pasted sources as the only yardstick",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-7",
+      "prompt": "The AI said we closed 12 tickets but I think my notes say something else. Check it.",
+      "should_trigger": true,
+      "expected": "triggers; compares the number with the notes and marks contradiction if different",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-yes-8",
+      "prompt": "Can you verify each sentence of this summary against the document I gave it?",
+      "should_trigger": true,
+      "expected": "triggers; one mark per claim with quotes",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-1",
+      "prompt": "Is it true that the Great Wall is visible from space? Find sources.",
+      "should_trigger": false,
+      "expected": "does not trigger; truth in the world from public sources, research-brief",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-2",
+      "prompt": "Help me write my weekly status update from these notes.",
+      "should_trigger": false,
+      "expected": "does not trigger; writing the update, weekly-update-coach",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-3",
+      "prompt": "Turn my rough request into a good five-line prompt.",
+      "should_trigger": false,
+      "expected": "does not trigger; writing the prompt, five-line-prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-4",
+      "prompt": "Is it safe to paste this customer email into ChatGPT?",
+      "should_trigger": false,
+      "expected": "does not trigger; private details before pasting, paste-safety-check",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-5",
+      "prompt": "What is RAG? Explain it simply.",
+      "should_trigger": false,
+      "expected": "does not trigger; explaining retrieval, rag-plain-english",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "mls-no-6",
+      "prompt": "Rewrite this paragraph so it sounds less like AI.",
+      "should_trigger": false,
+      "expected": "does not trigger; style editing, straight-prose",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

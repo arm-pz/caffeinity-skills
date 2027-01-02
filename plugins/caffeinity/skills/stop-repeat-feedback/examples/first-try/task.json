@@ -1,0 +1,67 @@
+{
+  "task": "Fix the first-try praise",
+  "outcome": "Only a learner whose first line was right is told so",
+  "builder": "Agent A",
+  "scopes": [
+    "lessons"
+  ],
+  "files": [
+    {
+      "path": "quiz_v2.py",
+      "sha256": "6c5102e9b2272a6615d100d03432094cadb6deb94f4d26d805956b72b9b6f484"
+    },
+    {
+      "path": "quiz_v1.py",
+      "sha256": "e3d5f4b12aca4b57c4258a580f489fe7751f0eaf0c3bdc0b9782ec5b27ce5be7"
+    },
+    {
+      "path": "check_first_try.py",
+      "sha256": "36c34a570b3f50af6e03c44fce8924701a1fa52e8f7203a10ccabdbd47d4d3a7"
+    }
+  ],
+  "round": 1,
+  "max_rounds": 3,
+  "checks": [
+    {
+      "id": "C1",
+      "claim": "The praise text reads naturally to a beginner",
+      "builder": {
+        "result": "pass",
+        "evidence": "read both messages aloud",
+        "revision": "7ba800cc08a9dd83"
+      },
+      "reviewer": {
+        "result": "pass",
+        "evidence": "opened v2 and triggered both messages",
+        "revision": "7ba800cc08a9dd83"
+      }
+    }
+  ],
+  "lesson_results": {
+    "plain-first-minute": {
+      "builder": {
+        "result": "pass",
+        "evidence": "no source checking added to the opening",
+        "revision": "7ba800cc08a9dd83"
+      },
+      "reviewer": {
+        "result": "pass",
+        "evidence": "played the opening from the start",
+        "revision": "7ba800cc08a9dd83"
+      }
+    }
+  },
+  "review": {
+    "reviewer": "Agent B",
+    "revision": "7ba800cc08a9dd83",
+    "verdict": "pass",
+    "disagreements": []
+  },
+  "gaps": [
+    {
+      "what": "No real beginner has tried it",
+      "needs": "five volunteers",
+      "blocks": false
+    }
+  ]
+}

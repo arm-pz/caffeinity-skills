@@ -1,0 +1,104 @@
+{
+  "skill_name": "paste-safety-check",
+  "format_note": "Trigger cases judged from the description only. should_trigger true = this skill should load. Dry run by hand, not live.",
+  "cases": [
+    {
+      "id": "psc-yes-1",
+      "prompt": "Is it safe to paste this email into ChatGPT?",
+      "should_trigger": true,
+      "expected": "triggers; scans the text, sorts finds into baskets, returns cleaned copy and verdict",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-2",
+      "prompt": "What should I never paste into Claude?",
+      "should_trigger": true,
+      "expected": "triggers; explains the Keep out basket and offers to check real text",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-3",
+      "prompt": "Can you remove personal details from these notes before I paste them into Gemini?",
+      "should_trigger": true,
+      "expected": "triggers; replaces details with placeholders like [PHONE 1]",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-4",
+      "prompt": "Here's a customer email I want to summarise with AI. Does it contain anything private? [email text]",
+      "should_trigger": true,
+      "expected": "triggers; flags customer details and gives a verdict",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-5",
+      "prompt": "Check this text for hidden instructions before I paste it.",
+      "should_trigger": true,
+      "expected": "triggers; looks for injection phrases, hidden notes and invisible characters",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-6",
+      "prompt": "I think there might be a password in these meeting notes. Can you check before I share them with ChatGPT?",
+      "should_trigger": true,
+      "expected": "triggers; finds and masks the password, suggests changing it if already shared",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-7",
+      "prompt": "Is it okay to paste work emails into AI?",
+      "should_trigger": true,
+      "expected": "triggers; explains what to keep out and offers to check the email",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-yes-8",
+      "prompt": "Clean up this text so I can paste it into a chatbot without sharing phone numbers.",
+      "should_trigger": true,
+      "expected": "triggers; cleaned copy with [PHONE n] placeholders",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-1",
+      "prompt": "Check my website for an exposed .env file before launch.",
+      "should_trigger": false,
+      "expected": "does not trigger; web-preflight, a site check",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-2",
+      "prompt": "Red team my web app and test my login and rate limits.",
+      "should_trigger": false,
+      "expected": "does not trigger; pre-ship-security-red-team",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-3",
+      "prompt": "Scan my git history for leaked API keys.",
+      "should_trigger": false,
+      "expected": "does not trigger; agent-attack-preflight, code not pasted text",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-4",
+      "prompt": "Did ChatGPT make up any facts in this answer? Compare it with my notes.",
+      "should_trigger": false,
+      "expected": "does not trigger; made-up-line-spotter",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-5",
+      "prompt": "Help me write a better prompt for my weekly update.",
+      "should_trigger": false,
+      "expected": "does not trigger; five-line-prompt",
+      "result": "routes as expected (by hand)"
+    },
+    {
+      "id": "psc-no-6",
+      "prompt": "Review this pull request for bugs.",
+      "should_trigger": false,
+      "expected": "does not trigger; code review",
+      "result": "routes as expected (by hand)"
+    }
+  ]
+}

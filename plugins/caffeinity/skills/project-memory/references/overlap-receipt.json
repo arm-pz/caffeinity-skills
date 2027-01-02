@@ -1,0 +1,304 @@
+{
+  "pre_draft": {
+    "verdict": "new",
+    "reason": "closest score 0.16 vs thresholds overlap 0.25 / duplicate 0.55",
+    "candidate": {
+      "name": null,
+      "input": "text",
+      "description": "Recover a project handoff into a compact project index and dated, sourced decisions, separate confirmed facts from proposals, resolve conflicting updates or flag uncertainty, expire time-bound instructions, and reconstruct the current state in a fresh session without repeating actions."
+    },
+    "neighbours": [
+      {
+        "name": "research-brief",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/research-brief/",
+        "score": 0.163,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "sourc",
+          "dated",
+          "conflict",
+          "fact",
+          "session",
+          "decision"
+        ],
+        "description": "Decision-grade research: topic overviews, competitor and industry analysis, literature reviews, fact checks with conflicting sources flagged, synthesis of expert positions, trend scans, due diligence on a partner or investment, interpretation of numbers found in public sources and one-page executive"
+      },
+      {
+        "name": "harness-audit",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/harness-audit/",
+        "score": 0.147,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "session",
+          "project",
+          "repeat",
+          "flag",
+          "instruction",
+          "index"
+        ],
+        "description": "Audits an existing coding-agent harness (CLAUDE.md, AGENTS.md, rules files, hooks, MCP and tool config, skills) against the project's past Claude Code sessions, then returns a ranked findings report plus proposed diffs applied only after approval. Flags bloated instruction files, an always-loaded ev"
+      },
+      {
+        "name": "tune-and-ship",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/tune-and-ship/",
+        "score": 0.108,
+        "also_in": [
+          "caffeinity-skills",
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "fact",
+          "confirm",
+          "flag",
+          "time"
+        ],
+        "description": "Takes one published skill at a time from as-is to tuned, fact-checked, released and live, then moves to the next one in the catalog. Each run tunes the skill with tune-skill, checks every version number, flag, price and command it states against the primary source, re-reads its siblings' real SKILL."
+      },
+      {
+        "name": "codex-expo-run-actions",
+        "source": "openai-plugins",
+        "url": "https://github.com/openai/plugins/blob/HEAD/plugins/expo/skills/codex-expo-run-actions/SKILL.md",
+        "score": 0.092,
+        "also_in": [],
+        "shared_terms": [
+          "action",
+          "project"
+        ],
+        "description": "Wire Expo projects into the Codex app with project-local run scripts and .codex/environments/environment.toml actions. Use when the user wants the Codex app Run button, build/run actions, action buttons, or a stable Expo start/run workflow from Codex."
+      },
+      {
+        "name": "session-retrace",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/session-retrace/",
+        "score": 0.091,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "session",
+          "project",
+          "index"
+        ],
+        "description": "Find a past AI coding conversation from a fuzzy memory \u2014 \"the session where we fixed the redirect\" \u2014 across Qoder, Claude Code, Codex and Gemini CLI. Searches the transcript files those tools already keep on disk, ranks sessions with verbatim evidence and a session ID, then prints the chosen chat. U"
+      }
+    ],
+    "thresholds": {
+      "overlap": 0.25,
+      "duplicate": 0.55
+    },
+    "index": {
+      "built_at": 1798214763,
+      "skills": 892,
+      "sources": [
+        {
+          "label": "skillsmith",
+          "ok": true,
+          "skills": 113
+        },
+        {
+          "label": "caffeinity-skills",
+          "ok": true,
+          "skills": 121
+        },
+        {
+          "label": "anthropic",
+          "ok": true,
+          "skills": 20
+        },
+        {
+          "label": "openai-plugins",
+          "ok": true,
+          "skills": 571
+        },
+        {
+          "label": "openai-skills",
+          "ok": true,
+          "skills": 44
+        },
+        {
+          "label": "google-gemini-cli",
+          "ok": true,
+          "skills": 23
+        },
+        {
+          "label": "installed-claude",
+          "ok": true,
+          "skills": 0
+        },
+        {
+          "label": "installed-agents",
+          "ok": true,
+          "skills": 0
+        }
+      ]
+    }
+  },
+  "final": {
+    "verdict": "new",
+    "reason": "closest score 0.22 vs thresholds overlap 0.25 / duplicate 0.55",
+    "candidate": {
+      "name": "project-memory",
+      "input": "skill.md",
+      "description": "Turn messy project handoffs into a short project index and dated, source-linked decisions, verified status, blockers and next steps that a fresh agent can safely resume. Use when handing off unfinished work, reconstructing the current state from conflicting updates, or checking what a new session must remember without repeating completed actions. Not for building a whole knowledge vault (use ship-"
+    },
+    "neighbours": [
+      {
+        "name": "ship-second-brain",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/ship-second-brain/",
+        "score": 0.216,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "brain",
+          "vault",
+          "verifi",
+          "second",
+          "source",
+          "ship",
+          "session",
+          "off"
+        ],
+        "description": "Builds and maintains a team second brain in one markdown folder: raw issues, PRs, specs and call notes saved first, cut into one-idea notes with a source and confidence (seen, verified, opinion), linked, verified against the source, summed up in today.md, and checked by an answer test, with misses i"
+      },
+      {
+        "name": "session-retrace",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/session-retrace/",
+        "score": 0.191,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "memory",
+          "session",
+          "retrace",
+          "project",
+          "transcript",
+          "chat",
+          "index"
+        ],
+        "description": "Find a past AI coding conversation from a fuzzy memory \u2014 \"the session where we fixed the redirect\" \u2014 across Qoder, Claude Code, Codex and Gemini CLI. Searches the transcript files those tools already keep on disk, ranks sessions with verbatim evidence and a session ID, then prints the chosen chat. U"
+      },
+      {
+        "name": "agent-step-graph",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/agent-step-graph/",
+        "score": 0.133,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "step",
+          "execut",
+          "repeat",
+          "off",
+          "short",
+          "check",
+          "next",
+          "decision"
+        ],
+        "description": "Use when a repeatable agent job burns tokens because the model is asked what to do after every step (write the file, compile, run tests, lint, build, migrate, release) even though the next step is already known: \"my agent keeps calling the model after each step\", \"cut the tokens on this recurring ta"
+      },
+      {
+        "name": "workflow-router",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/workflow-router/",
+        "score": 0.116,
+        "also_in": [
+          "caffeinity-skills",
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "project",
+          "step",
+          "hand",
+          "next",
+          "ship",
+          "work",
+          "decision",
+          "check"
+        ],
+        "description": "Picks which caffeinity skills to run, in what order, for a goal that spans more than one of them, and says what each step hands the next: build and publish a skill, get a project found, pass a release gate, grow organic search traffic, run a job search, make a decision, learn a skill, run cold outbo"
+      },
+      {
+        "name": "research-brief",
+        "source": "skillsmith",
+        "url": "https://skillsmith.tech/research-brief/",
+        "score": 0.116,
+        "also_in": [
+          "caffeinity-skills"
+        ],
+        "shared_terms": [
+          "dated",
+          "conflict",
+          "session",
+          "step",
+          "decision",
+          "source",
+          "turn",
+          "check"
+        ],
+        "description": "Decision-grade research: topic overviews, competitor and industry analysis, literature reviews, fact checks with conflicting sources flagged, synthesis of expert positions, trend scans, due diligence on a partner or investment, interpretation of numbers found in public sources and one-page executive"
+      }
+    ],
+    "thresholds": {
+      "overlap": 0.25,
+      "duplicate": 0.55
+    },
+    "index": {
+      "built_at": 1798214763,
+      "skills": 892,
+      "sources": [
+        {
+          "label": "skillsmith",
+          "ok": true,
+          "skills": 113
+        },
+        {
+          "label": "caffeinity-skills",
+          "ok": true,
+          "skills": 121
+        },
+        {
+          "label": "anthropic",
+          "ok": true,
+          "skills": 20
+        },
+        {
+          "label": "openai-plugins",
+          "ok": true,
+          "skills": 571
+        },
+        {
+          "label": "openai-skills",
+          "ok": true,
+          "skills": 44
+        },
+        {
+          "label": "google-gemini-cli",
+          "ok": true,
+          "skills": 23
+        },
+        {
+          "label": "installed-claude",
+          "ok": true,
+          "skills": 0
+        },
+        {
+          "label": "installed-agents",
+          "ok": true,
+          "skills": 0
+        }
+      ]
+    }
+  }
+}
