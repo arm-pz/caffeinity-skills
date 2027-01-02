@@ -1,7 +1,7 @@
 ---
 name: x-client-calendar
 description: Build a dated, client-first X (Twitter) content calendar from a product, its proof points and a goal such as clients or followers. Researches X's own creator guidance and the top-engaging recent posts in the niche, then drafts every post and thread with a hook, DM call to action, media suggestion, first-reply link, posting time and weekly metrics, length-checked for X. Never posts or schedules anything. Use whenever someone wants an X or Twitter content plan, a posting schedule, "what should I post this month", a build-in-public or launch calendar, or to turn proof of their work into client conversations, even if they never say calendar. Not for one-off posts or multi-platform content packs (use platform-content), sales pages (use sales-copy), rewriting posts the user already wrote (use wordsmith), repo or skill discoverability (use findable), or business strategy (use strategy-memo).
-version: 0.1.0
+version: 0.1.1
 ---
 
 # X client calendar
@@ -18,6 +18,14 @@ A calendar that wins clients is built from proof the owner can show and a way to
 - **Be honest about the goal.** If the follower count cannot plausibly reach the goal from posts alone, say so and move the weight to replies, warm outreach and intros.
 
 ## Workflow
+
+**Starting partway.** A step can be asked for on its own in a chat that holds none of the earlier answers ("just write next week's posts"). First ask for what that step needs, in one message, and use what the user pastes back:
+
+- Step 5 (plan) needs the goal and date, the offers and the facts list.
+- Step 6 (drafts) needs those, the days to fill and two posts in the owner's voice.
+- Step 7 (checks) needs the drafts and the facts list.
+
+Do not rerun the steps before it, and do not fill a gap with a guess.
 
 ### 1. Brief, then confirm
 
