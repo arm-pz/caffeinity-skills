@@ -1,6 +1,6 @@
 {
   "name": "caffeinity",
-  "version": "1.20270102.1307",
+  "version": "1.20270102.1535",
   "description": "All caffeinity agent skills in one install, plus twelve workflow agents that hand work from one skill to the next: build a skill, get it found, gate a release, grow search traffic, land a job, make a decision, learn, run outbound, launch a solo product, maintain the skills, set up a skill estate, set up a coding agent.",
   "author": {
     "name": "Abdul Rahman P Z",
@@ -23,6 +23,6 @@
   "documentationUrl": "https://skillsmith.tech/",
   "supportUrl": "https://github.com/arm-pz/caffeinity-skills/issues",
   "metadata": {
-    "bundleDigest": "4e3f1daa3ebf8aa3"
+    "bundleDigest": "5cc9c30802c50088"
   }
 }
