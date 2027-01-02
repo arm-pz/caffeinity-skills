@@ -80,7 +80,7 @@
     {
       "number": 12,
       "slug": "set-up-a-coding-agent",
-      "summary": "portable-harness or harness-audit -> setup-claude-advisor -> diagnose-usage -> choose-effort"
+      "summary": "portable-harness or harness-audit -> setup-model-advisor -> diagnose-usage -> choose-effort"
     }
   ],
   "skills": [
@@ -356,19 +356,19 @@
       }
     },
     {
-      "name": "anthropic-claude-code-playbook",
+      "name": "team-coding-playbook",
       "description": "Agent skill codifying the 5 internal Claude Code workflows and team operating patterns: onboarding mapping, visual incident debugging, plain-text automation, autonomous loops, and continuous CLAUDE.md updates.",
       "fullDescription": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.",
       "useWhen": "the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation.",
       "notFor": "general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.",
       "workflows": [],
-      "pageUrl": "https://skillsmith.tech/anthropic-claude-code-playbook/",
+      "pageUrl": "https://skillsmith.tech/team-coding-playbook/",
       "repoUrl": "https://github.com/arm-pz/anthropic-claude-code-playbook",
       "license": "MIT",
       "digest": "sha256:0948ab487828b859aabc9784b06d327d857200456abd36327e2a56aef4127a7e",
-      "archiveUrl": "https://skillsmith.tech/agent-skills/anthropic-claude-code-playbook.tar.gz",
-      "runTxtUrl": "https://skillsmith.tech/anthropic-claude-code-playbook/run.txt",
-      "rawBaseUrl": "https://skillsmith.tech/raw/anthropic-claude-code-playbook/",
+      "archiveUrl": "https://skillsmith.tech/agent-skills/team-coding-playbook.tar.gz",
+      "runTxtUrl": "https://skillsmith.tech/team-coding-playbook/run.txt",
+      "rawBaseUrl": "https://skillsmith.tech/raw/team-coding-playbook/",
       "files": [
         "SKILL.md",
         "references/anthropic-internal-practices.md",
@@ -376,7 +376,7 @@
       ],
       "install": {
         "npx": "npx skills add arm-pz/anthropic-claude-code-playbook",
-        "noInstall": "Fetch https://skillsmith.tech/anthropic-claude-code-playbook/run.txt and follow it.",
+        "noInstall": "Fetch https://skillsmith.tech/team-coding-playbook/run.txt and follow it.",
         "claudeCode": "npx skills add arm-pz/anthropic-claude-code-playbook",
         "codex": "npx skills add arm-pz/anthropic-claude-code-playbook"
       }
@@ -523,9 +523,9 @@
     {
       "name": "choose-effort",
       "description": "Claude Code skill that asks how heavy a task is before you start, then recommends an effort level, whether to use subagents, /goal, workflows or agent teams, the /effort command to set it, and when to check /usage.",
-      "fullDescription": "Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-claude-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.",
+      "fullDescription": "Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-model-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.",
       "useWhen": "the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams.",
-      "notFor": "past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-claude-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.",
+      "notFor": "past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-model-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.",
       "workflows": [
         "set-up-a-coding-agent"
       ],
@@ -770,9 +770,9 @@
     {
       "name": "diagnose-usage",
       "description": "Claude Code skill that works out why your usage limit drained fast. Reads your /usage paste, checks the heavy-session causes Anthropic named (effort level, subagents, /goal, workflows, agent teams, SDK jobs) and ranks up to three culprits with one fix each.",
-      "fullDescription": "Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-claude-advisor), or plan limits, prices, and API billing.",
+      "fullDescription": "Diagnoses why a completed Codex or Claude Code run used more quota or credits than expected. Use when a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify. Not for choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-model-advisor), or plan limits, prices, and API billing.",
       "useWhen": "a session, automation, or day drained usage fast, the user hit a limit sooner than expected, or they want help interpreting usage evidence for work that already ran. Compares run evidence with account usage and gives up to three supported causes, each with a change to verify.",
-      "notFor": "choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-claude-advisor), or plan limits, prices, and API billing.",
+      "notFor": "choosing effort for upcoming work (use choose-effort), configuring persistent advisor or subagent model tiers (use setup-model-advisor), or plan limits, prices, and API billing.",
       "workflows": [
         "set-up-a-coding-agent"
       ],
@@ -1328,9 +1328,9 @@
     {
       "name": "opus-playbook",
       "description": "Verify what a subagent says it did before you relay or ship it. Agent skill for a lead model (Fable leading Opus, or any orchestrator and worker): checkable brief, enforcement rules, a nine-step check ladder, a diff inventory script and an explicit go/no-go. For Claude Code and any agent that loads a SKILL.md. Not an Opus prompting guide.",
-      "fullDescription": "Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session. Decides whether the task is safe to hand off, writes a checkable brief, enforces its terms (scope, tools, tests, stop rules), checks what comes back with a diff-inventory script, and gives a go or no-go with evidence. Use whenever the user wants to delegate to Opus and be sure of the result, asks \"is Opus doing its job\", \"did the subagent actually do it\", \"how will you check the worker\", \"what is your go/no-go\", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say \"verify\". Not for a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-claude-advisor), or pressure-testing a decision (use crash-test).",
+      "fullDescription": "Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session. Decides whether the task is safe to hand off, writes a checkable brief, enforces its terms (scope, tools, tests, stop rules), checks what comes back with a diff-inventory script, and gives a go or no-go with evidence. Use whenever the user wants to delegate to Opus and be sure of the result, asks \"is Opus doing its job\", \"did the subagent actually do it\", \"how will you check the worker\", \"what is your go/no-go\", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say \"verify\". Not for a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-model-advisor), or pressure-testing a decision (use crash-test).",
       "useWhen": "the user wants to delegate to Opus and be sure of the result, asks \"is Opus doing its job\", \"did the subagent actually do it\", \"how will you check the worker\", \"what is your go/no-go\", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say \"verify\".",
-      "notFor": "a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-claude-advisor), or pressure-testing a decision (use crash-test).",
+      "notFor": "a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-model-advisor), or pressure-testing a decision (use crash-test).",
       "workflows": [],
       "pageUrl": "https://skillsmith.tech/opus-playbook/",
       "repoUrl": "https://github.com/arm-pz/opus-playbook",
@@ -2223,7 +2223,7 @@
       }
     },
     {
-      "name": "setup-claude-advisor",
+      "name": "setup-model-advisor",
       "description": "Agent skill that configures Claude Code for quota-optimised model tiering: Sonnet for the main session, Opus on call via /advisor, Haiku for read-only subagents, and Sonnet for code editing. Audits version and env flags, shows a diff preview, and never writes without explicit confirmation.",
       "fullDescription": ">- Configure persistent advisor and subagent model tiers in Claude Code or local Codex. Use when the user wants an Opus advisor, a Codex equivalent for second opinions, or different models for review, reading, and editing across sessions, even if the user never says advisor or tiering. Audits existing configuration and previews a diff before writing with explicit approval. Not for diagnosing past usage (use diagnose-usage), choosing effort or orchestration for one task (use choose-effort), plan limits or prices, or upgrading a client.",
       "useWhen": "the user wants an Opus advisor, a Codex equivalent for second opinions, or different models for review, reading, and editing across sessions, even if the user never says advisor or tiering. Audits existing configuration and previews a diff before writing with explicit approval.",
@@ -2231,13 +2231,13 @@
       "workflows": [
         "set-up-a-coding-agent"
       ],
-      "pageUrl": "https://skillsmith.tech/setup-claude-advisor/",
+      "pageUrl": "https://skillsmith.tech/setup-model-advisor/",
       "repoUrl": "https://github.com/arm-pz/setup-claude-advisor",
       "license": "MIT",
       "digest": "sha256:0a00156dc311b8f37d8d0fbc7abacab6bbe623d7f603a5d3a957bbcde6c35bdb",
-      "archiveUrl": "https://skillsmith.tech/agent-skills/setup-claude-advisor.tar.gz",
-      "runTxtUrl": "https://skillsmith.tech/setup-claude-advisor/run.txt",
-      "rawBaseUrl": "https://skillsmith.tech/raw/setup-claude-advisor/",
+      "archiveUrl": "https://skillsmith.tech/agent-skills/setup-model-advisor.tar.gz",
+      "runTxtUrl": "https://skillsmith.tech/setup-model-advisor/run.txt",
+      "rawBaseUrl": "https://skillsmith.tech/raw/setup-model-advisor/",
       "files": [
         "SKILL.md",
         "references/advisor-architecture.md",
@@ -2246,7 +2246,7 @@
       ],
       "install": {
         "npx": "npx skills add arm-pz/setup-claude-advisor",
-        "noInstall": "Fetch https://skillsmith.tech/setup-claude-advisor/run.txt and follow it.",
+        "noInstall": "Fetch https://skillsmith.tech/setup-model-advisor/run.txt and follow it.",
         "claudeCode": "npx skills add arm-pz/setup-claude-advisor",
         "codex": "npx skills add arm-pz/setup-claude-advisor"
       }
@@ -3591,7 +3591,7 @@
         {
           "step": 2,
           "skills": [
-            "setup-claude-advisor"
+            "setup-model-advisor"
           ],
           "optional": true,
           "receives": "the Claude Code settings, subagents and CLI version, when plan quota is the constraint",

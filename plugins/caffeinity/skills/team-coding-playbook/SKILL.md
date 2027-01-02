@@ -1,5 +1,5 @@
 ---
-name: anthropic-claude-code-playbook
+name: team-coding-playbook
 description: Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for finance/marketing/ops, autonomous prototyping with the 33% one-shot/auto-accept loop, and session wrap-up continuous CLAUDE.md updates. Use when the user asks to adopt Anthropic's internal Claude Code workflows, map an unfamiliar codebase like Anthropic teams do, debug incidents using dashboard screenshots or terminal logs, run plain-text non-engineering task pipelines, or set up self-updating repository documentation. Not for general git push quiz gating (use proof-before-push), CI typecheck harnesses (use portable-harness), or single-variant bioinformatics analysis.
 version: 1.0.0
 ---

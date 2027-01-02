@@ -17,7 +17,7 @@ skills in order with what each one hands the next, and names the ones you have n
 | Workflow 9 · launch-a-product | Launch a one-person product | solo-income-blueprint → site-prompt → production-code → paper-trail → Workflow 3 · launch-safely → platform-content |
 | Workflow 10 · maintain-skills | Maintain the skill family | tune-skill → prompts-to-skill-release (optional) → upstream-check → upstream-check (listing drift) |
 | Workflow 11 · audit-agent-skills | Stand up or audit a set of agent skills | skill-estate |
-| Workflow 12 · set-up-a-coding-agent | Set up a coding agent for a repo | portable-harness or harness-audit → setup-claude-advisor → diagnose-usage → choose-effort (last three optional) |
+| Workflow 12 · set-up-a-coding-agent | Set up a coding agent for a repo | portable-harness or harness-audit → setup-model-advisor → diagnose-usage → choose-effort (last three optional) |
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: opus-playbook
-description: Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session. Decides whether the task is safe to hand off, writes a checkable brief, enforces its terms (scope, tools, tests, stop rules), checks what comes back with a diff-inventory script, and gives a go or no-go with evidence. Use whenever the user wants to delegate to Opus and be sure of the result, asks "is Opus doing its job", "did the subagent actually do it", "how will you check the worker", "what is your go/no-go", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say "verify". Not for a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-claude-advisor), or pressure-testing a decision (use crash-test).
+description: Playbook for a lead model (Fable) that deputes a task to Opus, or to any subagent or worker session. Decides whether the task is safe to hand off, writes a checkable brief, enforces its terms (scope, tools, tests, stop rules), checks what comes back with a diff-inventory script, and gives a go or no-go with evidence. Use whenever the user wants to delegate to Opus and be sure of the result, asks "is Opus doing its job", "did the subagent actually do it", "how will you check the worker", "what is your go/no-go", or when a subagent has just reported back and its result is about to be relayed or shipped, even if they never say "verify". Not for a defect review of code with no brief to check against (use consistent-code-review), an effort level or how far to fan out (use choose-effort), which model takes which role (use setup-model-advisor), or pressure-testing a decision (use crash-test).
 version: 0.2.1
 ---
 
@@ -243,7 +243,7 @@ the work if it is installed. If it is not, say what was and was not checked and 
   skill (`consistent-code-review`) the commit range and the brief. Without one, say the diff
   has had an acceptance check and no defect review.
 - The run was served by the wrong model more than once, or the role split is the problem: give
-  a model-setup skill (`setup-claude-advisor`) the record lines showing which model was asked
+  a model-setup skill (`setup-model-advisor`) the record lines showing which model was asked
   for and which served.
 - The brief failed twice because the decision behind it is unsettled: give a decision-review
   skill (`crash-test`) the two briefs and what each run got wrong.

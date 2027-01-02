@@ -1,5 +1,5 @@
 ---
-name: setup-claude-advisor
+name: setup-model-advisor
 version: 0.2.0
 description: >-
   Configure persistent advisor and subagent model tiers in Claude Code or local Codex.

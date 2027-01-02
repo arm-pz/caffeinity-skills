@@ -1,6 +1,6 @@
 ---
 name: choose-effort
-description: Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-claude-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.
+description: Recommends reasoning effort and an execution mode before heavy work in Claude Code or Codex, with setup instructions and a usage checkpoint. Use when the user asks which effort level to use, what the orchestrator level is, when to use Ultra, how to use less going forward, or how to set up a long run with subagents, goal mode, workflows, or agent teams. Not for past usage drains, persistent model tiers, plan limits, prices, or model support. Use diagnose-usage for past drains, setup-model-advisor for persistent model tiers, and product-self-knowledge in Claude Code or official Codex docs for plan limits, prices, or model support.
 version: 1.1.0
 ---
 
@@ -49,7 +49,7 @@ Follow the matching guidance below. Continue with a host-neutral effort level, e
 ## Hand off
 
 - Send a completed run's usage question to `diagnose-usage`.
-- Send a request for persistent advisor or subagent model tiers to `setup-claude-advisor`.
+- Send a request for persistent advisor or subagent model tiers to `setup-model-advisor`.
 - For plan allowances, prices, or model support, use `product-self-knowledge` in Claude Code if available, or current official docs for the affected client.
 
 ## Answer shape
