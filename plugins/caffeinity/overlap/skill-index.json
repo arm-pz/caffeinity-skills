@@ -118,16 +118,6 @@
    "text": "Use when someone wants to track whether AI assistants (ChatGPT, Claude, Gemini, Perplexity) name their brand when buyers ask 25-50 real buyer questions, who gets named instead, and which sites the answers cite, then turn those cited domains into a partnership, press and content to-do list and"
   },
   {
-   "name": "team-coding-playbook",
-   "source": "skillsmith",
-   "publisher": "skillsmith",
-   "url": "https://skillsmith.tech/team-coding-playbook/",
-   "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
-   "license": "MIT",
-   "fork": "ok",
-   "text": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for"
-  },
-  {
    "name": "applicant-kit",
    "source": "skillsmith",
    "publisher": "skillsmith",
@@ -1076,6 +1066,16 @@
    "license": "MIT",
    "fork": "ok",
    "text": "Turns a raw survey export (CSV) into the Word findings report a research freelancer would hand back: answer counts for every question, open-text answers grouped into themes, charts, real quotes and three recommendations, with every number rechecked against the file. Asks clarifying questions before"
+  },
+  {
+   "name": "team-coding-playbook",
+   "source": "skillsmith",
+   "publisher": "skillsmith",
+   "url": "https://skillsmith.tech/team-coding-playbook/",
+   "install": "npx skills add arm-pz/anthropic-claude-code-playbook",
+   "license": "MIT",
+   "fork": "ok",
+   "text": "Apply Anthropic's 5 internal Claude Code workflows and team operating patterns to any codebase or task. Includes codebase onboarding & architecture mapping via CLAUDE.md, visual/stacktrace incident debugging with cloud console walkthroughs, cross-functional plain-text automation for"
   },
   {
    "name": "three-year-financial-model",
